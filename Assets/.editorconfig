@@ -1,0 +1,20 @@
+root = true
+
+[*.cs]
+indent_style = space
+indent_size = 4
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+# The namespace convention is layer-based (App.Services.X, App.UI.X),
+# not folder-based — suppress IDE0130 "namespace doesn't match folder".
+dotnet_diagnostic.IDE0130.severity = none
+
+[**/Signals/*.cs]
+# Signals are struct DTOs with public mutable fields — by design.
+# Standard immutability/encapsulation rules don't apply.
+dotnet_diagnostic.CA1815.severity = none   # Override equals on value types
+dotnet_diagnostic.IDE0044.severity = none  # Add readonly modifier
+dotnet_diagnostic.CA1051.severity = none   # Do not declare visible instance fields
