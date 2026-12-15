@@ -1,0 +1,41 @@
+# Paint Sweeper
+
+Unity port of an HTML logic-puzzle prototype. Android, portrait, Unity 6000.3.30f1 (6.3 LTS), URP 2D.
+
+## Stack
+
+Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tweens, Newtonsoft JSON for data.
+
+## Layout
+
+| Path | Holds |
+|---|---|
+| `Assets/App/Scripts/` | runtime code, assembly `App`; bindings in `Installers/MainInstaller.cs` |
+| `Assets/App/Modules/UIScenarioSystem/` | window system, assembly `UISystem` |
+| `Assets/Editor/` | editor tooling, Android builds (`AndroidBuild.cs`) |
+| `Assets/Tests/` | EditMode tests, assembly `App.Tests` |
+
+## Rules of this repository
+
+- The prototype is the reference for behaviour. Its "why" comments are carried over with the code they explain.
+- Level data, balance and monetization are data, never constants in code.
+- Game rules and the solver must not depend on `UnityEngine`, so they run in fast EditMode tests.
+- A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
+  `OpenWindow` only logs an error.
+
+## Build
+
+Menu **Build → Android**, or headless:
+
+```powershell
+& "C:\Program Files\Unity\Hub\Editor\6000.3.30f1\Editor\Unity.exe" -batchmode -quit -buildTarget Android `
+    -projectPath . -executeMethod App.Editor.AndroidBuild.BuildApkDevelopment -logFile build.log
+```
+
+Development and release builds share one C++ cache, and switching between them recompiles everything: about
+8 minutes against 30 seconds (measured 2026-12-15, no code changes between builds). Stay on development builds while iterating.
+
+## Commits
+
+Conventional Commits in English: `type(scope): what changed`, the body says why. Linear history: one branch per
+stage, `merge --ff-only` into `main`. Pushed commits are never rewritten.
