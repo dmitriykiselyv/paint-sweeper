@@ -1,9 +1,7 @@
 using System.Collections.Generic;
-using System.Threading;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
-using App.Gateways.User;
 using App.Services.Ads;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
@@ -19,8 +17,8 @@ namespace App.Tests.Levels
 
         private readonly List<Object> _created = new List<Object>();
 
-        private FakeGateway _gateway;
-        private FakeAds _ads;
+        private FakeUserGateway _gateway;
+        private FakeAdsService _ads;
         private FakeConfigProvider _config;
         private LevelCatalogSO _catalog;
         private LevelSessionService _session;
@@ -35,8 +33,8 @@ namespace App.Tests.Levels
         [SetUp]
         public void SetUp()
         {
-            _gateway = new FakeGateway();
-            _ads = new FakeAds();
+            _gateway = new FakeUserGateway();
+            _ads = new FakeAdsService();
             _config = new FakeConfigProvider();
             _catalog = ScriptableObject.CreateInstance<LevelCatalogSO>();
             _created.Add(_catalog);
@@ -68,6 +66,18 @@ namespace App.Tests.Levels
             Assert.That(_session.Hearts, Is.EqualTo(2));
             Assert.That(_session.Board.HasCross(EmptyCell, 1), Is.True);
             Assert.That(_progress.AttemptsOf("second"), Is.EqualTo(1), "Coming back is not a new attempt.");
+        }
+
+        [Test]
+        public void ACrossAloneIsProgressToComeBackTo()
+        {
+            OpenApp();
+            Assert.That(_session.Board.HasMoves, Is.False);
+            _session.ToggleCross(EmptyCell);
+
+            OpenApp();
+
+            Assert.That(_session.Board.HasMoves, Is.True);
         }
 
         [Test]
@@ -222,48 +232,6 @@ namespace App.Tests.Levels
             var asset = new TextAsset(text);
             _created.Add(asset);
             return asset;
-        }
-
-        private class FakeGateway : IUserGateway
-        {
-            private string _saved;
-
-            public UserProfile Profile { get; private set; } = new UserProfile();
-
-            public void Save() => _saved = JsonUtility.ToJson(Profile);
-
-            /// <summary>What was not saved is lost, like in a real start of the app.</summary>
-            public void Reload()
-            {
-                if (_saved != null)
-                    Profile = JsonUtility.FromJson<UserProfile>(_saved);
-            }
-        }
-
-        private class FakeAds : IAdsService
-        {
-            public List<string> Shown { get; } = new List<string>();
-            public RewardedResult Rewarded { get; set; } = RewardedResult.Granted;
-            public UniTaskCompletionSource Hold { get; set; }
-
-            public async UniTask ShowInterstitialAsync(string placement, int levelNumber, CancellationToken token)
-            {
-                Shown.Add(placement);
-                if (Hold != null)
-                    await Hold.Task;
-            }
-
-            public async UniTask<RewardedResult> ShowRewardedAsync(string placement, CancellationToken token)
-            {
-                Shown.Add(placement);
-                if (Hold != null)
-                    await Hold.Task;
-                return Rewarded;
-            }
-
-            public void UpdateBanner(int levelNumber)
-            {
-            }
         }
     }
 }

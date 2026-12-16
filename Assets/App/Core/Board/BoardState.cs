@@ -53,6 +53,9 @@ namespace App.Core.Board
         public int EmptyCount { get; private set; }
         public bool IsSolved => EmptyCount == 0;
 
+        /// <summary>The player has painted or crossed something. A cross of a mistake counts too.</summary>
+        public bool HasMoves => EmptyCount < PaintableCount || Array.Exists(_crosses, static crosses => crosses != 0);
+
         public int ColorAt(int cell) => _colors[cell];
         public bool IsEmpty(int cell) => Level.IsInside(cell) && _colors[cell] == LevelDefinition.NoColor;
         public bool HasCross(int cell, int color) => (_crosses[cell] & (1 << color)) != 0;

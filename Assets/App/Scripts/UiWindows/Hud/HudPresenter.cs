@@ -69,8 +69,7 @@ namespace App.UI.Hud
             _view.ShowPalette(palette.Colors, _session.Board.Level.ColorCount, palette.Ink);
             _view.SelectColor(_session.SelectedColor);
 
-            bool hasProgress = _session.Board.EmptyCount < _session.Board.PaintableCount;
-            if (signal.IsResumed && hasProgress)
+            if (signal.IsResumed && _session.Board.HasMoves)
                 _toast.Show("Welcome back — your progress is saved", _feel.Screens.WelcomeBackDelay);
         }
 
