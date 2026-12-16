@@ -41,7 +41,7 @@
      3
     ]
    ],
-   "text": "These tiles can't be blue.\n<style=\"Key\">Tap</style> to mark them with a blue ✕."
+   "text": "These tiles can't be blue.\n<style=\"Key\">Tap</style> to mark them with a blue <sprite name=\"cross\">."
   },
   {
    "type": "action",
@@ -65,11 +65,11 @@
      3
     ]
    ],
-   "text": "These tiles can't be blue.\n<style=\"Key\">Tap</style> to mark them with a blue ✕."
+   "text": "These tiles can't be blue.\n<style=\"Key\">Tap</style> to mark them with a blue <sprite name=\"cross\">."
   },
   {
    "type": "info",
-   "text": "✕ marks are just notes.\nUse them when you get stuck."
+   "text": "<sprite name=\"cross\"> marks are just notes.\nUse them when you get stuck."
   },
   {
    "type": "goal",
@@ -103,7 +103,7 @@
     ],
     "state": "used"
    },
-   "text": "This <b>1</b> already has its yellow tile —\nso the rest around it aren't yellow. Mark them ✕."
+   "text": "This <b>1</b> already has its yellow tile —\nso the rest around it aren't yellow. Mark them <sprite name=\"cross\">."
   },
   {
    "type": "info",
@@ -150,7 +150,7 @@
   {
    "type": "free",
    "text": "Now finish it yourself.\nCorrect tiles can reveal new numbers.",
-   "reminder": "<sprite name=\"hold\"> Hold to paint  ·  <sprite name=\"tap\"> Tap to mark ✕"
+   "reminder": "<sprite name=\"hold\"> Hold to paint  ·  <sprite name=\"tap\"> Tap to mark <sprite name=\"cross\">"
   }
  ]
 }

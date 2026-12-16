@@ -5,6 +5,8 @@ using App.Gameplay.Hints.Signals;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
 using App.Gameplay.Streak;
+using App.Gameplay.Tutorial;
+using App.Gameplay.Tutorial.Signals;
 using App.Gateways.Ads;
 using App.Gateways.User;
 using App.Services.Ads;
@@ -20,6 +22,7 @@ using App.UI.AdStub;
 using App.UI.HintCard;
 using App.UI.Hud;
 using App.UI.Toast;
+using App.UI.Tutorial;
 using UnityEngine;
 using Zenject;
 
@@ -35,11 +38,13 @@ namespace App.Installers
 
         [Header("Scene")]
         [SerializeField] private BoardView _boardView;
-        [SerializeField] private BoardHintView _boardHintView;
+        [SerializeField] private BoardHighlightView _boardHighlightView;
         [SerializeField] private BoardCameraView _boardCameraView;
         [SerializeField] private BoardInputView _boardInputView;
         [SerializeField] private HudView _hudView;
         [SerializeField] private HintCardView _hintCardView;
+        [SerializeField] private TutorialCardView _tutorialCardView;
+        [SerializeField] private TutorialHandView _tutorialHandView;
         [SerializeField] private ToastView _toastView;
         [SerializeField] private AdStubView _adStubView;
 
@@ -96,13 +101,14 @@ namespace App.Installers
             container.BindInterfacesAndSelfTo<LevelSessionService>().AsSingle();
             container.BindInterfacesAndSelfTo<LevelProgressService>().AsSingle();
             container.BindInterfacesAndSelfTo<StreakService>().AsSingle();
+            container.BindInterfacesAndSelfTo<TutorialService>().AsSingle();
             container.BindInterfacesAndSelfTo<LevelFlowService>().AsSingle();
             container.BindInitializableExecutionOrder<LevelFlowService>(LevelFlowOrder);
             container.BindInterfacesAndSelfTo<LevelAnalyticsHandler>().AsSingle();
             container.BindInterfacesAndSelfTo<HintService>().AsSingle();
 
             container.BindInterfacesAndSelfTo<BoardView>().FromInstance(_boardView).AsSingle();
-            container.BindInterfacesAndSelfTo<BoardHintView>().FromInstance(_boardHintView).AsSingle();
+            container.BindInterfacesAndSelfTo<BoardHighlightView>().FromInstance(_boardHighlightView).AsSingle();
             container.BindInterfacesAndSelfTo<BoardCameraView>().FromInstance(_boardCameraView).AsSingle();
             container.BindInterfacesAndSelfTo<BoardInputView>().FromInstance(_boardInputView).AsSingle();
             container.Bind<BoardCameraModel>().AsSingle();
@@ -114,6 +120,13 @@ namespace App.Installers
             container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
             container.BindInterfacesAndSelfTo<HintCardView>().FromInstance(_hintCardView).AsSingle();
             container.BindInterfacesAndSelfTo<HintPresenter>().AsSingle();
+
+            // After the board and the HUD: at the start of a level it moves what they have just laid out.
+            container.BindInterfacesAndSelfTo<TutorialCardView>().FromInstance(_tutorialCardView).AsSingle();
+            container.BindInterfacesAndSelfTo<TutorialHandView>().FromInstance(_tutorialHandView).AsSingle();
+            container.BindInterfacesAndSelfTo<TutorialPresenter>().AsSingle();
+            container.BindInterfacesAndSelfTo<LevelTipPresenter>().AsSingle();
+
             container.BindInterfacesAndSelfTo<ToastView>().FromInstance(_toastView).AsSingle();
             container.BindInterfacesAndSelfTo<LevelResultPresenter>().AsSingle();
         }
@@ -141,6 +154,11 @@ namespace App.Installers
             Container.DeclareSignal<HintCountChangedSignal>().OptionalSubscriber();
 
             Container.DeclareSignal<StreakChangedSignal>().OptionalSubscriber();
+
+            Container.DeclareSignal<TutorialStepStartedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<TutorialProgressedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<TutorialRefusedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<TutorialEndedSignal>().OptionalSubscriber();
 
             Container.DeclareSignal<AdShownSignal>().OptionalSubscriber();
         }

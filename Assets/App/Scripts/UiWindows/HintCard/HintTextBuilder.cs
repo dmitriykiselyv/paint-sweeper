@@ -4,22 +4,20 @@ using App.Core.Board;
 using App.Core.Hints;
 using App.Core.Levels;
 using App.Gameplay.Level;
+using App.UI.Common;
 using UnityEngine;
 
 namespace App.UI.HintCard
 {
-    /// <summary>
-    /// Puts a hint into words. Colours have no names in the game, so they are shown as small tiles inside the text, and a
-    /// number has the colour of its tile.
-    /// </summary>
+    /// <summary>Puts a hint into words.</summary>
     public sealed class HintTextBuilder
     {
         private readonly Hint _hint;
         private readonly BoardState _board;
         private readonly LevelPaletteSO _palette;
-        private readonly HintTextStyle _style;
+        private readonly CardTextStyle _style;
 
-        private HintTextBuilder(Hint hint, BoardState board, LevelPaletteSO palette, HintTextStyle style)
+        private HintTextBuilder(Hint hint, BoardState board, LevelPaletteSO palette, CardTextStyle style)
         {
             _hint = hint;
             _board = board;
@@ -33,7 +31,7 @@ namespace App.UI.HintCard
         private string PaintIt => _hint.Cells.Count > 1 ? "paint them" : "paint it";
         private string RuleOut => _hint.Reasons.Count > 1 ? "rule" : "rules";
 
-        public static string Build(Hint hint, BoardState board, LevelPaletteSO palette, HintTextStyle style) =>
+        public static string Build(Hint hint, BoardState board, LevelPaletteSO palette, CardTextStyle style) =>
             new HintTextBuilder(hint, board, palette, style).Build();
 
         private string Build()
@@ -105,7 +103,7 @@ namespace App.UI.HintCard
         private string Has(int cell, int left)
         {
             int has = ClueAt(cell).Number - left;
-            return has > 0 ? $" (has {has} {Sprite(_style.CheckMark, _palette.Ink)})" : string.Empty;
+            return has > 0 ? $" (has {has} {_style.CheckMark(_palette.Ink)})" : string.Empty;
         }
 
         private string Numbers(IReadOnlyList<int> cells)
@@ -117,13 +115,10 @@ namespace App.UI.HintCard
         private string Number(int cell)
         {
             Clue clue = ClueAt(cell);
-            return $"<font=\"{_style.NumberFont}\"><color=#{Hex(_palette.Colors[clue.Color])}>{clue.Number}</color></font>";
+            return _style.Number(clue.Number, _palette.Colors[clue.Color]);
         }
 
-        private string Swatch(int color) => Sprite(_style.Swatch, _palette.Colors[color]);
+        private string Swatch(int color) => _style.Swatch(_palette.Colors[color]);
         private Clue ClueAt(int cell) => _board.Level.ClueAt(cell).Value;
-
-        private static string Sprite(string name, Color32 color) => $"<sprite name=\"{name}\" color=#{Hex(color)}>";
-        private static string Hex(Color32 color) => ColorUtility.ToHtmlStringRGB(color);
     }
 }

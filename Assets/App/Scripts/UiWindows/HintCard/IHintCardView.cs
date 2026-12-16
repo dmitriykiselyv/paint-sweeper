@@ -1,10 +1,11 @@
+using App.UI.Common;
 using UnityEngine;
 
 namespace App.UI.HintCard
 {
     public interface IHintCardView
     {
-        HintTextStyle TextStyle { get; }
+        CardTextStyle TextStyle { get; }
 
         /// <returns>Height of the card with this text.</returns>
         float Show(string text);

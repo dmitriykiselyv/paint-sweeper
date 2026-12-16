@@ -4,8 +4,8 @@ using UnityEngine;
 
 namespace App.Gameplay.Board
 {
-    /// <summary>One mark of a hint on a cell. How it moves depends on what it says.</summary>
-    public class HintMarkView : MonoBehaviour
+    /// <summary>One mark on a cell. How it moves depends on what it says.</summary>
+    public class CellMarkView : MonoBehaviour
     {
         private enum Motion
         {
@@ -35,6 +35,8 @@ namespace App.Gameplay.Board
         [SerializeField] private float _breatheScale = 1.06f;
 
         private Vector3 _restScale;
+        private Vector2 _position;
+        private Color _color;
         private Sequence _sequence;
 
         private void Awake() => _restScale = _main.transform.localScale;
@@ -43,6 +45,12 @@ namespace App.Gameplay.Board
         /// <param name="beat">Length of one beat of an endless motion.</param>
         public void Show(Vector2 position, Color color, float beat)
         {
+            // The same mark again: it goes on moving instead of starting over after every move nearby.
+            if (gameObject.activeSelf && _sequence != null && _position == position && _color == color)
+                return;
+
+            _position = position;
+            _color = color;
             gameObject.SetActive(true);
             transform.localPosition = position;
             _main.color = color;
@@ -52,12 +60,14 @@ namespace App.Gameplay.Board
         public void Hide()
         {
             _sequence?.Kill();
+            _sequence = null;
             gameObject.SetActive(false);
         }
 
         private void Play(float beat)
         {
             _sequence?.Kill();
+            _sequence = null;
             transform.localScale = Vector3.one;
             Transform main = _main.transform;
             main.localScale = _restScale;

@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using App.Core.Board;
-using App.Core.Hints;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using UnityEngine;
@@ -77,15 +76,19 @@ namespace App.Gameplay.Board
                 _tileByCell[brokenClues[i]].PlayMistake(_feel.Tiles.BrokenClueDelay);
         }
 
-        public void ShowHighlight(HintHighlight highlight)
+        public void PlayNudge(int cell) => _tileByCell[cell].PlayNudge();
+
+        public void ShowHighlight(BoardHighlight highlight)
         {
             ClearHighlight();
             SetLayer(highlight.ToPaint, TileLayer.Lit);
             SetLayer(highlight.Shared, TileLayer.Lit);
             SetLayer(highlight.Counted, TileLayer.Lit);
+            SetLayer(highlight.Lit, TileLayer.Lit);
 
             // Last: a number can be one of the counted cells too.
             SetLayer(highlight.Numbers, TileLayer.Subject);
+            SetLayer(highlight.Targets, TileLayer.Subject);
         }
 
         public void ClearHighlight()

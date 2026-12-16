@@ -14,6 +14,7 @@ namespace App.Gameplay.Board
 
         private static readonly Color PlaceRingColor = new Color32(42, 26, 34, 91);
         private static readonly Color RevealRingColor = new Color32(42, 26, 34, 97);
+        private static readonly Color NudgeRingColor = new Color32(42, 26, 34, 64);
         private static readonly Color MistakeRingColor = new Color32(214, 40, 40, 217);
 
         [Tooltip("Everything that moves with the tile.")]
@@ -186,6 +187,23 @@ namespace App.Gameplay.Board
                 .AppendInterval(step * 2f)
                 .Append(_ring.transform.DOScale(RingScale(0f), step * 2f))
                 .Join(_ring.DOFade(0f, step * 2f))
+                .OnComplete(HideRing);
+        }
+
+        public void PlayNudge()
+        {
+            const float width = 5f;
+            const float time = .32f;
+
+            _ringMotion?.Kill();
+            _ring.transform.localScale = RingScale(0f);
+            _ring.color = WithAlpha(NudgeRingColor, 0f);
+            _ring.enabled = true;
+            _ringMotion = DOTween.Sequence()
+                .Append(_ring.transform.DOScale(RingScale(width), time * .45f))
+                .Join(_ring.DOFade(NudgeRingColor.a, time * .45f))
+                .Append(_ring.transform.DOScale(RingScale(0f), time * .55f))
+                .Join(_ring.DOFade(0f, time * .55f))
                 .OnComplete(HideRing);
         }
 

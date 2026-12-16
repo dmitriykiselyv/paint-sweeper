@@ -26,6 +26,8 @@ namespace App.Gameplay.Board
             _feel = feel;
         }
 
+        public event Action MovedByHand;
+
         public bool IsOverview => _model.IsOverview;
         public Vector2 Offset => _model.Offset;
         public float Scale => _model.Scale;
@@ -61,8 +63,15 @@ namespace App.Gameplay.Board
         public void ShowWhole()
         {
             CancelIntro();
-            _model.Fit();
+            _model.ReserveForCard(0f, 0f);
             Fly();
+        }
+
+        public void ShowOverCard(float cardHeight, float drop)
+        {
+            CancelIntro();
+            _model.ReserveForCard(cardHeight, drop);
+            Show();
         }
 
         public void FlyToCell(int cell)
@@ -102,6 +111,7 @@ namespace App.Gameplay.Board
             CancelIntro();
             _model.Pan(offset);
             Show();
+            MovedByHand?.Invoke();
         }
 
         public void Pinch(Vector2 boardPoint, Vector2 fieldPoint, float scale)
@@ -109,6 +119,7 @@ namespace App.Gameplay.Board
             CancelIntro();
             _model.Pinch(boardPoint, fieldPoint, scale, _feel.Gestures.PinchRubber);
             Show();
+            MovedByHand?.Invoke();
         }
 
         public void Zoom(Vector2 fieldPoint, float factor)

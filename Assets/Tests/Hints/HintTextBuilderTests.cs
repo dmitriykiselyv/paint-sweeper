@@ -6,6 +6,7 @@ using App.Core.Board;
 using App.Core.Hints;
 using App.Core.Levels;
 using App.Gameplay.Level;
+using App.UI.Common;
 using App.UI.HintCard;
 using NUnit.Framework;
 using UnityEngine;
@@ -17,10 +18,7 @@ namespace App.Tests.Hints
     {
         private const string LevelsFolder = "Assets/App/Content/Levels";
 
-        private static readonly HintTextStyle Style = new HintTextStyle
-        {
-            NumberFont = "Font", Swatch = "swatch", CheckMark = "check",
-        };
+        private static readonly CardTextStyle Style = new CardTextStyle("Font");
 
         private LevelPaletteSO _palette;
 

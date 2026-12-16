@@ -39,7 +39,11 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 - Sorting orders of the board live in `TileLayer`: a hint draws its veil, frame and marks between the layers of tiles. A new
   part of a tile needs an order from 0 to 7 and has to move with `TileView.SetLayer`.
 - A hint finds the move in `HintProcessor`, lights it up through `HintHighlight` and is put into words by `HintTextBuilder`.
-  Colours inside the text are sprites of `Content/Fonts/Hint Glyphs.asset`.
+  Colours inside the text are sprites of `Content/Fonts/Text Glyphs.asset`.
+- The tutorial is data: `TutorialParser` reads the steps of a level, `TutorialStep` judges a move, `TutorialService` walks
+  through the steps. Every way to make a move or choose a colour asks `ITutorialService.Allows` / `AllowsColor` first.
+- `BoardHighlight` and `IBoardHighlightView` are shared by the hint and the tutorial; tutorial levels have no hint button, so
+  the two never draw at the same time.
 - The win streak grows on `LevelCompletedSignal` and burns only in `LevelFlowService.RestartAsync`. The lose screen is
   "at risk": the save reopens on it, so closing the game does not get around a restart.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it

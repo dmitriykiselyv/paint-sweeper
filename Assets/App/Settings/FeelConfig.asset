@@ -25,6 +25,10 @@ MonoBehaviour:
     MaxPlayScale: 1.8
     MaxScale: 2.4
     FitMargin: 24
+    CardFitMargin: {x: 16, y: 12}
+    CardMargin: 22
+    MaxCardShare: 0.42
+    CardDrop: 0.6
     EdgeMargin: 80
     OverviewRatio: 1.15
     OverviewMaxFitScale: 0.7
@@ -50,6 +54,16 @@ MonoBehaviour:
     CardTime: 0.5
     CardGap: 10
     ScreenMargin: 8
+  Tutorial:
+    StartDelay: 0.65
+    FirstCardDelay: 0.32
+    VeilAlpha: 0.5
+    CrossGoalPause: 0.5
+    PaintGoalPause: 0.7
+    NumberGoalPause: 1.1
+    GhostIdleTime: 10
+    GhostMistakes: 3
+    TipDelay: 0.95
   Screens:
     WinDelay: 1.15
     LoseDelay: 0.65

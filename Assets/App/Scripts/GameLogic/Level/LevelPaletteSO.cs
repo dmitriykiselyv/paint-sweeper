@@ -13,8 +13,13 @@ namespace App.Gameplay.Level
 
         public Color32[] Colors = new Color32[ColorCount];
 
+        [Tooltip("Only for a palette the tutorial talks about.")]
+        public string[] ColorNames = System.Array.Empty<string>();
+
         public Color32 Accent => Colors[1];
         public Color32 Ink => Colors[3];
+
+        public string NameOf(int color) => color < ColorNames.Length ? ColorNames[color] : "this colour";
 
         /// <summary>Digits and crosses on a tile: dark on a light one, white on the others.</summary>
         public Color32 TextColorOn(int color)

@@ -2,11 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using App.Core.Board;
-using App.Core.Hints;
+using App.Core.Solving;
+using App.Core.Tutorial;
 using App.Core.Levels;
 using App.Gameplay.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
+using App.Gameplay.Tutorial;
 using App.Gateways.User;
 using NUnit.Framework;
 using UnityEngine;
@@ -25,6 +27,7 @@ namespace App.Tests.Board
         private FakeInput _input;
         private FakeSession _session;
         private FakeBoardView _view;
+        private FakeTutorial _tutorial;
         private BoardCameraController _camera;
         private BoardInputController _controller;
 
@@ -34,6 +37,7 @@ namespace App.Tests.Board
             _feel = ScriptableObject.CreateInstance<FeelConfigSO>();
             _input = new FakeInput();
             _view = new FakeBoardView();
+            _tutorial = new FakeTutorial();
             _camera = new BoardCameraController(new BoardCameraModel(_feel), new FakeCameraView(), _feel);
         }
 
@@ -184,6 +188,26 @@ namespace App.Tests.Board
             Assert.That(_camera.IsOverview, Is.False);
         }
 
+        [TestCase(TutorialMove.Paint)]
+        [TestCase(TutorialMove.Cross)]
+        public void TheTutorialCanForbidAMove(TutorialMove move)
+        {
+            StartPlaying(size: 3, isTutorial: true);
+            _tutorial.Forbidden = move;
+
+            _input.Press(0, OnCell(1, 1));
+            if (move == TutorialMove.Paint)
+                _controller.Advance(Hold);
+            Assert.That(_view.IsHoldShown, Is.EqualTo(move != TutorialMove.Paint));
+            _input.Cancel(0);
+            _input.Press(0, OnCell(1, 1));
+            _controller.Advance(.1f);
+            _input.Release(0, OnCell(1, 1));
+
+            Assert.That(_session.Painted, Is.Empty);
+            Assert.That(_session.Crossed.Count, Is.EqualTo(move == TutorialMove.Cross ? 0 : 1));
+        }
+
         [Test]
         public void ACanceledTouchIsNotATap()
         {
@@ -220,7 +244,7 @@ namespace App.Tests.Board
             if (!isTutorial)
                 _camera.FlyToCell(Cell(size / 2, size / 2));
 
-            _controller = new BoardInputController(_input, _camera, _view, _session, _feel);
+            _controller = new BoardInputController(_input, _camera, _view, _session, _tutorial, _feel);
             _controller.Initialize();
         }
 
@@ -276,7 +300,11 @@ namespace App.Tests.Board
             {
             }
 
-            public void ShowHighlight(HintHighlight highlight)
+            public void ShowHighlight(BoardHighlight highlight)
+            {
+            }
+
+            public void PlayNudge(int cell)
             {
             }
 
@@ -289,6 +317,22 @@ namespace App.Tests.Board
             }
 
             public void PlayMistake(int cell, IReadOnlyList<int> brokenClues)
+            {
+            }
+        }
+
+        private class FakeTutorial : ITutorialService
+        {
+            public TutorialMove? Forbidden { get; set; }
+
+            public TutorialStep Step => null;
+            public bool HasMovedFreely => false;
+            public SolverStep? Ghost => null;
+
+            public bool Allows(TutorialMove move, int cell) => move != Forbidden;
+            public bool AllowsColor(int color) => true;
+
+            public void GoOn()
             {
             }
         }

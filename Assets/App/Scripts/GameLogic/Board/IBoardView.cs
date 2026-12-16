@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using App.Core.Board;
-using App.Core.Hints;
 using App.Gameplay.Level;
 
 namespace App.Gameplay.Board
@@ -15,8 +14,11 @@ namespace App.Gameplay.Board
         void PlayPlaced(int cell, bool isNumberRevealed);
         void PlayMistake(int cell, IReadOnlyList<int> brokenClues);
 
-        /// <summary>Lifts the cells of a hint over the veil that covers the rest of the board.</summary>
-        void ShowHighlight(HintHighlight highlight);
+        /// <summary>A soft "not here".</summary>
+        void PlayNudge(int cell);
+
+        /// <summary>Lifts the cells over the veil that covers the rest of the board.</summary>
+        void ShowHighlight(BoardHighlight highlight);
 
         void ClearHighlight();
 

@@ -25,6 +25,7 @@ namespace App.UI.Hud
         [SerializeField] private HintBadgeView _hintBadge;
         [SerializeField] private Transform _palette;
         [SerializeField] private PaletteSwatchView _swatchPrefab;
+        [SerializeField] private GameObject _paletteOutline;
 
         [Tooltip("Height of the tools row with its spacing: the board gets it on levels without tools.")]
         [SerializeField] private float _toolsHeight = 82f;
@@ -125,6 +126,10 @@ namespace App.UI.Hud
             for (int i = 0; i < _swatches.Count; i++)
                 _swatches[i].SetSelected(i == color);
         }
+
+        public RectTransform SwatchOf(int color) => (RectTransform)_swatches[color].transform;
+        public void NudgeColor(int color) => _swatches[color].PlayNudge();
+        public void SetPaletteHighlighted(bool isHighlighted) => _paletteOutline.SetActive(isHighlighted);
 
         /// <summary>Every part keeps its transparency.</summary>
         private static void PaintIcon(Graphic[] parts, Color color)

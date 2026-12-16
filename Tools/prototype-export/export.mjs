@@ -29,7 +29,7 @@ const levels = [
 for (const { id, level } of levels) write(`Assets/App/Content/Levels/${id}.json`, levelJson(id, level));
 for (const { id, level } of levels) if (level.steps)
   write(`Assets/App/Content/Tutorial/${id}.json`, json({ steps: level.steps.map(tutorialStep) }));
-write('Assets/App/Content/Tutorial/free_tips.json', json({ tips: proto.freeTips.map(tutorialStep) }));
+write('Assets/App/Content/Tutorial/free_tips.json', json({ tips: proto.freeTips.map(tutorialStep).map(breakLines) }));
 
 // Palettes go round in a circle in the prototype; here each level names its own, so moving a level does not repaint the rest.
 const catalog = {
@@ -81,13 +81,22 @@ function tutorialStep(step) {
   return out;
 }
 
+/** A browser wraps these lines anywhere, here they break where the thought does. */
+function breakLines(tip) {
+  return {
+    ...tip,
+    text: tip.text.replace(/\.\s(?=<b>)/, '.\n'),
+    reminder: tip.reminder.replace(/\s*·\s*(?=a\swrong)/, '\n'),
+  };
+}
+
 function richText(html) {
   const text = html
     .replace(/<br>/g, '\n')
     .replace(/<b class="key">(.*?)<\/b>/g, '<style="Key">$1</style>')
     .replace(/<span class="tutSw" style="--c:(#[0-9A-F]{6})">(.*?)<\/span>/g, '<color=$1>$2</color>')
     .replace(/&nbsp;/g, '\u00a0')
-    .replace(/✊/g, '<sprite name="hold">').replace(/👆/g, '<sprite name="tap">')
+    .replace(/✕/g, '<sprite name="cross">').replace(/✊/g, '<sprite name="hold">').replace(/👆/g, '<sprite name="tap">')
     .replace(/🔍/g, '<sprite name="zoom">').replace(/💡/g, '<sprite name="hint">').replace(/❤️/g, '<sprite name="heart">');
   if (/<(?!\/?(b|style|color|sprite)\b)|&\w+;/.test(text)) throw new Error(`Markup not converted: ${text}`);
   return text;

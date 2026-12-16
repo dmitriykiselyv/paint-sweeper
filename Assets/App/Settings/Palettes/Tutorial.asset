@@ -21,3 +21,8 @@ MonoBehaviour:
     rgba: 4283809525
   - serializedVersion: 2
     rgba: 4282066200
+  ColorNames:
+  - red
+  - blue
+  - yellow
+  - navy

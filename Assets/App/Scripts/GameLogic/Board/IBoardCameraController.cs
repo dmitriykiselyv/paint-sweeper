@@ -1,3 +1,4 @@
+using System;
 using App.Core.Board;
 using UnityEngine;
 
@@ -5,6 +6,9 @@ namespace App.Gameplay.Board
 {
     public interface IBoardCameraController
     {
+        /// <summary>The player has dragged or pinched the board.</summary>
+        event Action MovedByHand;
+
         bool IsOverview { get; }
         Vector2 Offset { get; }
         float Scale { get; }
@@ -13,6 +17,14 @@ namespace App.Gameplay.Board
         void ShowLevel(BoardState board, bool flyToStart);
 
         void ShowWhole();
+
+        /// <summary>
+        /// Puts the whole board over a card at the bottom of the field. It stays there: a board that moves from step to step
+        /// makes the player hit the neighbour of the cell they see.
+        /// </summary>
+        /// <param name="drop">How low in the free space the board sits, 0 to 1.</param>
+        void ShowOverCard(float cardHeight, float drop);
+
         void FlyToCell(int cell);
 
         /// <summary>Flies to a part of the board and leaves free space above it.</summary>

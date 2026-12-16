@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
+using App.Core.Tutorial;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
+using App.Gameplay.Tutorial;
 using UnityEngine;
 using Zenject;
 
@@ -23,6 +25,7 @@ namespace App.Gameplay.Board
         private readonly IBoardCameraController _camera;
         private readonly IBoardView _board;
         private readonly ILevelSessionService _session;
+        private readonly ITutorialService _tutorial;
         private readonly FeelConfigSO.GestureFeel _feel;
 
         private readonly Dictionary<int, Vector2> _pointers = new Dictionary<int, Vector2>(MaxPointers);
@@ -42,12 +45,13 @@ namespace App.Gameplay.Board
         private Vector2 _pinchBoardPoint;
 
         public BoardInputController(IBoardInputView input, IBoardCameraController camera, IBoardView board,
-            ILevelSessionService session, FeelConfigSO feel)
+            ILevelSessionService session, ITutorialService tutorial, FeelConfigSO feel)
         {
             _input = input;
             _camera = camera;
             _board = board;
             _session = session;
+            _tutorial = tutorial;
             _feel = feel.Gestures;
         }
 
@@ -122,7 +126,7 @@ namespace App.Gameplay.Board
             {
                 if (_camera.IsOverview)
                     _camera.FlyToCell(cell);
-                else
+                else if (_tutorial.Allows(TutorialMove.Cross, cell))
                     _session.ToggleCross(cell);
             }
 
@@ -151,6 +155,8 @@ namespace App.Gameplay.Board
             _isPainted = false;
 
             if (_camera.IsOverview || !(_pressedCell is { } cell) || !_session.Board.IsEmpty(cell))
+                return;
+            if (!_tutorial.Allows(TutorialMove.Paint, cell))
                 return;
 
             _isHolding = true;

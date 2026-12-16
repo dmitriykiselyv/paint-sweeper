@@ -14,6 +14,8 @@ namespace App.Gameplay.Board
 
         private LevelDefinition _level;
         private Vector2 _boardSize;
+        private float _cardHeight;
+        private float _cardDrop;
 
         public BoardCameraModel(FeelConfigSO feel)
         {
@@ -48,6 +50,15 @@ namespace App.Gameplay.Board
         {
             _level = level;
             _boardSize = new Vector2(BoardMetrics.LengthOf(level.Width), BoardMetrics.LengthOf(level.Height));
+            ReserveForCard(0f, 0f);
+        }
+
+        /// <summary>Shows the whole board in what a card at the bottom leaves of the field. 0 gives the field back.</summary>
+        /// <param name="drop">Share of the free height that goes above the board.</param>
+        public void ReserveForCard(float cardHeight, float drop)
+        {
+            _cardHeight = cardHeight;
+            _cardDrop = drop;
             UpdateFitScale();
             Fit();
         }
@@ -67,7 +78,17 @@ namespace App.Gameplay.Board
                 SetView(Offset, Mathf.Max(Scale, FitScale));
         }
 
-        public void Fit() => SetView(Vector2.zero, FitScale);
+        public void Fit()
+        {
+            SetView(Vector2.zero, FitScale);
+            if (_cardHeight <= 0f)
+                return;
+
+            float height = _boardSize.y * Scale;
+            float free = FieldSize.y - CardSpace - height;
+            float above = Mathf.Max(_feel.CardFitMargin.y, free * _cardDrop);
+            Offset = new Vector2(Offset.x, FieldSize.y - above - height);
+        }
 
         /// <param name="cell">Column and row from the bottom left, may point between cells.</param>
         public void CenterOn(Vector2 cell, float scale)
@@ -140,9 +161,16 @@ namespace App.Gameplay.Board
             return _level.IsInside(cell) ? cell : (int?)null;
         }
 
+        /// <summary>On a low screen the card gets only its share, otherwise the board shrinks to a dot.</summary>
+        private float CardSpace => Mathf.Min(_cardHeight + _feel.CardMargin, FieldSize.y * _feel.MaxCardShare);
+
         private void UpdateFitScale()
         {
-            float scale = Mathf.Min((FieldSize.x - _feel.FitMargin) / _boardSize.x, (FieldSize.y - _feel.FitMargin) / _boardSize.y);
+            // Tutorial boards are small and need every unit of height, so their margins are smaller too.
+            Vector2 free = _cardHeight > 0f
+                ? FieldSize - _feel.CardFitMargin - new Vector2(0f, CardSpace)
+                : FieldSize - Vector2.one * _feel.FitMargin;
+            float scale = Mathf.Min(free.x / _boardSize.x, free.y / _boardSize.y);
             FitScale = Mathf.Clamp(scale, .01f, _feel.MaxScale);
         }
 

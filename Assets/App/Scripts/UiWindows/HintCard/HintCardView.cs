@@ -1,4 +1,5 @@
 using App.Gameplay.Config;
+using App.UI.Common;
 using App.Utils;
 using DG.Tweening;
 using TMPro;
@@ -24,24 +25,15 @@ namespace App.UI.HintCard
         [SerializeField] private CanvasGroup _group;
         [SerializeField] private TMP_Text _text;
 
-        [Header("Text tags")]
+        [Tooltip("For the numbers inside the text.")]
         [SerializeField] private TMP_FontAsset _numberFont;
-
-        [Tooltip("Names inside the sprite asset of the text.")]
-        [SerializeField] private string _swatch = "swatch";
-        [SerializeField] private string _checkMark = "check";
 
         private FeelConfigSO.HintFeel _feel;
         private Vector2 _place;
         private float _rise;
         private Sequence _motion;
 
-        public HintTextStyle TextStyle => new HintTextStyle
-        {
-            NumberFont = _numberFont.name,
-            Swatch = _swatch,
-            CheckMark = _checkMark,
-        };
+        public CardTextStyle TextStyle => new CardTextStyle(_numberFont.name);
 
         [Inject]
         private void Construct(FeelConfigSO feel)

@@ -12,6 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: dc69fee801388424ba523f90fdfd3149, type: 3}
   m_Name: LevelCatalog
   m_EditorClassIdentifier: App::App.Gameplay.Level.LevelCatalogSO
+  Tips: {fileID: 4900000, guid: dc4088fa9f692ee4c9b0be7e5bddc870, type: 3}
   Levels:
   - Level: {fileID: 4900000, guid: 593febfc721d15546b73c896ed0251b9, type: 3}
     Palette: {fileID: 11400000, guid: 709e64dd7dbb32649ae2ba61462c4ad8, type: 2}

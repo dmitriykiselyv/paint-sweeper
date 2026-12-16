@@ -14,6 +14,7 @@ namespace App.Gameplay.Config
         public CameraFeel Camera = new CameraFeel();
         public TileFeel Tiles = new TileFeel();
         public HintFeel Hints = new HintFeel();
+        public TutorialFeel Tutorial = new TutorialFeel();
         public ScreenFeel Screens = new ScreenFeel();
         public StreakFeel Streak = new StreakFeel();
         public HapticFeel Haptics = new HapticFeel();
@@ -53,6 +54,18 @@ namespace App.Gameplay.Config
             [Tooltip("Free space around the whole shape, both sides together.")]
             public float FitMargin = 24f;
 
+            [Header("A board over the tutorial card")]
+            public Vector2 CardFitMargin = new Vector2(16f, 12f);
+
+            [Tooltip("Around the card, above and below together.")]
+            public float CardMargin = 22f;
+
+            [Range(0f, 1f)] public float MaxCardShare = .42f;
+
+            [Tooltip("Share of the free height above the board, unless the level has its own.")]
+            [Range(0f, 1f)] public float CardDrop = .6f;
+
+            [Header("Moving")]
             [Tooltip("How far past its edge the board can be dragged.")]
             public float EdgeMargin = 80f;
 
@@ -111,6 +124,29 @@ namespace App.Gameplay.Config
 
             [Tooltip("The card and the frame keep this far from the edges of the field.")]
             public float ScreenMargin = 8f;
+        }
+
+        [Serializable]
+        public class TutorialFeel
+        {
+            [Tooltip("First the player sees the board, then it is veiled, then the card comes.")]
+            public float StartDelay = .65f;
+            public float FirstCardDelay = .32f;
+
+            [Tooltip("Softer than under a hint: the board has to be readable.")]
+            [Range(0f, 1f)] public float VeilAlpha = .5f;
+
+            [Header("From the last move of a goal to the next step")]
+            public float CrossGoalPause = .5f;
+            public float PaintGoalPause = .7f;
+            public float NumberGoalPause = 1.1f;
+
+            [Header("When the next move is shown to a player who is stuck")]
+            public float GhostIdleTime = 10f;
+            [Min(1)] public int GhostMistakes = 3;
+
+            [Header("The tip on the first usual level")]
+            public float TipDelay = .95f;
         }
 
         [Serializable]

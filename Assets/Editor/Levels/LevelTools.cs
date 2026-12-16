@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using App.Core.Levels;
+using App.Core.Tutorial;
 using App.Gameplay.Level;
 using Newtonsoft.Json.Linq;
 using UnityEditor;
@@ -55,6 +56,8 @@ namespace App.Editor.Levels
                 Tutorial = AssetDatabase.LoadAssetAtPath<TextAsset>($"{TutorialFolder}/{level["id"]}.json"),
             }).ToList();
 
+            catalog.Tips = Load<TextAsset>($"{TutorialFolder}/free_tips.json");
+
             BakeVictoryArt(catalog, source);
             EditorUtility.SetDirty(catalog);
             AssetDatabase.SaveAssets();
@@ -85,6 +88,8 @@ namespace App.Editor.Levels
                 try
                 {
                     LevelDefinition level = LevelParser.Parse(entry.Level.text);
+                    if (entry.IsTutorial)
+                        TutorialParser.ParseSteps(entry.Tutorial.text, level);
                     problems.AddRange(LevelValidator.Validate(level).Select(problem => $"{label}: {problem}"));
                     if (!ids.Add(level.Id))
                         problems.Add($"{label}: id {level.Id} is used twice");

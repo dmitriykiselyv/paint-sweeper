@@ -17,7 +17,7 @@ namespace App.UI.HintCard
         private readonly IHintService _hints;
         private readonly ILevelSessionService _session;
         private readonly IBoardView _board;
-        private readonly IBoardHintView _boardHint;
+        private readonly IBoardHighlightView _highlight;
         private readonly IBoardCameraController _camera;
         private readonly IHintCardView _card;
         private readonly FeelConfigSO.HintFeel _feel;
@@ -26,13 +26,13 @@ namespace App.UI.HintCard
         private Rect _area;
         private string _text;
 
-        public HintPresenter(IHintService hints, ILevelSessionService session, IBoardView board, IBoardHintView boardHint,
+        public HintPresenter(IHintService hints, ILevelSessionService session, IBoardView board, IBoardHighlightView highlight,
             IBoardCameraController camera, IHintCardView card, FeelConfigSO feel, SignalBus signalBus)
         {
             _hints = hints;
             _session = session;
             _board = board;
-            _boardHint = boardHint;
+            _highlight = highlight;
             _camera = camera;
             _card = card;
             _feel = feel.Hints;
@@ -68,18 +68,19 @@ namespace App.UI.HintCard
             Hint hint = _hints.Current;
             BoardState board = _session.Board;
             LevelPaletteSO palette = _session.Entry.Palette;
-            HintHighlight highlight = HintHighlight.Create(hint, board);
+            BoardHighlight highlight = HintHighlight.Create(hint, board);
 
             _text = HintTextBuilder.Build(hint, board, palette, _card.TextStyle);
             _area = BoardMetrics.AreaOf(highlight.Cells, board.Level.Width, _feel.FrameMargin);
-            _boardHint.Show(_area, palette);
+            _highlight.ShowVeil(_feel.VeilAlpha);
+            _highlight.ShowFrame(_area, palette.Ink);
             ShowHighlight(highlight);
         }
 
         /// <summary>After the first hinted cell the words are no longer needed. What is left to paint stays lit.</summary>
         private void HandleProgressed()
         {
-            HintHighlight highlight = HintHighlight.Create(_hints.Current, _session.Board);
+            BoardHighlight highlight = HintHighlight.Create(_hints.Current, _session.Board);
             if (highlight.ToPaint.Count < _hints.Current.Cells.Count)
                 _card.Hide();
             ShowHighlight(highlight);
@@ -88,14 +89,14 @@ namespace App.UI.HintCard
         private void HandleClosed()
         {
             _card.Hide();
-            _boardHint.Hide();
+            _highlight.Hide();
             _board.ClearHighlight();
         }
 
-        private void ShowHighlight(HintHighlight highlight)
+        private void ShowHighlight(BoardHighlight highlight)
         {
             _board.ShowHighlight(highlight);
-            _boardHint.ShowMarks(highlight, _hints.Current.Color, _session.Board.Level.Width);
+            _highlight.ShowMarks(highlight, _hints.Current.Color, _session.Entry.Palette, _session.Board.Level.Width);
         }
     }
 }

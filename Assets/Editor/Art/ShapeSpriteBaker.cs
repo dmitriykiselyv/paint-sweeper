@@ -53,8 +53,13 @@ namespace App.Editor.Art
         private const float DigitFontSize = 19f;
         private const int MaxDigit = 8;
 
+        private const int GlyphPixels = 128;
+        private const float GlyphPixelsPerUnit = 8f;
+
         private const int PanelRadius = 64;
         private const int PanelPixelsPerUnit = 400;
+
+        private static readonly Rect GlyphRect = new Rect(-8f, -8f, 16f, 16f);
 
         [MenuItem("Art/Bake Shape Sprites")]
         private static void Bake()
@@ -75,10 +80,11 @@ namespace App.Editor.Art
                 float brightness = Mathf.Lerp(ChipOutlineBrightness, 1f, face);
                 return new Color(brightness, brightness, brightness, RoundedBox(p, ChipSize, ChipRadius));
             });
-            SaveBoardSprite("cross_mark", ChipSize, static p => new Color(1f, 1f, 1f, Cross(p, 2.1f, .75f)));
+            SaveBoardSprite("cross_mark", ChipSize, static p => new Color(1f, 1f, 1f, Cross(p, 2.1f, .75f, PixelsPerUnit)));
             BakeDigits();
             BakeHintMarks();
-            BakeHintTextGlyphs();
+            BakeTextGlyphs();
+            BakeTutorialShapes();
             BakePanel();
             BakeBackgrounds();
             BakeStreak();
@@ -218,27 +224,143 @@ namespace App.Editor.Art
                 Vector4.one * (FrameBorder * PixelsPerUnit), mipMaps: true);
         }
 
-        /// <summary>A colour and a check mark inside the text of a hint, side by side: the sheet of its sprite asset.</summary>
-        private static void BakeHintTextGlyphs()
+        /// <summary>
+        /// Small pictures inside the text of cards, side by side: the sheet of the sprite asset "Text Glyphs". The order is
+        /// the order of its glyphs.
+        /// </summary>
+        private static void BakeTextGlyphs()
         {
-            const int glyphPixels = 128;
-            const float pixelsPerUnit = 8f;
+            Texture2D hand = LoadPicture("Assets/App/UI/Sprites/Tutorial/tutorial_hand.png");
+            Texture2D zoomFill = LoadPicture("Assets/App/UI/Sprites/Hud/hud_icon_zoom_fill.png");
+            Texture2D zoomLine = LoadPicture("Assets/App/UI/Sprites/Hud/hud_icon_zoom_line.png");
+            Texture2D hintFill = LoadPicture("Assets/App/UI/Sprites/Hud/hud_icon_hint_fill.png");
+            Texture2D hintLine = LoadPicture("Assets/App/UI/Sprites/Hud/hud_icon_hint_line.png");
+            Texture2D heart = LoadPicture("Assets/App/UI/Sprites/Hud/hud_icon_heart.png");
+            Color ink = Parse("#34121F");
+            Color accent = Parse("#E32D53");
 
-            var colors = new Color[glyphPixels * glyphPixels * 2];
-            for (int y = 0; y < glyphPixels; y++)
+            // Points are in units of the text, 16 to a glyph, from its middle.
+            var fingertip = new Vector2(-.8f, 3.4f);
+            var handPlace = new Rect(-6.6f, -9f, 13f, 13f);
+            var glyphs = new Func<Vector2, Color>[]
             {
-                for (int x = 0; x < glyphPixels; x++)
+                static p =>
                 {
-                    Vector2 point = (new Vector2(x + .5f, y + .5f) - Vector2.one * (glyphPixels * .5f)) / pixelsPerUnit;
-                    float shape = Coverage(BoxDistance(point, 13f, 3f) * pixelsPerUnit);
-                    float face = Coverage(BoxDistance(point, 10f, 1.5f) * pixelsPerUnit);
+                    float face = Coverage(BoxDistance(p, 10f, 1.5f) * GlyphPixelsPerUnit);
                     float brightness = Mathf.Lerp(.84f, 1f, face);
-                    colors[y * glyphPixels * 2 + x] = new Color(brightness, brightness, brightness, shape);
-                    colors[y * glyphPixels * 2 + glyphPixels + x] = new Color(1f, 1f, 1f, CheckMark(point, .9f, pixelsPerUnit));
+                    return new Color(brightness, brightness, brightness, Coverage(BoxDistance(p, 13f, 3f) * GlyphPixelsPerUnit));
+                },
+                static p => new Color(1f, 1f, 1f, CheckMark(p, .9f, GlyphPixelsPerUnit)),
+                p => Over(Sample(hand, p, handPlace), Tinted(accent, Ring(p - fingertip, 3.1f, .75f))),
+                p => Over(Sample(hand, p, handPlace), Tinted(accent, Rays(p - fingertip))),
+                p => Over(Tinted(ink, Sample(zoomLine, p, GlyphRect).a), Tinted(ink, Sample(zoomFill, p, GlyphRect).a * .2f)),
+                p => Over(Tinted(accent, Sample(hintLine, p, GlyphRect).a), Tinted(accent, Sample(hintFill, p, GlyphRect).a * .28f)),
+                p => Tinted(Parse("#F0506A"), Sample(heart, p, new Rect(-7f, -7f, 14f, 14f)).a),
+                p => Tinted(ink, Cross(p, 3.6f, .95f, GlyphPixelsPerUnit)),
+            };
+
+            int width = GlyphPixels * glyphs.Length;
+            var colors = new Color[width * GlyphPixels];
+            for (int y = 0; y < GlyphPixels; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    var pixel = new Vector2(x % GlyphPixels + .5f, y + .5f);
+                    Vector2 point = (pixel - Vector2.one * (GlyphPixels * .5f)) / GlyphPixelsPerUnit;
+                    colors[y * width + x] = glyphs[x / GlyphPixels](point);
                 }
             }
 
-            Save($"{SharedFolder}/hint_text_glyphs.png", glyphPixels * 2, glyphPixels, colors, 100, Vector4.zero, mipMaps: false);
+            Save($"{SharedFolder}/text_glyphs.png", width, GlyphPixels, colors, 100, Vector4.zero, mipMaps: false);
+            foreach (Texture2D picture in new[] { hand, zoomFill, zoomLine, hintFill, hintLine, heart })
+                Object.DestroyImmediate(picture);
+        }
+
+        private static void BakeTutorialShapes()
+        {
+            const int ringSize = 192;
+            const float ringWidth = 20f;
+            const int outlineSize = PanelRadius * 2 + 4;
+            const float outlineWidth = 7f;
+
+            var ring = new Color[ringSize * ringSize];
+            for (int i = 0; i < ring.Length; i++)
+            {
+                Vector2 point = new Vector2(i % ringSize + .5f, i / ringSize + .5f) - Vector2.one * (ringSize * .5f);
+                float distance = Mathf.Abs(point.magnitude - (ringSize - ringWidth) * .5f + 1f) - ringWidth * .5f;
+                ring[i] = new Color(1f, 1f, 1f, Coverage(distance));
+            }
+
+            Save($"{SharedFolder}/ui_ring.png", ringSize, ringSize, ring, 100, Vector4.zero, mipMaps: true);
+
+            var outline = new Color[outlineSize * outlineSize];
+            for (int i = 0; i < outline.Length; i++)
+            {
+                Vector2 point = new Vector2(i % outlineSize + .5f, i / outlineSize + .5f) - Vector2.one * (outlineSize * .5f);
+                float distance = BoxDistance(point, outlineSize, PanelRadius);
+                outline[i] = new Color(1f, 1f, 1f, Coverage(Mathf.Max(distance, -distance - outlineWidth)));
+            }
+
+            Save($"{SharedFolder}/ui_outline.png", outlineSize, outlineSize, outline, PanelPixelsPerUnit, Vector4.one * PanelRadius, mipMaps: false);
+        }
+
+        private static Texture2D LoadPicture(string path)
+        {
+            var texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+            texture.LoadImage(File.ReadAllBytes(path));
+            return texture;
+        }
+
+        /// <summary>Averages the pixels a glyph pixel covers: the pictures are larger than the glyphs.</summary>
+        private static Color Sample(Texture2D picture, Vector2 point, Rect place)
+        {
+            const int samples = 3;
+
+            var sum = new Vector4();
+            for (int i = 0; i < samples * samples; i++)
+            {
+                Vector2 offset = new Vector2(i % samples - 1, i / samples - 1) / (samples * GlyphPixelsPerUnit);
+                Vector2 uv = (point + offset - place.position) / place.size;
+                if (uv.x < 0f || uv.y < 0f || uv.x > 1f || uv.y > 1f)
+                    continue;
+
+                Color color = picture.GetPixelBilinear(uv.x, uv.y);
+                sum += new Vector4(color.r * color.a, color.g * color.a, color.b * color.a, color.a);
+            }
+
+            return sum.w <= 0f
+                ? Color.clear
+                : new Color(sum.x / sum.w, sum.y / sum.w, sum.z / sum.w, sum.w / (samples * samples));
+        }
+
+        private static Color Tinted(Color color, float alpha) => new Color(color.r, color.g, color.b, alpha);
+
+        private static Color Over(Color top, Color bottom)
+        {
+            float alpha = top.a + bottom.a * (1f - top.a);
+            if (alpha <= 0f)
+                return Color.clear;
+
+            Color color = (top * top.a + bottom * (bottom.a * (1f - top.a))) / alpha;
+            color.a = alpha;
+            return color;
+        }
+
+        private static float Ring(Vector2 point, float radius, float halfWidth) =>
+            Coverage((Mathf.Abs(point.magnitude - radius) - halfWidth) * GlyphPixelsPerUnit);
+
+        /// <summary>Three short strokes over the fingertip.</summary>
+        private static float Rays(Vector2 point)
+        {
+            float distance = float.MaxValue;
+            for (int i = -1; i <= 1; i++)
+            {
+                float angle = i * 52f * Mathf.Deg2Rad;
+                var direction = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle));
+                distance = Mathf.Min(distance, SegmentDistance(point, direction * 1.9f, direction * 3.6f));
+            }
+
+            return Coverage((distance - .6f) * GlyphPixelsPerUnit);
         }
 
         /// <summary>One rounded panel for the whole UI, stretched by its middle. The radius is set by the image's multiplier.</summary>
@@ -385,12 +507,12 @@ namespace App.Editor.Art
         private static float RoundedBox(Vector2 point, float size, float radius) =>
             Coverage(BoxDistance(point, size, radius) * PixelsPerUnit);
 
-        private static float Cross(Vector2 point, float arm, float halfWidth)
+        private static float Cross(Vector2 point, float arm, float halfWidth, float pixelsPerUnit)
         {
             // Both strokes are the same one mirrored, so a single diagonal is measured.
             var corner = new Vector2(Mathf.Abs(point.x), Mathf.Abs(point.y));
             float along = Mathf.Min((corner.x + corner.y) * .5f, arm);
-            return Coverage(((corner - new Vector2(along, along)).magnitude - halfWidth) * PixelsPerUnit);
+            return Coverage(((corner - new Vector2(along, along)).magnitude - halfWidth) * pixelsPerUnit);
         }
 
         private static float CheckMark(Vector2 point, float scale, float pixelsPerUnit)

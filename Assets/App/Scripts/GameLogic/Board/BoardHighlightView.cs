@@ -1,5 +1,5 @@
 using System.Collections.Generic;
-using App.Core.Hints;
+using App.Core.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using DG.Tweening;
@@ -8,7 +8,7 @@ using Zenject;
 
 namespace App.Gameplay.Board
 {
-    public class BoardHintView : MonoBehaviour, IBoardHintView
+    public class BoardHighlightView : MonoBehaviour, IBoardHighlightView
     {
         private static readonly Vector2 CheckMarkOffset = new Vector2(18f, 18f);
 
@@ -18,15 +18,15 @@ namespace App.Gameplay.Board
         [Tooltip("Tiled, so the dashes keep their length whatever the size of the frame is.")]
         [SerializeField] private SpriteRenderer _frame;
 
-        [SerializeField] private HintMarkView _paintMarkPrefab;
-        [SerializeField] private HintMarkView _sharedMarkPrefab;
-        [SerializeField] private HintMarkView _numberMarkPrefab;
-        [SerializeField] private HintMarkView _countedMarkPrefab;
+        [SerializeField] private CellMarkView _paintMarkPrefab;
+        [SerializeField] private CellMarkView _sharedMarkPrefab;
+        [SerializeField] private CellMarkView _numberMarkPrefab;
+        [SerializeField] private CellMarkView _targetMarkPrefab;
+        [SerializeField] private CellMarkView _countedMarkPrefab;
 
-        private readonly Dictionary<HintMarkView, List<HintMarkView>> _marks = new Dictionary<HintMarkView, List<HintMarkView>>();
+        private readonly Dictionary<CellMarkView, List<CellMarkView>> _marks = new Dictionary<CellMarkView, List<CellMarkView>>();
 
         private FeelConfigSO.HintFeel _feel;
-        private LevelPaletteSO _palette;
 
         [Inject]
         private void Construct(FeelConfigSO feel)
@@ -40,43 +40,51 @@ namespace App.Gameplay.Board
             SetAlpha(_frame, 0f);
         }
 
-        private void OnDestroy() => KillFades();
-
-        public void Show(Rect area, LevelPaletteSO palette)
+        private void OnDestroy()
         {
-            KillFades();
-            _palette = palette;
+            _veil.DOKill();
+            _frame.DOKill();
+        }
+
+        public void ShowVeil(float alpha)
+        {
+            _veil.DOKill();
+            _veil.DOFade(alpha, _feel.VeilTime);
+        }
+
+        public void ShowFrame(Rect area, Color color)
+        {
+            _frame.DOKill();
             _frame.transform.localPosition = area.center;
             _frame.size = area.size;
-            _frame.color = palette.Ink;
+            _frame.color = color;
             SetAlpha(_frame, 0f);
-
-            _veil.DOFade(_feel.VeilAlpha, _feel.VeilTime);
             _frame.DOFade(1f, _feel.FrameTime);
         }
 
-        public void ShowMarks(HintHighlight highlight, int color, int boardWidth)
+        public void ShowMarks(BoardHighlight highlight, int color, LevelPaletteSO palette, int boardWidth)
         {
-            Color tile = _palette.Colors[color];
+            Color tile = palette.Colors[color];
             ShowMarks(_paintMarkPrefab, highlight.ToPaint, boardWidth, Vector2.zero, tile, _feel.PulseTime);
             ShowMarks(_sharedMarkPrefab, highlight.Shared, boardWidth, Vector2.zero, tile, 0f);
-            ShowMarks(_numberMarkPrefab, highlight.Numbers, boardWidth, Vector2.zero, _palette.Ink, _feel.OutlineTime);
-            ShowMarks(_countedMarkPrefab, highlight.Counted, boardWidth, CheckMarkOffset, _palette.Ink, 0f);
+            ShowMarks(_numberMarkPrefab, highlight.Numbers, boardWidth, Vector2.zero, palette.Ink, _feel.OutlineTime);
+            ShowMarks(_targetMarkPrefab, highlight.Targets, boardWidth, Vector2.zero, palette.Ink, _feel.OutlineTime);
+            ShowMarks(_countedMarkPrefab, highlight.Counted, boardWidth, CheckMarkOffset, palette.Ink, 0f);
         }
 
         public void Hide()
         {
-            KillFades();
+            ShowVeil(0f);
+            _frame.DOKill();
             SetAlpha(_frame, 0f);
-            _veil.DOFade(0f, _feel.VeilTime);
-            foreach (List<HintMarkView> marks in _marks.Values)
+            foreach (List<CellMarkView> marks in _marks.Values)
                 HideFrom(marks, 0);
         }
 
-        private void ShowMarks(HintMarkView prefab, IReadOnlyList<int> cells, int boardWidth, Vector2 offset, Color color, float beat)
+        private void ShowMarks(CellMarkView prefab, IReadOnlyList<int> cells, int boardWidth, Vector2 offset, Color color, float beat)
         {
-            if (!_marks.TryGetValue(prefab, out List<HintMarkView> marks))
-                _marks[prefab] = marks = new List<HintMarkView>();
+            if (!_marks.TryGetValue(prefab, out List<CellMarkView> marks))
+                _marks[prefab] = marks = new List<CellMarkView>();
 
             for (int i = 0; i < cells.Count; i++)
             {
@@ -88,13 +96,7 @@ namespace App.Gameplay.Board
             HideFrom(marks, cells.Count);
         }
 
-        private void KillFades()
-        {
-            _veil.DOKill();
-            _frame.DOKill();
-        }
-
-        private static void HideFrom(List<HintMarkView> marks, int index)
+        private static void HideFrom(List<CellMarkView> marks, int index)
         {
             for (int i = index; i < marks.Count; i++)
                 marks[i].Hide();
