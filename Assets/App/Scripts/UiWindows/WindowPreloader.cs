@@ -10,8 +10,8 @@ using Zenject;
 namespace App.UI
 {
     /// <summary>
-    /// Creates and draws the result windows once at the start. Otherwise the first win loses four frames right when the
-    /// board begins its flight (measured on a Pixel 6a).
+    /// Creates and draws the result windows once at the start. Otherwise the first win stops for 50-80 ms right when the board
+    /// begins its flight (measured on a Pixel 6a, release build).
     /// </summary>
     public class WindowPreloader : IInitializable, IDisposable
     {
