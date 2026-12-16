@@ -124,7 +124,8 @@ of the total.
 | Debug menu, screen sizes, frame rate, code review, this file | 60 min |
 | Fixes after I played it on a phone next to the prototype | 40 min |
 | Second check of both games on the phone, a smoother pinch | 30 min |
-| **Total** | **6 h 10 min** |
+| Last check against the task, nine screen sizes, small fixes | 45 min |
+| **Total** | **6 h 55 min** |
 
 Planning the work, my decisions and my own checks on the phone are not in the table.
 
