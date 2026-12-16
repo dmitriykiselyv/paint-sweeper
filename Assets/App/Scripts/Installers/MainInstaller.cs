@@ -133,6 +133,7 @@ namespace App.Installers
 
             container.BindInterfacesAndSelfTo<ToastView>().FromInstance(_toastView).AsSingle();
             container.BindInterfacesAndSelfTo<LevelResultPresenter>().AsSingle();
+            container.BindInterfacesAndSelfTo<WindowPreloader>().AsSingle();
         }
 
         /// <summary>DEBUG_MENU is added to the release APK by the build menu. A store build has none of this.</summary>

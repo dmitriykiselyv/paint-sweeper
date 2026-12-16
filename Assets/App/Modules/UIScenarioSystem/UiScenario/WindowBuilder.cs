@@ -70,6 +70,21 @@ namespace Core.UiScenario
             return controller;
         }
 
+        /// <summary>
+        /// Creates a window before it is needed and leaves it on the screen; the caller hides its canvas. Null when there is one.
+        /// </summary>
+        public IWindowController Preload(WindowType type)
+        {
+            if (GetControllerArray(type).Count > 0)
+                return null;
+
+            IWindowController controller = Create(type, 0);
+            List<IWindowController> controllers = GetControllerArray(type);
+            if (!controllers.Contains(controller))
+                controllers.Add(controller);
+            return controller;
+        }
+
         private List<IWindowController> GetControllerArray(WindowType type)
         {
             if (_controllerPool.ContainsKey(type))
