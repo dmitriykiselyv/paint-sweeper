@@ -149,4 +149,5 @@ Besides the [bugs fixed here](#bugs-of-the-prototype-that-are-fixed-here):
 ### What I would do next
 
 A real ad network behind `IAdsGateway`, a remote config provider, a settings screen with sound and vibration switches, and
-a device farm run: so far the game has been seen on one phone and in the Editor at other aspect ratios.
+a device farm run: so far the game has been seen on one phone and in the Editor at nine screen sizes, from 480×800 to a
+tablet and an unfolded foldable.

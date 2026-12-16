@@ -17,6 +17,9 @@ namespace App.DevTools
     public class DebugMenuView : MonoBehaviour
     {
         private const float DesignWidth = 411f;
+
+        // The longest tab still fits. Phones are taller than that, tablets are not and get a smaller menu.
+        private const float DesignHeight = 720f;
         private const float Width = 380f;
         private const float Padding = 12f;
         private const float ButtonHeight = 44f;
@@ -113,8 +116,8 @@ namespace App.DevTools
 
         private void DrawMenu()
         {
-            float height = Screen.height / GUI.matrix.m00;
-            GUILayout.BeginArea(new Rect((DesignWidth - Width) * .5f, height * .1f, Width, height * .8f), _panel);
+            Vector2 screen = new Vector2(Screen.width, Screen.height) / GUI.matrix.m00;
+            GUILayout.BeginArea(new Rect((screen.x - Width) * .5f, screen.y * .1f, Width, screen.y * .8f), _panel);
             GUILayout.BeginHorizontal();
             for (int i = 0; i < Tabs.Length; i++)
             {
@@ -309,7 +312,7 @@ namespace App.DevTools
 
         private void PrepareGui()
         {
-            GUI.matrix = Matrix4x4.Scale(Vector3.one * (Screen.width / DesignWidth));
+            GUI.matrix = Matrix4x4.Scale(Vector3.one * Mathf.Min(Screen.width / DesignWidth, Screen.height / DesignHeight));
             if (_panel != null)
                 return;
 

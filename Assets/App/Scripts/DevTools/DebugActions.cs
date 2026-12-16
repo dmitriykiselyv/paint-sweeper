@@ -10,7 +10,9 @@ using App.Gameplay.Hints.Signals;
 using App.Gameplay.Level;
 using App.Gateways.Ads;
 using App.Gateways.User;
+using App.Modules.UIScenarioSystem.UiScenario.Concrete;
 using App.Services.Ads;
+using Core.UiScenario.Interface;
 using Cysharp.Threading.Tasks;
 using UnityEngine.SceneManagement;
 using Zenject;
@@ -30,11 +32,13 @@ namespace App.DevTools
         private readonly StubAdsGateway _ads;
         private readonly InterstitialPolicy _interstitials;
         private readonly IGameConfigProvider _config;
+        private readonly IWindowHandler _windows;
         private readonly SignalBus _signalBus;
         private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
 
         public DebugActions(ILevelSessionService session, ILevelFlowService flow, IHintService hints, IUserGateway user,
-            StubAdsGateway ads, InterstitialPolicy interstitials, IGameConfigProvider config, SignalBus signalBus)
+            StubAdsGateway ads, InterstitialPolicy interstitials, IGameConfigProvider config, IWindowHandler windows,
+            SignalBus signalBus)
         {
             _session = session;
             _flow = flow;
@@ -43,6 +47,7 @@ namespace App.DevTools
             _ads = ads;
             _interstitials = interstitials;
             _config = config;
+            _windows = windows;
             _signalBus = signalBus;
         }
 
@@ -76,7 +81,17 @@ namespace App.DevTools
             _lifetime.Dispose();
         }
 
-        public void OpenLevel(int number) => _flow.OpenLevel(number - 1);
+        /// <summary>
+        /// From the beginning, even when it is the level being played: a lost one would come back with its lose screen.
+        /// The result screens close only from their own buttons, so here it has to be done for them.
+        /// </summary>
+        public void OpenLevel(int number)
+        {
+            _windows.CloseWindow(WindowType.Win);
+            _windows.CloseWindow(WindowType.Lose);
+            _user.Profile.Snapshot = new LevelSnapshot();
+            _flow.OpenLevel(number - 1);
+        }
 
         public void PaintAllBut(int count)
         {
@@ -152,11 +167,10 @@ namespace App.DevTools
             profile.WinStreak = 0;
             profile.HintsLeft = UserProfile.HintsUntouched;
             profile.Attempts = new List<LevelAttempts>();
-            profile.Snapshot = new LevelSnapshot();
             _user.Save();
             _interstitials.Reset();
             _signalBus.Fire(new HintCountChangedSignal { Count = _hints.HintsLeft });
-            _flow.OpenLevel(0);
+            OpenLevel(1);
         }
 
         private void Paint(int cell)
