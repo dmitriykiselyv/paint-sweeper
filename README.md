@@ -137,12 +137,16 @@ Besides the [bugs fixed here](#bugs-of-the-prototype-that-are-fixed-here):
 
 ### What I would do next
 
-In the order of priority:
+What did not fit into the time, in the order of priority:
 
 1. **A real ad network.** Its place is ready: `IAdsGateway`.
-2. **A remote config**, to change the balance without a new build.
+2. **A remote config**, to change the balance without a new build. The config is read once at the start, so the game would open
+   with the last values it has saved and use the fresh ones from the next start.
 3. **A run on many real devices.** So far it is one phone and nine screen sizes in the Editor, from 480×800 to a tablet and
    an unfolded foldable.
-4. **A settings screen** with sound and vibration switches.
-5. **Skins for tiles and the background**, for example as a reward for a win streak. The colours of a level stay as they are,
+4. **A level editor.** Levels are data already, but the JSON is edited by hand. A window that paints a level and runs the check
+   for solvability right there would let a game designer work without a programmer.
+5. **A settings screen** with sound and vibration switches.
+6. **Localization.** All texts are in English. Those of the tutorial are in JSON, the rest are still in code and prefabs.
+7. **Skins for tiles and the background**, for example as a reward for a win streak. The colours of a level stay as they are,
    they are a part of the puzzle.
