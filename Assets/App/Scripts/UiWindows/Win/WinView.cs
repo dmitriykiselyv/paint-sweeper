@@ -76,6 +76,9 @@ namespace App.UI.Win
         {
             // The flight needs to know where the picture will be.
             LayoutRebuilder.ForceRebuildLayoutImmediate(_layout);
+
+            // In the prototype the rays have a fixed height on the screen and come out from under the edge of the picture.
+            _rays.position = _picture.transform.position;
             _picture.PlayFlight(boardOnScreen, feel);
             _title.Play(feel.TitleDelay);
             _confetti.Play(feel.ConfettiDelay);
