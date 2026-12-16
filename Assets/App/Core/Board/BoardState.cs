@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using App.Core.Levels;
 
@@ -22,6 +23,26 @@ namespace App.Core.Board
             }
 
             EmptyCount = PaintableCount;
+        }
+
+        /// <summary>
+        /// Puts the saved moves back. Cells that do not fit the level are skipped: it could have been edited since.
+        /// </summary>
+        public BoardState(LevelDefinition level, BoardSnapshot snapshot) : this(level)
+        {
+            foreach (int cell in snapshot.PaintedCells)
+            {
+                if (IsOnBoard(cell))
+                    Paint(cell, level.SolutionAt(cell));
+            }
+
+            int crossedCount = Math.Min(snapshot.CrossedCells.Length, snapshot.CrossColors.Length);
+            for (int i = 0; i < crossedCount; i++)
+            {
+                int cell = snapshot.CrossedCells[i];
+                if (IsOnBoard(cell) && IsEmpty(cell))
+                    _crosses[cell] = snapshot.CrossColors[i];
+            }
         }
 
         public LevelDefinition Level { get; }
@@ -124,6 +145,37 @@ namespace App.Core.Board
 
             return broken;
         }
+
+        public BoardSnapshot CreateSnapshot()
+        {
+            var painted = new List<int>();
+            var crossed = new List<int>();
+            var crossColors = new List<int>();
+            for (int cell = 0; cell < Level.CellCount; cell++)
+            {
+                if (!Level.IsInside(cell))
+                    continue;
+
+                bool isGiven = Level.ClueAt(cell) is { IsLatent: false };
+                if (!IsEmpty(cell) && !isGiven)
+                    painted.Add(cell);
+
+                if (_crosses[cell] == 0)
+                    continue;
+
+                crossed.Add(cell);
+                crossColors.Add(_crosses[cell]);
+            }
+
+            return new BoardSnapshot
+            {
+                PaintedCells = painted.ToArray(),
+                CrossedCells = crossed.ToArray(),
+                CrossColors = crossColors.ToArray(),
+            };
+        }
+
+        private bool IsOnBoard(int cell) => cell >= 0 && cell < Level.CellCount;
 
         private int CountAround(int cell, int color)
         {
