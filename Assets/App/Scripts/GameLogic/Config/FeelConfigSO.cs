@@ -13,6 +13,7 @@ namespace App.Gameplay.Config
         public GestureFeel Gestures = new GestureFeel();
         public CameraFeel Camera = new CameraFeel();
         public TileFeel Tiles = new TileFeel();
+        public ScreenFeel Screens = new ScreenFeel();
         public HapticFeel Haptics = new HapticFeel();
 
         [Serializable]
@@ -81,6 +82,21 @@ namespace App.Gameplay.Config
 
             [Tooltip("The contradicted numbers blink a moment after the cell itself, so the eye gets to follow.")]
             public float BrokenClueDelay = .09f;
+        }
+
+        [Serializable]
+        public class ScreenFeel
+        {
+            [Tooltip("From the last cell to the win screen: the player gets to see the finished picture.")]
+            public float WinDelay = 1.15f;
+
+            [Tooltip("From the last heart to the lose screen: the player gets to see the mistake.")]
+            public float LoseDelay = .65f;
+
+            public float ToastTime = 1.8f;
+
+            [Tooltip("The greeting waits until the camera has shown the level.")]
+            public float WelcomeBackDelay = .7f;
         }
 
         /// <summary>Milliseconds: off, on, off, on… The same pulses the prototype gives to navigator.vibrate.</summary>

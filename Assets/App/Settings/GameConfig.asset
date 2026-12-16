@@ -15,3 +15,11 @@ MonoBehaviour:
   Values:
     MaxHearts: 3
     ShowBrokenCluesUpToLevel: 15
+    Revive:
+      Hearts: 1
+      FreeUpToLevel: 5
+    Ads:
+      InterstitialFromLevel: 10
+      InterstitialCooldown: 90
+      InterstitialDelayAfterRewarded: 60
+      BannerFromLevel: 4

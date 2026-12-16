@@ -40,6 +40,11 @@ MonoBehaviour:
     UsedNumberAlpha: 0.32
     MistakeTime: 0.42
     BrokenClueDelay: 0.09
+  Screens:
+    WinDelay: 1.15
+    LoseDelay: 0.65
+    ToastTime: 1.8
+    WelcomeBackDelay: 0.7
   Haptics:
     Place: 000000000e000000
     Mistake: 000000001a000000370000001a000000
