@@ -26,6 +26,8 @@ namespace App.Core.Hints
         /// <summary>The number the move follows from. For Elimination and Solver there is none, so it is the cell itself.</summary>
         public int Subject { get; }
 
+        public bool HasSubjectNumber => Kind != HintKind.Elimination && Kind != HintKind.Solver;
+
         /// <summary>The colour to paint with.</summary>
         public int Color { get; }
 

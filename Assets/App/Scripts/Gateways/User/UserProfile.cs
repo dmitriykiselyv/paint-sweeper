@@ -8,8 +8,16 @@ namespace App.Gateways.User
     [Serializable]
     public class UserProfile
     {
+        public const int HintsUntouched = -1;
+
         /// <summary>The level to open next, from 0.</summary>
         public int LevelIndex;
+
+        /// <summary>
+        /// <see cref="HintsUntouched"/> until the first hint is spent or earned: the starting number belongs to the config
+        /// and may still change.
+        /// </summary>
+        public int HintsLeft = HintsUntouched;
 
         public List<LevelAttempts> Attempts = new List<LevelAttempts>();
         public LevelSnapshot Snapshot = new LevelSnapshot();

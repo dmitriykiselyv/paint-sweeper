@@ -15,6 +15,9 @@ MonoBehaviour:
   Values:
     MaxHearts: 3
     ShowBrokenCluesUpToLevel: 15
+    Hints:
+      StartCount: 3
+      RewardCount: 1
     Revive:
       Hearts: 1
       FreeUpToLevel: 5

@@ -14,6 +14,7 @@ namespace App.Gameplay.Config
         [Tooltip("Up to this level a mistake also blinks the numbers it contradicts: it teaches how the two are connected.")]
         [Min(0)] public int ShowBrokenCluesUpToLevel = 15;
 
+        public HintConfig Hints = new HintConfig();
         public ReviveConfig Revive = new ReviveConfig();
         public AdsConfig Ads = new AdsConfig();
 
@@ -23,6 +24,16 @@ namespace App.Gameplay.Config
             var result = JsonUtility.FromJson<GameConfig>(JsonUtility.ToJson(this));
             JsonUtility.FromJsonOverwrite(json, result);
             return result;
+        }
+
+        [Serializable]
+        public class HintConfig
+        {
+            [Tooltip("Hints a new player has. The next ones are for a rewarded video.")]
+            [Min(0)] public int StartCount = 3;
+
+            [Tooltip("Hints for one rewarded video.")]
+            [Min(1)] public int RewardCount = 1;
         }
 
         [Serializable]
