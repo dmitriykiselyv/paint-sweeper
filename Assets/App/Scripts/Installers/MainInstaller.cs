@@ -25,6 +25,9 @@ using App.UI.Toast;
 using App.UI.Tutorial;
 using UnityEngine;
 using Zenject;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || DEBUG_MENU
+using App.DevTools;
+#endif
 
 namespace App.Installers
 {
@@ -61,6 +64,7 @@ namespace App.Installers
             InstallScriptableObjects();
             InstallGateways(Container);
             InstallGameplay(Container);
+            InstallDevTools(Container);
             SignalsBinding();
 
             Container.BindInterfacesAndSelfTo<AppStarter>().AsSingle().NonLazy();
@@ -129,6 +133,15 @@ namespace App.Installers
 
             container.BindInterfacesAndSelfTo<ToastView>().FromInstance(_toastView).AsSingle();
             container.BindInterfacesAndSelfTo<LevelResultPresenter>().AsSingle();
+        }
+
+        /// <summary>DEBUG_MENU is added to the release APK by the build menu. A store build has none of this.</summary>
+        private static void InstallDevTools(DiContainer container)
+        {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD || DEBUG_MENU
+            container.BindInterfacesAndSelfTo<LevelAutoPlayer>().AsSingle();
+            container.Bind<DebugMenuView>().FromNewComponentOnNewGameObject().WithGameObjectName("[DebugMenu]").AsSingle().NonLazy();
+#endif
         }
 
         private void SignalsBinding()

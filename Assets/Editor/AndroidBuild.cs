@@ -41,6 +41,9 @@ namespace App.Editor
     internal static class AndroidBuild
     {
         private const string MenuRoot = "Build/Android/";
+        /// <summary>The debug menu goes into both APKs: they are for those who check the game. The store build has none.</summary>
+        private const string DebugMenuDefine = "DEBUG_MENU";
+
         private const string CleanBuildItem = MenuRoot + "Clean Build (APKs)";
 
         // A signing key belongs to one game, so the variables carry the product name: PAINTSWEEPER_KEYSTORE_PATH.
@@ -183,6 +186,7 @@ namespace App.Editor
                     target = BuildTarget.Android,
                     targetGroup = BuildTargetGroup.Android,
                     options = options,
+                    extraScriptingDefines = store ? null : new[] { DebugMenuDefine },
                 });
             }
             finally

@@ -45,6 +45,9 @@ namespace App.UI.Hud
         public event Action PreviousLevelClicked;
         public event Action NextLevelClicked;
 
+        /// <summary>The debug menu opens from it.</summary>
+        public Graphic LevelName => _levelName;
+
         private void Awake()
         {
             _fullBottomHeight = _bottomPanel.sizeDelta.y;
