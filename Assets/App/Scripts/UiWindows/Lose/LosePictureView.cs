@@ -38,6 +38,8 @@ namespace App.UI.Lose
             _painted.Show(board, palette);
             _painted.Image.color = Color.white;
             _card.sizeDelta = _painted.Image.rectTransform.sizeDelta + CardPadding;
+            _drained.AlignToPixels();
+            _painted.AlignToPixels();
 
             // Down: 100 % before the last cell would be a lie.
             _percent.SetText("{0}%", Mathf.FloorToInt(progress * 100f));

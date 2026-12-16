@@ -85,7 +85,8 @@ namespace App.UI.Hud
             _view.ShowPalette(palette.Colors, _session.Board.Level.ColorCount, palette.Ink);
             _view.SelectColor(_session.SelectedColor);
 
-            if (signal.IsResumed && _session.Board.HasMoves)
+            // Over the lose screen the greeting would cover what the player is about to lose.
+            if (signal.IsResumed && _session.IsPlaying && _session.Board.HasMoves)
                 _toast.Show("Welcome back — your progress is saved", _feel.Screens.WelcomeBackDelay);
         }
 

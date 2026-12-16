@@ -12,10 +12,8 @@ namespace App.UI.Common
     /// </summary>
     public class MosaicView : MonoBehaviour
     {
-        private const int CellPixels = 16;
-        private const float TileRadius = 10f;
-        private const float TileEdge = 4f;
-        private const float TileEdgeBrightness = .8f;
+        private const float TileRadius = 4f;
+        private const int SmallestStep = 4;
 
         [SerializeField] private RawImage _image;
 
@@ -39,37 +37,51 @@ namespace App.UI.Common
         public void Show(BoardState board, LevelPaletteSO palette)
         {
             DestroyTexture();
-            _texture = Draw(board, palette);
-            _image.texture = _texture;
 
+            // One pixel of the texture is one pixel of the screen, and a tile takes a whole number of them: stretched tiles have
+            // blurred edges and gaps of different width.
             var size = new Vector2(BoardMetrics.LengthOf(board.Level.Width), BoardMetrics.LengthOf(board.Level.Height));
             float scale = Mathf.Min(_maxTileSize / BoardMetrics.CellSize, _maxSize.x / size.x, _maxSize.y / size.y);
-            _image.rectTransform.sizeDelta = size * scale;
+            float pixelsPerUnit = _image.transform.parent.lossyScale.x;
+            int step = Mathf.Max(SmallestStep, Mathf.FloorToInt(BoardMetrics.Step * scale * pixelsPerUnit));
+            int gap = Mathf.Max(1, Mathf.RoundToInt(step * BoardMetrics.Gap / BoardMetrics.Step));
 
-            // There is a gap after the last tile too, and it is not a part of the board.
-            _image.uvRect = new Rect(0f, 0f, size.x / (board.Level.Width * BoardMetrics.Step), size.y / (board.Level.Height * BoardMetrics.Step));
+            _texture = Draw(board, palette, step, gap);
+            _image.texture = _texture;
+            _image.rectTransform.sizeDelta = new Vector2(_texture.width, _texture.height) / pixelsPerUnit;
         }
 
-        private Texture2D Draw(BoardState board, LevelPaletteSO palette)
+        /// <summary>
+        /// Moves the picture by less than a pixel, so that its pixels are not spread over two of the screen. The canvas is a
+        /// screen space overlay: its world units are pixels.
+        /// </summary>
+        public void AlignToPixels()
         {
-            int width = board.Level.Width * CellPixels;
-            int height = board.Level.Height * CellPixels;
+            RectTransform place = _image.rectTransform;
+            Vector3 corner = place.TransformPoint(place.rect.min);
+            place.position += new Vector3(Mathf.Round(corner.x) - corner.x, Mathf.Round(corner.y) - corner.y);
+        }
+
+        private Texture2D Draw(BoardState board, LevelPaletteSO palette, int step, int gap)
+        {
+            int tileSize = step - gap;
+            int width = board.Level.Width * step - gap;
+            int height = board.Level.Height * step - gap;
             var pixels = new Color32[width * height];
-            (float Alpha, float Brightness)[] tile = DrawTile();
+            float[] tile = DrawTile(tileSize);
 
             for (int cell = 0; cell < board.Level.CellCount; cell++)
             {
                 if (!board.Level.IsInside(cell))
                     continue;
 
-                bool isEmpty = board.IsEmpty(cell);
-                Color color = isEmpty ? _emptyColor : Paint(palette.Colors[board.ColorAt(cell)]);
-                int corner = cell / board.Level.Width * CellPixels * width + cell % board.Level.Width * CellPixels;
+                Color color = board.IsEmpty(cell) ? _emptyColor : Paint(palette.Colors[board.ColorAt(cell)]);
+                int corner = cell / board.Level.Width * step * width + cell % board.Level.Width * step;
+                Color32 pixel = color;
                 for (int i = 0; i < tile.Length; i++)
                 {
-                    Color pixel = isEmpty ? color : color * tile[i].Brightness;
-                    pixel.a = color.a * tile[i].Alpha;
-                    pixels[corner + i / CellPixels * width + i % CellPixels] = pixel;
+                    pixel.a = (byte)(color.a * tile[i] * 255f);
+                    pixels[corner + i / tileSize * width + i % tileSize] = pixel;
                 }
             }
 
@@ -88,28 +100,21 @@ namespace App.UI.Common
             return new Color(brightness, brightness, brightness, .5f);
         }
 
-        /// <summary>The same shape as the sprite of a tile, with the gap on its right and top.</summary>
-        private static (float, float)[] DrawTile()
+        /// <summary>Flat, as in the prototype: the edge of a tile on the board would be a smear at this size.</summary>
+        private static float[] DrawTile(int size)
         {
-            const float unitsPerPixel = BoardMetrics.Step / CellPixels;
-
-            var tile = new (float, float)[CellPixels * CellPixels];
+            float radius = TileRadius / BoardMetrics.CellSize * size;
+            float straight = size * .5f - radius;
+            var tile = new float[size * size];
             for (int i = 0; i < tile.Length; i++)
             {
-                Vector2 point = new Vector2(i % CellPixels + .5f, i / CellPixels + .5f) * unitsPerPixel
-                                - Vector2.one * (BoardMetrics.CellSize * .5f);
-                float face = Coverage(point - new Vector2(0f, TileEdge), unitsPerPixel);
-                tile[i] = (Coverage(point, unitsPerPixel), Mathf.Lerp(TileEdgeBrightness, 1f, face));
+                float x = Mathf.Abs(i % size + .5f - size * .5f) - straight;
+                float y = Mathf.Abs(i / size + .5f - size * .5f) - straight;
+                float outside = new Vector2(Mathf.Max(0f, x), Mathf.Max(0f, y)).magnitude - radius;
+                tile[i] = Mathf.Clamp01(.5f - outside);
             }
 
             return tile;
-        }
-
-        private static float Coverage(Vector2 point, float unitsPerPixel)
-        {
-            float straight = BoardMetrics.CellSize * .5f - TileRadius;
-            var corner = new Vector2(Mathf.Max(0f, Mathf.Abs(point.x) - straight), Mathf.Max(0f, Mathf.Abs(point.y) - straight));
-            return Mathf.Clamp01(.5f - (corner.magnitude - TileRadius) / unitsPerPixel);
         }
 
         private void DestroyTexture()

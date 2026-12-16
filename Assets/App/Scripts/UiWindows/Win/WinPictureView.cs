@@ -17,24 +17,19 @@ namespace App.UI.Win
         private const float NameRise = 6f;
 
         private static readonly CubicBezier FlightEase = new CubicBezier(.22f, .9f, .24f, 1f);
-        private static readonly Vector2 CardPadding = new Vector2(34f, 34f);
+        private static readonly Vector2 CardPadding = new Vector2(32f, 32f);
 
         [SerializeField] private MosaicView _mosaic;
         [SerializeField] private Image _art;
         [SerializeField] private TMP_Text _name;
 
-        [Tooltip("Comes when the board has landed on it.")]
+        [Tooltip("As large as this object. Comes when the board has landed on it.")]
         [SerializeField] private CanvasGroup _card;
 
         private Vector2 _namePlace;
-        private Vector3 _mosaicPlace;
         private Sequence _motion;
 
-        private void Awake()
-        {
-            _namePlace = _name.rectTransform.anchoredPosition;
-            _mosaicPlace = _mosaic.Image.rectTransform.localPosition;
-        }
+        private void Awake() => _namePlace = _name.rectTransform.anchoredPosition;
 
         // A closed window goes back to its pool, so it is disabled and not destroyed.
         private void OnDisable() => _motion?.Kill();
@@ -46,7 +41,7 @@ namespace App.UI.Win
             SetAlpha(_mosaic.Image, 1f);
 
             Vector2 size = _mosaic.Image.rectTransform.sizeDelta;
-            ((RectTransform)_card.transform).sizeDelta = size + CardPadding;
+            ((RectTransform)transform).sizeDelta = size + CardPadding;
             _card.alpha = 0f;
 
             _art.sprite = art;
@@ -62,6 +57,10 @@ namespace App.UI.Win
         public void PlayFlight(Rect boardOnScreen, FeelConfigSO.WinFeel feel)
         {
             RectTransform mosaic = _mosaic.Image.rectTransform;
+            mosaic.localScale = Vector3.one;
+            mosaic.localPosition = Vector3.zero;
+            _mosaic.AlignToPixels();
+            Vector3 place = mosaic.localPosition;
             mosaic.position = boardOnScreen.center;
             Vector3 start = mosaic.localPosition;
             float scale = boardOnScreen.width / (mosaic.rect.width * mosaic.parent.lossyScale.x);
@@ -70,7 +69,7 @@ namespace App.UI.Win
             label.anchoredPosition = _namePlace - new Vector2(0f, NameRise);
 
             _motion = DOTween.Sequence()
-                .Append(mosaic.DOLocalMove(_mosaicPlace, feel.BoardFlightTime).From(start).SetEase(FlightEase.AsEase))
+                .Append(mosaic.DOLocalMove(place, feel.BoardFlightTime).From(start).SetEase(FlightEase.AsEase))
                 .Join(mosaic.DOScale(1f, feel.BoardFlightTime).From(scale).SetEase(FlightEase.AsEase))
                 .Append(_card.DOFade(1f, CardTime));
 

@@ -1,6 +1,7 @@
 using System;
 using App.Gameplay.Config;
 using App.UI.Common;
+using App.Utils;
 using Core.EventAggregator.Interface;
 using DG.Tweening;
 using UnityEngine;
@@ -13,11 +14,21 @@ namespace App.UI.Win
         private const float RaysTurnTime = 22f;
         private const float ShineTime = 1.1f;
         private const float ShinePause = 2.1f;
+        private const float ButtonDelay = .45f;
+        private const float ButtonTime = .45f;
+        private const float HaloDelay = 1.2f;
+        private const float HaloTime = 1.7f;
+        private const float HaloPause = .7f;
+        private const float HaloAlpha = .45f;
+        private const float HaloWidth = 14f;
 
         [Header("Content")]
         [SerializeField] private WinPictureView _picture;
         [SerializeField] private JumpingTextView _title;
         [SerializeField] private StreakCounterView _streak;
+
+        [Tooltip("Stacks the parts of the window: the picture has a different size on every level.")]
+        [SerializeField] private RectTransform _layout;
 
         [Header("Decoration")]
         [SerializeField] private ConfettiView _confetti;
@@ -28,10 +39,16 @@ namespace App.UI.Win
 
         [Header("Buttons")]
         [SerializeField] private Button _nextButton;
+        [SerializeField] private CanvasGroup _nextButtonGroup;
+
+        [Tooltip("Under the button and as large as it. Spreads around it and fades.")]
+        [SerializeField] private Image _halo;
 
         private float _shineFrom;
         private Tween _raysTurn;
         private Sequence _shineRun;
+        private Sequence _haloBeat;
+        private Sequence _buttonEntrance;
 
         public Func<WinWindow.BtnClick> Event1 { get; set; }
 
@@ -47,6 +64,8 @@ namespace App.UI.Win
         {
             _raysTurn?.Kill();
             _shineRun?.Kill();
+            _haloBeat?.Kill();
+            _buttonEntrance?.Kill();
             _confetti.Stop();
         }
 
@@ -55,6 +74,8 @@ namespace App.UI.Win
         /// <param name="boardOnScreen">Where the board is at this moment, in pixels.</param>
         public void PlayCelebration(Rect boardOnScreen, FeelConfigSO.WinFeel feel)
         {
+            // The flight needs to know where the picture will be.
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_layout);
             _picture.PlayFlight(boardOnScreen, feel);
             _title.Play(feel.TitleDelay);
             _confetti.Play(feel.ConfettiDelay);
@@ -68,11 +89,30 @@ namespace App.UI.Win
                 .AppendInterval(ShinePause)
                 .Append(_shine.DOAnchorPosX(-_shineFrom, ShineTime).SetEase(Ease.InOutSine))
                 .SetLoops(-1);
+            PlayButton();
         }
 
         public void HideStreak() => _streak.Hide();
 
         public void PlayStreak(int streak, bool isMilestone, FeelConfigSO.StreakFeel feel, Action onCount) =>
             _streak.Play(streak, isMilestone, feel.CountDelay, feel.CountTime, feel.MilestoneTime, onCount);
+
+        private void PlayButton()
+        {
+            _buttonEntrance?.Kill();
+            _buttonEntrance = DOTween.Sequence()
+                .Insert(ButtonDelay, _nextButtonGroup.DOFade(1f, ButtonTime).From(0f))
+                .Insert(ButtonDelay, _nextButton.transform.DOScale(1f, ButtonTime).From(.85f).SetEase(CubicBezier.Spring.AsEase));
+
+            RectTransform halo = _halo.rectTransform;
+            halo.sizeDelta = Vector2.zero;
+            _haloBeat?.Kill();
+            _haloBeat = DOTween.Sequence()
+                .Append(halo.DOSizeDelta(Vector2.one * (HaloWidth * 2f), HaloTime).From(Vector2.zero).SetEase(Ease.InOutSine))
+                .Join(_halo.DOFade(0f, HaloTime).From(HaloAlpha).SetEase(Ease.InOutSine))
+                .AppendInterval(HaloPause)
+                .SetLoops(-1)
+                .SetDelay(HaloDelay);
+        }
     }
 }

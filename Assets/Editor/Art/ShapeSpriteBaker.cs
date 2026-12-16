@@ -50,7 +50,7 @@ namespace App.Editor.Art
         /// <summary>One dash with its gap: the tiled part of a side.</summary>
         private const float FramePeriod = 9f;
 
-        private const float DigitFontSize = 19f;
+        private const float DigitFontSize = 23f;
         private const int MaxDigit = 8;
 
         private const int GlyphPixels = 128;
@@ -89,6 +89,7 @@ namespace App.Editor.Art
             BakeBackgrounds();
             BakeStreak();
             BakeCelebration();
+            BakeWinButton();
 
             AssetDatabase.Refresh();
             Debug.Log("[Art] Shape sprites are baked.");
@@ -317,7 +318,7 @@ namespace App.Editor.Art
                 float distance = p.magnitude;
                 float angle = Mathf.Repeat(Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg, period);
                 float fromEdge = (Mathf.Abs(angle - beam * .5f) - beam * .5f) * Mathf.Deg2Rad * distance;
-                return Coverage(fromEdge) * Mathf.InverseLerp(266f, 92f, distance);
+                return Coverage(fromEdge) * Mathf.InverseLerp(188f, 65f, distance);
             });
             BakeSquare($"{BoardFolder}/wave_ring.png", 512, mipMaps: true, static p => Coverage(Mathf.Abs(p.magnitude - 251f) - 2.5f));
             BakeSquare($"{BoardFolder}/paint_drop.png", 64, mipMaps: true, static p => Coverage(p.magnitude - 30f));
@@ -339,6 +340,81 @@ namespace App.Editor.Art
             }
 
             Save($"{SharedFolder}/confetti_shapes.png", piece * 3, piece, confetti, 100, Vector4.zero, mipMaps: true);
+        }
+
+        /// <summary>The button of the win screen, the arrow on it and the soft shadow under it.</summary>
+        private static void BakeWinButton()
+        {
+            const float scale = 4f;
+            const float edge = 5f;
+            var size = new Vector2(220f, 63f);
+
+            BakeColored($"{SharedFolder}/win_button.png", size, scale, p =>
+            {
+                float down = .5f - p.y / size.y;
+                Color face = ThreeStops(down, .48f, "#4FD38F", "#2AAE6A", "#1E8F55");
+                float lower = 1f - Coverage(BoxDistance(p - new Vector2(0f, edge), size, 22f) * scale);
+                Color color = Color.Lerp(face, Color.black, lower * .18f);
+                color = Color.Lerp(color, Color.white, Gloss(p, size, scale));
+                color.a = Coverage(BoxDistance(p, size, 22f) * scale);
+                return color;
+            });
+
+            BakeColored($"{SharedFolder}/win_button_arrow.png", Vector2.one * 36f, scale, static p =>
+            {
+                const float radius = 17f;
+
+                var tip = new Vector2(6.2f, 0f);
+                float arrow = Mathf.Min(SegmentDistance(p, new Vector2(-6f, 0f), tip),
+                    Mathf.Min(SegmentDistance(p, new Vector2(1.4f, 4.8f), tip), SegmentDistance(p, new Vector2(1.4f, -4.8f), tip)));
+                float lower = 1f - Coverage(((p - new Vector2(0f, 2f)).magnitude - radius) * scale);
+                Color color = Color.Lerp(Color.white, Color.black, lower * .1f);
+                color = Color.Lerp(color, Parse("#1E8F55"), Coverage((arrow - 1.35f) * scale));
+                color.a = Coverage((p.magnitude - radius) * scale);
+                return color;
+            });
+
+            const int shadow = 112;
+            const float blur = 26f;
+            BakeColored($"{SharedFolder}/ui_shadow.png", Vector2.one * shadow, 1f, static p =>
+            {
+                float distance = BoxDistance(p, shadow - blur * 2f, 22f);
+                return new Color(1f, 1f, 1f, Mathf.SmoothStep(1f, 0f, Mathf.InverseLerp(-blur, blur, distance)));
+            }, Vector4.one * 52f);
+        }
+
+        /// <summary>The light on the upper half of the button. Its lower corners are long and flat.</summary>
+        private static float Gloss(Vector2 point, Vector2 button, float scale)
+        {
+            const float top = 4f;
+            const float side = 8f;
+            const float radius = 16f;
+
+            var size = new Vector2(button.x - side * 2f, button.y * .42f);
+            float down = button.y * .5f - top - point.y;
+            var corner = down < size.y * .5f ? new Vector2(radius, radius) : size * .4f;
+            var fromEdge = new Vector2(size.x * .5f - Mathf.Abs(point.x), Mathf.Min(down, size.y - down));
+            if (fromEdge.x <= 0f || fromEdge.y <= 0f)
+                return 0f;
+
+            float inside = 1f;
+            if (fromEdge.x < corner.x && fromEdge.y < corner.y)
+            {
+                var rounding = new Vector2(1f - fromEdge.x / corner.x, 1f - fromEdge.y / corner.y);
+                inside = Coverage((rounding.magnitude - 1f) * corner.y * scale);
+            }
+
+            return inside * .38f * (1f - down / size.y);
+        }
+
+        private static void BakeColored(string path, Vector2 size, float scale, Func<Vector2, Color> shade, Vector4 border = default)
+        {
+            int width = Mathf.RoundToInt(size.x * scale);
+            int height = Mathf.RoundToInt(size.y * scale);
+            var colors = new Color[width * height];
+            for (int i = 0; i < colors.Length; i++)
+                colors[i] = shade((new Vector2(i % width + .5f, i / width + .5f) - new Vector2(width, height) * .5f) / scale);
+            Save(path, width, height, colors, Mathf.RoundToInt(100f * scale), border, mipMaps: false);
         }
 
         private static void BakeSquare(string path, int size, bool mipMaps, Func<Vector2, float> alpha)
@@ -622,10 +698,13 @@ namespace App.Editor.Art
             return straight + Mathf.Atan2(corner.x - straight, corner.y - straight) * radius;
         }
 
-        private static float BoxDistance(Vector2 point, float size, float radius)
+        private static float BoxDistance(Vector2 point, float size, float radius) =>
+            BoxDistance(point, new Vector2(size, size), radius);
+
+        private static float BoxDistance(Vector2 point, Vector2 size, float radius)
         {
-            float x = Mathf.Abs(point.x) - size * .5f + radius;
-            float y = Mathf.Abs(point.y) - size * .5f + radius;
+            float x = Mathf.Abs(point.x) - size.x * .5f + radius;
+            float y = Mathf.Abs(point.y) - size.y * .5f + radius;
             return new Vector2(Mathf.Max(x, 0f), Mathf.Max(y, 0f)).magnitude + Mathf.Min(Mathf.Max(x, y), 0f) - radius;
         }
 
