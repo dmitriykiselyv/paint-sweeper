@@ -1,32 +1,26 @@
 using System;
-using App.Services.Vibration.Signals;
 using UnityEngine;
 using Zenject;
 
 namespace App.Services.Vibration
 {
     /// <summary>
-    /// Placeholder haptics. <c>Handheld.Vibrate()</c> is a single fixed buzz with no control over
-    /// strength or length, and it exists on Android only - so all three levels below currently feel
-    /// identical on Android and do nothing at all on iOS.
+    /// Short vibration patterns on Android. <c>Handheld.Vibrate()</c> cannot do them: it is a single long buzz, while the
+    /// game needs ticks of 12 to 34 ms. Other platforms stay silent.
     /// </summary>
-    /// <remarks>
-    /// The three methods are kept apart anyway, because call sites should say which feedback they
-    /// mean while the implementation is still a stub: swapping in a real haptics plugin then touches
-    /// this file and nothing else.
-    /// </remarks>
     public class VibrationManager : IVibrationManager, IInitializable, IDisposable
     {
         private const string PrefsKey = "settings.vibration";
 
-        private readonly SignalBus _signalBus;
-
         private bool _isEnabled = true;
 
-        public VibrationManager(SignalBus signalBus)
-        {
-            _signalBus = signalBus;
-        }
+#if UNITY_ANDROID && !UNITY_EDITOR
+        private const int VibrationEffectApiLevel = 26;
+        private const int NoRepeat = -1;
+
+        private AndroidJavaObject _vibrator;
+        private AndroidJavaClass _effects;
+#endif
 
         public bool IsEnabled
         {
@@ -43,28 +37,43 @@ namespace App.Services.Vibration
         {
             _isEnabled = PlayerPrefs.GetInt(PrefsKey, 1) == 1;
 
-            _signalBus.Subscribe<LightFeedbackSignal>(LightFeedback);
-            _signalBus.Subscribe<MediumFeedbackSignal>(MediumFeedback);
-            _signalBus.Subscribe<HeavyFeedbackSignal>(HeavyFeedback);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            using var version = new AndroidJavaClass("android.os.Build$VERSION");
+            if (version.GetStatic<int>("SDK_INT") < VibrationEffectApiLevel)
+                return;
+
+            using var player = new AndroidJavaClass("com.unity3d.player.UnityPlayer");
+            using var activity = player.GetStatic<AndroidJavaObject>("currentActivity");
+            _vibrator = activity.Call<AndroidJavaObject>("getSystemService", "vibrator");
+            _effects = new AndroidJavaClass("android.os.VibrationEffect");
+#endif
         }
 
         public void Dispose()
         {
-            _signalBus.TryUnsubscribe<LightFeedbackSignal>(LightFeedback);
-            _signalBus.TryUnsubscribe<MediumFeedbackSignal>(MediumFeedback);
-            _signalBus.TryUnsubscribe<HeavyFeedbackSignal>(HeavyFeedback);
+#if UNITY_ANDROID && !UNITY_EDITOR
+            _vibrator?.Dispose();
+            _effects?.Dispose();
+#endif
         }
 
-        public void LightFeedback() => Vibrate();
-        public void MediumFeedback() => Vibrate();
-        public void HeavyFeedback() => Vibrate();
-
-        private void Vibrate()
+        public void Vibrate(int[] pattern)
         {
-            if (!_isEnabled) return;
+            if (!_isEnabled || pattern.Length == 0)
+                return;
 
 #if UNITY_ANDROID && !UNITY_EDITOR
-            Handheld.Vibrate();
+            if (_vibrator == null)
+            {
+                // Android 7.1 only. This call is also what makes Unity add the VIBRATE permission to the manifest,
+                // so it has to stay even if the minimum version goes up.
+                Handheld.Vibrate();
+                return;
+            }
+
+            using var effect = _effects.CallStatic<AndroidJavaObject>("createWaveform",
+                Array.ConvertAll(pattern, static ms => (long)ms), NoRepeat);
+            _vibrator.Call("vibrate", effect);
 #endif
         }
     }
