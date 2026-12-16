@@ -2,6 +2,8 @@ using System.Collections.Generic;
 using App.Core.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
+using App.Utils;
+using DG.Tweening;
 using UnityEngine;
 using Zenject;
 
@@ -10,9 +12,12 @@ namespace App.Gameplay.Board
     public class BoardView : MonoBehaviour, IBoardView
     {
         private static readonly Color EmptyColor = new Color32(0xEC, 0xEB, 0xE7, 0xFF);
+        private static readonly CubicBezier WaveEase = new CubicBezier(.34f, 1.6f, .5f, 1f);
 
         [SerializeField] private TileView _tilePrefab;
         [SerializeField] private HoldRingView _holdRing;
+        [SerializeField] private WaveRingsView _waveRings;
+        [SerializeField] private PaintSplashView _splash;
 
         // Tiles stay between levels: the biggest board has over 300 of them.
         private readonly List<TileView> _tiles = new List<TileView>();
@@ -21,6 +26,7 @@ namespace App.Gameplay.Board
         private TileView[] _tileByCell;
         private BoardState _board;
         private LevelPaletteSO _palette;
+        private Tween _wave;
 
         [Inject]
         private void Construct(FeelConfigSO feel)
@@ -28,8 +34,12 @@ namespace App.Gameplay.Board
             _feel = feel;
         }
 
+        private void OnDestroy() => _wave?.Kill();
+
         public void Build(BoardState board, LevelPaletteSO palette)
         {
+            _wave?.Kill();
+            gameObject.SetActive(true);
             _board = board;
             _palette = palette;
             _tileByCell = new TileView[board.Level.CellCount];
@@ -64,7 +74,11 @@ namespace App.Gameplay.Board
         public void PlayPlaced(int cell, bool isNumberRevealed)
         {
             TileView tile = _tileByCell[cell];
-            tile.PlayPlaced();
+            if (_feel.Tiles.HasSplash)
+                PlaySplash(cell);
+            else
+                tile.PlayPlaced();
+
             if (isNumberRevealed)
                 tile.PlayRevealRing();
         }
@@ -74,6 +88,34 @@ namespace App.Gameplay.Board
             _tileByCell[cell].PlayMistake(0f);
             for (int i = 0; i < brokenClues.Count; i++)
                 _tileByCell[brokenClues[i]].PlayMistake(_feel.Tiles.BrokenClueDelay);
+        }
+
+        /// <summary>One tween drives all the tiles: a tween for each would be a thousand of them on the biggest shape.</summary>
+        public void PlayWave(int lastCell, float boardScale)
+        {
+            FeelConfigSO.WinFeel feel = _feel.Win;
+            Vector2 start = PositionOf(lastCell);
+            float farthest = 0f;
+            for (int i = 0; i < _tileByCell.Length; i++)
+            {
+                if (_tileByCell[i] == null)
+                    continue;
+
+                _tileByCell[i].StopBody();
+                farthest = Mathf.Max(farthest, DistanceInCells(start, i));
+            }
+
+            float step = Mathf.Min(feel.WaveStep, feel.LongestWave / Mathf.Max(1f, farthest));
+            float duration = farthest * step + feel.WaveTime;
+            _wave?.Kill();
+            _wave = DOVirtual.Float(0f, duration, duration, time => ShowWave(start, step, time)).SetEase(Ease.Linear);
+            _waveRings.Play(start, 1f / boardScale);
+        }
+
+        public void Hide()
+        {
+            _wave?.Kill();
+            gameObject.SetActive(false);
         }
 
         public void PlayNudge(int cell) => _tileByCell[cell].PlayNudge();
@@ -101,6 +143,34 @@ namespace App.Gameplay.Board
             _feel.Gestures.HoldTime, _tileByCell[cell].Layer);
 
         public void HideHold() => _holdRing.Hide();
+
+        private void PlaySplash(int cell)
+        {
+            Vector2 center = PositionOf(cell);
+            _tileByCell[cell].PlaySplash();
+            _splash.Play(center, _palette.Colors[_board.ColorAt(cell)], _feel.Tiles.SplashTime);
+            foreach (int neighbour in _board.Level.NeighboursOf(cell))
+                _tileByCell[neighbour].PlayPush((PositionOf(neighbour) - center) / BoardMetrics.Step * _feel.Tiles.PushDistance);
+        }
+
+        private void ShowWave(Vector2 start, float step, float time)
+        {
+            const float peak = .35f;
+
+            for (int i = 0; i < _tileByCell.Length; i++)
+            {
+                if (_tileByCell[i] == null)
+                    continue;
+
+                float progress = Mathf.Clamp01((time - DistanceInCells(start, i) * step) / _feel.Win.WaveTime);
+                float swell = progress < peak
+                    ? WaveEase.Evaluate(progress / peak)
+                    : 1f - WaveEase.Evaluate((progress - peak) / (1f - peak));
+                _tileByCell[i].SetBodyScale(1f + (_feel.Win.WaveScale - 1f) * swell);
+            }
+        }
+
+        private float DistanceInCells(Vector2 start, int cell) => (PositionOf(cell) - start).magnitude / BoardMetrics.Step;
 
         private void SetLayer(IReadOnlyList<int> cells, TileLayer layer)
         {

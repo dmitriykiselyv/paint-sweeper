@@ -1,4 +1,5 @@
 using System;
+using App.Gameplay.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using App.Services.Vibration;
@@ -29,13 +30,17 @@ namespace App.UI.Win
         private class Controller : Controller<WinView>, BtnClick.ISubscribed
         {
             private readonly ILevelFlowService _flow;
+            private readonly IBoardView _board;
+            private readonly IBoardCameraController _camera;
             private readonly IVibrationManager _vibration;
             private readonly FeelConfigSO _feel;
 
-            public Controller(WinView view, IWindowHandler windowHandler, ILevelFlowService flow, IVibrationManager vibration,
-                FeelConfigSO feel) : base(view, windowHandler)
+            public Controller(WinView view, IWindowHandler windowHandler, ILevelFlowService flow, IBoardView board,
+                IBoardCameraController camera, IVibrationManager vibration, FeelConfigSO feel) : base(view, windowHandler)
             {
                 _flow = flow;
+                _board = board;
+                _camera = camera;
                 _vibration = vibration;
                 _feel = feel;
             }
@@ -44,8 +49,12 @@ namespace App.UI.Win
             {
                 base.Open(openData, animate);
                 var data = (WinOpenData)openData;
-                ConcreteView.ShowArt(data.Art);
+                ConcreteView.Show(data);
                 ShowStreak(data);
+
+                // The copy in the window takes the place of the board and flies on from there.
+                ConcreteView.PlayCelebration(_camera.BoardOnScreen, _feel.Win);
+                _board.Hide();
                 ConcreteView.PlayOpenTransition();
             }
 

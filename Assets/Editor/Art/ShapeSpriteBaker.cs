@@ -88,6 +88,7 @@ namespace App.Editor.Art
             BakePanel();
             BakeBackgrounds();
             BakeStreak();
+            BakeCelebration();
 
             AssetDatabase.Refresh();
             Debug.Log("[Art] Shape sprites are baked.");
@@ -302,6 +303,63 @@ namespace App.Editor.Art
             }
 
             Save($"{SharedFolder}/ui_outline.png", outlineSize, outlineSize, outline, PanelPixelsPerUnit, Vector4.one * PanelRadius, mipMaps: false);
+        }
+
+        /// <summary>The win: rays behind the picture, confetti, the rings of the wave, drops of paint, the light on a button.</summary>
+        private static void BakeCelebration()
+        {
+            // Eleven degrees of light in every twenty four: the turn has to come out even.
+            BakeSquare($"{SharedFolder}/ui_rays.png", 512, mipMaps: false, static p =>
+            {
+                const float period = 24f;
+                const float beam = 11f;
+
+                float distance = p.magnitude;
+                float angle = Mathf.Repeat(Mathf.Atan2(p.y, p.x) * Mathf.Rad2Deg, period);
+                float fromEdge = (Mathf.Abs(angle - beam * .5f) - beam * .5f) * Mathf.Deg2Rad * distance;
+                return Coverage(fromEdge) * Mathf.InverseLerp(266f, 92f, distance);
+            });
+            BakeSquare($"{BoardFolder}/wave_ring.png", 512, mipMaps: true, static p => Coverage(Mathf.Abs(p.magnitude - 251f) - 2.5f));
+            BakeSquare($"{BoardFolder}/paint_drop.png", 64, mipMaps: true, static p => Coverage(p.magnitude - 30f));
+            BakeSquare($"{SharedFolder}/ui_shine.png", 64, mipMaps: false, static p => Mathf.SmoothStep(1f, 0f, Mathf.Abs(p.x) / 30f));
+
+            const int piece = 64;
+            var confetti = new Color[piece * 3 * piece];
+            for (int i = 0; i < confetti.Length; i++)
+            {
+                int x = i % (piece * 3);
+                Vector2 point = new Vector2(x % piece + .5f, i / (piece * 3) + .5f) - Vector2.one * (piece * .5f);
+                float alpha = (x / piece) switch
+                {
+                    0 => Coverage(Mathf.Max(Mathf.Abs(point.x), Mathf.Abs(point.y)) - 31f),
+                    1 => Coverage(point.magnitude - 30f),
+                    _ => Star(point, 31f),
+                };
+                confetti[i] = new Color(1f, 1f, 1f, alpha);
+            }
+
+            Save($"{SharedFolder}/confetti_shapes.png", piece * 3, piece, confetti, 100, Vector4.zero, mipMaps: true);
+        }
+
+        private static void BakeSquare(string path, int size, bool mipMaps, Func<Vector2, float> alpha)
+        {
+            var colors = new Color[size * size];
+            for (int i = 0; i < colors.Length; i++)
+                colors[i] = new Color(1f, 1f, 1f, alpha(new Vector2(i % size + .5f, i / size + .5f) - Vector2.one * (size * .5f)));
+            Save(path, size, size, colors, 100, Vector4.zero, mipMaps);
+        }
+
+        /// <summary>Five points. One tenth of the star is enough, the rest are its reflections.</summary>
+        private static float Star(Vector2 point, float radius)
+        {
+            const float tenth = Mathf.PI / 5f;
+
+            float angle = Mathf.Abs(Mathf.Repeat(Mathf.Atan2(point.x, point.y) + tenth, tenth * 2f) - tenth);
+            Vector2 folded = new Vector2(Mathf.Sin(angle), Mathf.Cos(angle)) * point.magnitude;
+            var tip = new Vector2(0f, radius);
+            Vector2 notch = new Vector2(Mathf.Sin(tenth), Mathf.Cos(tenth)) * (radius * .45f);
+            Vector2 side = (notch - tip).normalized;
+            return Coverage(side.x * (folded.y - tip.y) - side.y * (folded.x - tip.x));
         }
 
         private static Texture2D LoadPicture(string path)

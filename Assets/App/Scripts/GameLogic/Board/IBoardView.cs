@@ -14,6 +14,13 @@ namespace App.Gameplay.Board
         void PlayPlaced(int cell, bool isNumberRevealed);
         void PlayMistake(int cell, IReadOnlyList<int> brokenClues);
 
+        /// <summary>The finished shape swells in a wave that starts from the last cell.</summary>
+        /// <param name="boardScale">The rings around the cell keep their size on the screen whatever the zoom is.</param>
+        void PlayWave(int lastCell, float boardScale);
+
+        /// <summary>Until the next level is built.</summary>
+        void Hide();
+
         /// <summary>A soft "not here".</summary>
         void PlayNudge(int cell);
 

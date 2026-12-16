@@ -78,9 +78,10 @@ namespace App.Gameplay.Board
             _vibration.Vibrate(_feel.Haptics.Mistake);
         }
 
-        private void HandleCompleted()
+        private void HandleCompleted(LevelCompletedSignal signal)
         {
-            _camera.ShowWhole();
+            _view.PlayWave(signal.LastCell, _camera.Scale);
+            _camera.ShowWhole(_feel.Win.CameraDelay);
             _vibration.Vibrate(_feel.Haptics.Win);
         }
 

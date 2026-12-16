@@ -9,5 +9,9 @@ namespace App.Gameplay.Board
 
         void Show(Vector2 offset, float scale);
         void FlyTo(Vector2 offset, float scale, float duration);
+
+        /// <param name="area">In board units.</param>
+        /// <returns>The same area in screen pixels.</returns>
+        Rect ToScreen(Rect area);
     }
 }

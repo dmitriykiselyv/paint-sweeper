@@ -39,6 +39,13 @@ namespace App.Gameplay.Board
                 .SetEase(FlightEase.AsEase);
         }
 
+        public Rect ToScreen(Rect area)
+        {
+            Vector2 min = _camera.WorldToScreenPoint(area.min);
+            Vector2 max = _camera.WorldToScreenPoint(area.max);
+            return new Rect(min, max - min);
+        }
+
         private void Apply(Vector2 offset, float scale)
         {
             _offset = offset;

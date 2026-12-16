@@ -13,10 +13,13 @@ namespace App.Gameplay.Board
         Vector2 Offset { get; }
         float Scale { get; }
 
+        /// <summary>Where the whole shape is seen now, in screen pixels.</summary>
+        Rect BoardOnScreen { get; }
+
         /// <summary>Shows the whole shape and, when asked, flies to the first move shortly after.</summary>
         void ShowLevel(BoardState board, bool flyToStart);
 
-        void ShowWhole();
+        void ShowWhole(float delay = 0f);
 
         /// <summary>
         /// Puts the whole board over a card at the bottom of the field. It stays there: a board that moves from step to step

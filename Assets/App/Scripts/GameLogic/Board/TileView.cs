@@ -156,6 +156,40 @@ namespace App.Gameplay.Board
             PlayRing(PlaceRingColor, 1f, 10f, _feel.PlaceRingTime);
         }
 
+        /// <summary>The tile lands like a drop of thick paint: wide, tall, and at rest again.</summary>
+        public void PlaySplash()
+        {
+            float time = _feel.SplashTime;
+            Color color = _tile.color;
+
+            _bodyMotion?.Kill(complete: true);
+            Raise();
+            _body.localScale = Vector3.one * .86f;
+            _tile.color = Color.Lerp(color, Color.white, .7f);
+            _bodyMotion = DOTween.Sequence()
+                .Append(_body.DOScale(new Vector3(1.2f, .9f, 1f), time * .3f).SetEase(Ease.OutQuad))
+                .Append(_body.DOScale(new Vector3(.93f, 1.08f, 1f), time * .22f).SetEase(Ease.InOutQuad))
+                .Append(_body.DOScale(new Vector3(1.04f, .97f, 1f), time * .2f).SetEase(Ease.InOutQuad))
+                .Append(_body.DOScale(Vector3.one, time * .28f).SetEase(Ease.InOutQuad))
+                .Insert(0f, _tile.DOColor(color, time * .6f))
+                .OnComplete(Lower);
+            PlayRing(WithAlpha(color, .9f), 0f, 14f, time);
+        }
+
+        /// <summary>Makes room for a tile that splashes next to it.</summary>
+        public void PlayPush(Vector2 offset)
+        {
+            _bodyMotion?.Kill(complete: true);
+            _bodyMotion = DOTween.Sequence()
+                .Append(_body.DOLocalMove(offset, _feel.PushTime * .4f).SetEase(Ease.OutQuad))
+                .Append(_body.DOLocalMove(Vector3.zero, _feel.PushTime * .6f).SetEase(CubicBezier.Spring.AsEase));
+        }
+
+        /// <summary>Leaves the body to whoever calls <see cref="SetBodyScale"/>.</summary>
+        public void StopBody() => _bodyMotion?.Kill(complete: true);
+
+        public void SetBodyScale(float scale) => _body.localScale = Vector3.one * scale;
+
         /// <summary>Takes the place of the ring of a painted tile: this one closes in on the number instead of spreading.</summary>
         public void PlayRevealRing() => PlayRing(RevealRingColor, 8f, 0f, _feel.NumberInTime);
 

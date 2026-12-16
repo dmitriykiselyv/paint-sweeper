@@ -16,7 +16,9 @@ namespace App.Gameplay.Config
         public HintFeel Hints = new HintFeel();
         public TutorialFeel Tutorial = new TutorialFeel();
         public ScreenFeel Screens = new ScreenFeel();
+        public WinFeel Win = new WinFeel();
         public StreakFeel Streak = new StreakFeel();
+        public SoundFeel Sounds = new SoundFeel();
         public HapticFeel Haptics = new HapticFeel();
 
         [Serializable]
@@ -97,6 +99,14 @@ namespace App.Gameplay.Config
 
             [Tooltip("The contradicted numbers blink a moment after the cell itself, so the eye gets to follow.")]
             public float BrokenClueDelay = .09f;
+
+            [Header("Paint splash")]
+            [Tooltip("A livelier way to paint a cell: it squashes, throws drops and pushes its neighbours. The prototype has it "
+                     + "in the code but never turns it on.")]
+            public bool HasSplash;
+            public float SplashTime = .55f;
+            public float PushTime = .38f;
+            public float PushDistance = 3f;
         }
 
         [Serializable]
@@ -165,10 +175,44 @@ namespace App.Gameplay.Config
         }
 
         [Serializable]
+        public class WinFeel
+        {
+            [Header("On the board")]
+            [Tooltip("One tile swelling and coming back.")]
+            public float WaveTime = .55f;
+            public float WaveScale = 1.26f;
+
+            [Tooltip("From a cell to the next one. On a big shape the wave is faster, so that it fits into the longest time.")]
+            public float WaveStep = .055f;
+            public float LongestWave = .65f;
+
+            [Tooltip("The camera shows the whole shape a moment after the last cell.")]
+            public float CameraDelay = .3f;
+
+            [Header("On the win screen")]
+            public float BoardFlightTime = .75f;
+            public float TitleDelay = .5f;
+            public float ConfettiDelay = .9f;
+
+            [Tooltip("The mosaic the player has made is seen for a while before it turns into the picture.")]
+            public float PictureDelay = 1.4f;
+            public float PictureTime = .7f;
+        }
+
+        [Serializable]
+        public class SoundFeel
+        {
+            public AudioClip Win;
+            [Range(0f, 1f)] public float WinVolume = 1f;
+            public AudioClip Lose;
+            [Range(0f, 1f)] public float LoseVolume = 1f;
+        }
+
+        [Serializable]
         public class StreakFeel
         {
             [Tooltip("The old number stays this long, so the player sees it grow.")]
-            public float CountDelay = .65f;
+            public float CountDelay = 1.1f;
 
             public float CountTime = .45f;
             public float MilestoneTime = .9f;

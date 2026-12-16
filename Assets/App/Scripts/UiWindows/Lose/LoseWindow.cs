@@ -6,7 +6,6 @@ using Core.EventAggregator;
 using Core.UiScenario;
 using Core.UiScenario.Interface;
 using Cysharp.Threading.Tasks;
-using UnityEngine;
 
 namespace App.UI.Lose
 {
@@ -43,8 +42,7 @@ namespace App.UI.Lose
             public override void Open(object openData, bool animate = true)
             {
                 base.Open(openData, animate);
-                var data = (LoseOpenData)openData;
-                ConcreteView.Show(data.IsReviveFree, Mathf.FloorToInt(data.Progress * 100f), data.Streak);
+                ConcreteView.Show((LoseOpenData)openData);
                 ConcreteView.PlayOpenTransition();
             }
 

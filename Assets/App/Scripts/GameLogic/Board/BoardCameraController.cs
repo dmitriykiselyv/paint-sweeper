@@ -15,7 +15,7 @@ namespace App.Gameplay.Board
         private readonly IBoardCameraView _view;
         private readonly FeelConfigSO _feel;
 
-        private CancellationTokenSource _intro;
+        private CancellationTokenSource _planned;
         private BoardState _board;
         private Vector2? _lastPlaySpot;
 
@@ -32,7 +32,10 @@ namespace App.Gameplay.Board
         public Vector2 Offset => _model.Offset;
         public float Scale => _model.Scale;
 
-        public void Dispose() => CancelIntro();
+        public Rect BoardOnScreen => _view.ToScreen(new Rect(0f, 0f, BoardMetrics.LengthOf(_board.Level.Width),
+            BoardMetrics.LengthOf(_board.Level.Height)));
+
+        public void Dispose() => CancelPlanned();
 
         public void Tick()
         {
@@ -46,7 +49,7 @@ namespace App.Gameplay.Board
 
         public void ShowLevel(BoardState board, bool flyToStart)
         {
-            CancelIntro();
+            CancelPlanned();
             _board = board;
             _lastPlaySpot = null;
             _model.SetFieldSize(_view.FieldSize);
@@ -56,20 +59,26 @@ namespace App.Gameplay.Board
             if (!flyToStart)
                 return;
 
-            _intro = new CancellationTokenSource();
-            FlyToStartAsync(_intro.Token).Forget();
+            _planned = new CancellationTokenSource();
+            FlyToStartAsync(_planned.Token).Forget();
         }
 
-        public void ShowWhole()
+        public void ShowWhole(float delay = 0f)
         {
-            CancelIntro();
-            _model.ReserveForCard(0f, 0f);
-            Fly();
+            CancelPlanned();
+            if (delay <= 0f)
+            {
+                FlyToWhole();
+                return;
+            }
+
+            _planned = new CancellationTokenSource();
+            FlyToWholeAsync(delay, _planned.Token).Forget();
         }
 
         public void ShowOverCard(float cardHeight, float drop)
         {
-            CancelIntro();
+            CancelPlanned();
             _model.ReserveForCard(cardHeight, drop);
             Show();
         }
@@ -82,7 +91,7 @@ namespace App.Gameplay.Board
 
         public Rect FlyToArea(Rect area, float spaceAbove, float margin)
         {
-            CancelIntro();
+            CancelPlanned();
             Rect seenAt = _model.ShowArea(area, spaceAbove, margin);
             Fly();
             return seenAt;
@@ -108,7 +117,7 @@ namespace App.Gameplay.Board
 
         public void Pan(Vector2 offset)
         {
-            CancelIntro();
+            CancelPlanned();
             _model.Pan(offset);
             Show();
             MovedByHand?.Invoke();
@@ -116,7 +125,7 @@ namespace App.Gameplay.Board
 
         public void Pinch(Vector2 boardPoint, Vector2 fieldPoint, float scale)
         {
-            CancelIntro();
+            CancelPlanned();
             _model.Pinch(boardPoint, fieldPoint, scale, _feel.Gestures.PinchRubber);
             Show();
             MovedByHand?.Invoke();
@@ -124,7 +133,7 @@ namespace App.Gameplay.Board
 
         public void Zoom(Vector2 fieldPoint, float factor)
         {
-            CancelIntro();
+            CancelPlanned();
             _model.ZoomAt(fieldPoint, _model.Scale * factor);
             Show();
         }
@@ -147,9 +156,21 @@ namespace App.Gameplay.Board
             FlyToPlay(new Vector2(x, y));
         }
 
+        private async UniTask FlyToWholeAsync(float delay, CancellationToken token)
+        {
+            await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: token);
+            FlyToWhole();
+        }
+
+        private void FlyToWhole()
+        {
+            _model.ReserveForCard(0f, 0f);
+            Fly();
+        }
+
         private void FlyToPlay(Vector2 cell)
         {
-            CancelIntro();
+            CancelPlanned();
             _model.CenterOn(cell, _model.PlayScale);
             Fly();
         }
@@ -157,11 +178,11 @@ namespace App.Gameplay.Board
         private void Show() => _view.Show(_model.Offset, _model.Scale);
         private void Fly() => _view.FlyTo(_model.Offset, _model.Scale, _feel.Camera.FlightTime);
 
-        private void CancelIntro()
+        private void CancelPlanned()
         {
-            _intro?.Cancel();
-            _intro?.Dispose();
-            _intro = null;
+            _planned?.Cancel();
+            _planned?.Dispose();
+            _planned = null;
         }
     }
 }

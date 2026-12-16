@@ -10,7 +10,8 @@ namespace App.UI.Lose
     public class LoseView : ScreenFadeView<LoseWindow>, IPublisher<LoseWindow.BtnClick>
     {
         [Header("Content")]
-        [SerializeField] private TMP_Text _progress;
+        [SerializeField] private LosePictureView _picture;
+        [SerializeField] private PaintDripsView _drips;
         [SerializeField] private TMP_Text _message;
         [SerializeField] private GameObject _streak;
         [SerializeField] private TMP_Text _streakLabel;
@@ -31,18 +32,20 @@ namespace App.UI.Lose
             _restartButton.onClick.AddListener(() => Event1().Publish(LoseWindow.Buttons.Restart));
         }
 
-        public void Show(bool isReviveFree, int progressPercent, int streak)
+        public void Show(LoseOpenData data)
         {
-            bool hasStreak = streak > 0;
+            _picture.Play(data.Board, data.Palette, data.Progress);
+            _drips.Play();
+
+            bool hasStreak = data.Streak > 0;
             _streak.SetActive(hasStreak);
             if (hasStreak)
-                _streakLabel.SetText("Your win streak of {0} will burn!", streak);
+                _streakLabel.SetText("Your win streak of {0} will burn!", data.Streak);
             _message.text = hasStreak
                 ? "Out of lives. A revive keeps your streak and progress, a restart burns the streak."
                 : "Out of lives. Revive and finish the picture — your progress stays.";
-            _progress.SetText("{0}%", progressPercent);
-            _reviveLabel.text = isReviveFree ? "Revive for free" : "Revive +1 life";
-            _adTag.SetActive(!isReviveFree);
+            _reviveLabel.text = data.IsReviveFree ? "Revive for free" : "Revive +1 life";
+            _adTag.SetActive(!data.IsReviveFree);
         }
     }
 }

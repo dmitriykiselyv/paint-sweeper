@@ -264,6 +264,8 @@ namespace App.Tests.Board
             public void FlyTo(Vector2 offset, float scale, float duration)
             {
             }
+
+            public Rect ToScreen(Rect area) => area;
         }
 
         private class FakeInput : IBoardInputView
@@ -301,6 +303,14 @@ namespace App.Tests.Board
             }
 
             public void ShowHighlight(BoardHighlight highlight)
+            {
+            }
+
+            public void PlayWave(int lastCell, float boardScale)
+            {
+            }
+
+            public void Hide()
             {
             }
 

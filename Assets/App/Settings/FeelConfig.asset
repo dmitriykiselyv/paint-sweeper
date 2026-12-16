@@ -44,6 +44,10 @@ MonoBehaviour:
     UsedNumberAlpha: 0.32
     MistakeTime: 0.42
     BrokenClueDelay: 0.09
+    HasSplash: 0
+    SplashTime: 0.55
+    PushTime: 0.38
+    PushDistance: 3
   Hints:
     VeilAlpha: 0.74
     VeilTime: 0.45
@@ -69,10 +73,26 @@ MonoBehaviour:
     LoseDelay: 0.65
     ToastTime: 1.8
     WelcomeBackDelay: 0.7
+  Win:
+    WaveTime: 0.55
+    WaveScale: 1.26
+    WaveStep: 0.055
+    LongestWave: 0.65
+    CameraDelay: 0.3
+    BoardFlightTime: 0.75
+    TitleDelay: 0.5
+    ConfettiDelay: 0.9
+    PictureDelay: 1.4
+    PictureTime: 0.7
   Streak:
-    CountDelay: 0.65
+    CountDelay: 1.1
     CountTime: 0.45
     MilestoneTime: 0.9
+  Sounds:
+    Win: {fileID: 8300000, guid: d6095d62c08671745a8f6135d86d6dff, type: 3}
+    WinVolume: 1
+    Lose: {fileID: 8300000, guid: e84e866a16e27994fbb01162a822e57d, type: 3}
+    LoseVolume: 1
   Haptics:
     Place: 000000000e000000
     Mistake: 000000001a000000370000001a000000

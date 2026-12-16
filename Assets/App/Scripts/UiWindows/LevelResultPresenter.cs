@@ -1,15 +1,16 @@
 using System;
 using System.Threading;
-using App.Core.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
 using App.Gameplay.Streak;
 using App.Modules.UIScenarioSystem.UiScenario.Concrete;
+using App.Services.Audio;
 using App.UI.Lose;
 using App.UI.Win;
 using Core.UiScenario.Interface;
 using Cysharp.Threading.Tasks;
+using UnityEngine;
 using Zenject;
 
 namespace App.UI
@@ -21,19 +22,21 @@ namespace App.UI
         private readonly ILevelSessionService _session;
         private readonly ILevelFlowService _flow;
         private readonly IStreakService _streak;
-        private readonly FeelConfigSO.ScreenFeel _feel;
+        private readonly IAudioManager _audio;
+        private readonly FeelConfigSO _feel;
         private readonly SignalBus _signalBus;
 
         private CancellationTokenSource _pending;
 
         public LevelResultPresenter(IWindowHandler windows, ILevelSessionService session, ILevelFlowService flow,
-            IStreakService streak, FeelConfigSO feel, SignalBus signalBus)
+            IStreakService streak, IAudioManager audio, FeelConfigSO feel, SignalBus signalBus)
         {
             _windows = windows;
             _session = session;
             _flow = flow;
             _streak = streak;
-            _feel = feel.Screens;
+            _audio = audio;
+            _feel = feel;
             _signalBus = signalBus;
         }
 
@@ -52,28 +55,28 @@ namespace App.UI
             CancelPending();
         }
 
-        private void HandleCompleted() => OpenAfterAsync(_feel.WinDelay, WindowType.Win, CreateWinData).Forget();
-        private void HandleFailed() => OpenAfterAsync(_feel.LoseDelay, WindowType.Lose, CreateLoseData).Forget();
+        private void HandleCompleted() =>
+            OpenAfterAsync(_feel.Screens.WinDelay, WindowType.Win, CreateWinData, _feel.Sounds.Win, _feel.Sounds.WinVolume).Forget();
+
+        private void HandleFailed() =>
+            OpenAfterAsync(_feel.Screens.LoseDelay, WindowType.Lose, CreateLoseData, _feel.Sounds.Lose, _feel.Sounds.LoseVolume).Forget();
 
         private object CreateWinData() => _session.Entry.IsTutorial
-            ? new WinOpenData(_session.Entry.VictoryArt, 0, false)
-            : new WinOpenData(_session.Entry.VictoryArt, _streak.Current, _streak.IsMilestone);
+            ? new WinOpenData(_session.Board, _session.Entry, 0, false)
+            : new WinOpenData(_session.Board, _session.Entry, _streak.Current, _streak.IsMilestone);
 
-        private object CreateLoseData()
-        {
-            BoardState board = _session.Board;
-            float progress = 1f - (float)board.EmptyCount / board.PaintableCount;
-            return new LoseOpenData(_flow.IsReviveFree, progress, _streak.Current);
-        }
+        private object CreateLoseData() =>
+            new LoseOpenData(_session.Board, _session.Entry.Palette, _flow.IsReviveFree, _streak.Current);
 
         /// <param name="createData">
         /// Called when the window opens: by then everyone has reacted to the end of the level, the streak included.
         /// </param>
-        private async UniTask OpenAfterAsync(float delay, WindowType window, Func<object> createData)
+        private async UniTask OpenAfterAsync(float delay, WindowType window, Func<object> createData, AudioClip sound, float volume)
         {
             CancelPending();
             _pending = new CancellationTokenSource();
             await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: _pending.Token);
+            _audio.PlaySound(sound, volume);
             _windows.OpenWindow(window, createData());
         }
 
