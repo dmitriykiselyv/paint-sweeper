@@ -139,13 +139,14 @@ Besides the [bugs fixed here](#bugs-of-the-prototype-that-are-fixed-here):
 
 What did not fit into the time, in the order of priority:
 
-1. **A real ad network.** Its place is ready: `IAdsGateway`.
-2. **A remote config**, to change the balance without a new build. The config is read once at the start, so the game would open
-   with the last values it has saved and use the fresh ones from the next start.
-3. **A run on many real devices.** So far it is one phone and nine screen sizes in the Editor, from 480×800 to a tablet and
-   an unfolded foldable.
-4. **A level editor.** Levels are data already, but the JSON is edited by hand. A window that paints a level and runs the check
-   for solvability right there would let a game designer work without a programmer.
+1. **A level editor.** New levels are what keeps players in a puzzle, and after level 100 the game goes round. Levels are data
+   already, but the JSON is edited by hand. A window that paints a level and runs the check for solvability right there would
+   let a game designer work without a programmer.
+2. **A real ad network and analytics.** Their places are ready: `IAdsGateway` and `IAnalyticsService`.
+3. **A remote config**, to change the balance without a new build, once analytics shows what to change. The config is read once
+   at the start, so the game would open with the last values it has saved and use the fresh ones from the next start.
+4. **A run on many real devices** before the release. So far it is one phone and nine screen sizes in the Editor, from 480×800
+   to a tablet and an unfolded foldable.
 5. **A settings screen** with sound and vibration switches.
 6. **Localization.** All texts are in English. Those of the tutorial are in JSON, the rest are still in code and prefabs.
 7. **Skins for tiles and the background**, for example as a reward for a win streak. The colours of a level stay as they are,
