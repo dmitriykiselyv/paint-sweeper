@@ -1,7 +1,7 @@
 # Paint Sweeper
 
 A logic puzzle for Android: an HTML prototype ported to Unity, with a win streak added on top and
-[six bugs of the prototype fixed](#bugs-of-the-prototype-that-are-fixed-here).
+[seven bugs of the prototype fixed](#bugs-of-the-prototype-that-are-fixed-here).
 
 - Unity **6000.3.30f1** (6.3 LTS), URP 2D, C# 9, IL2CPP, ARMv7 + ARM64
 - Scene: `Assets/App/Scenes/Main.unity`
@@ -23,16 +23,18 @@ A logic puzzle for Android: an HTML prototype ported to Unity, with a win streak
 
 ## Bugs of the prototype that are fixed here
 
-Found while porting it and playing the two side by side. Each has a test, except for the order of the windows in the first one.
+Found while porting it and playing the two side by side. All of them are reproduced on their APK 1.0.1, on a Pixel 6a with
+Android 17. Each has a test here, except for the order of the windows in the first one and the picture in the last one.
 
-| # | In the prototype | Here | Confirmed by |
+| # | In the prototype | Here | How to see it in the prototype |
 |---|---|---|---|
-| 1 | **Revive without a ready ad leaves the player stuck.** The lose screen hides first, the ad does not come, and the board takes no more paint. Getting the internet back does not help. | The lose screen stays until the life is really given and says that the ad is not ready. | their APK 1.0.1 on a Pixel 6a: run out of hearts on level 6 with the ad SDK started but no rewarded video loaded |
-| 2 | **The board jumps in the middle of a pinch.** Once it outgrows the screen, it is allowed 80 px past the edge all at once. | That room grows along with the board, so the zoom is smooth. | playing level 4; `clampT` |
-| 3 | **A hint says "needs 0 more".** When the first of two numbers is complete, the text still asks for tiles: "The left 3 needs 0 more, only the dotted tiles can give it". | "The left 3 is complete, so the dotted tiles are not this colour." | running their code over levels 4-100: about one hint in ten |
-| 4 | **Zoom does not zoom back in on levels 4-9.** The second press does nothing. | It returns to where the player was on every level. | their code, `btnOverview` |
-| 5 | **A touch taken away by the system leaves a cross**, for example when a system gesture interrupts it. | Such a touch is not a tap. | their code, `pointercancel` |
-| 6 | **Crosses can still be put after the last heart**, for 0.65 s until the lose screen opens. | The last heart ends the level at once. | their code, `cross` |
+| 1 | **Revive without a ready ad leaves the player stuck.** The lose screen hides first, the ad does not come, and the board takes no more paint. Getting the internet back does not help. | The lose screen stays until the life is really given and says that the ad is not ready. | run out of hearts on level 6 with the ad SDK started but no rewarded video loaded, press Revive |
+| 2 | **The board jumps in the middle of a pinch.** Once it outgrows the screen, it is allowed 80 px past the edge all at once. | The freedom to move grows with every bit of zoom. | zoom in slowly on level 4, with the fingers low on the board. The same recorded gesture: 41 px within one frame there, 9 px at most here |
+| 3 | **A hint says "needs 0 more".** When the first of two numbers is complete, the text still asks for tiles: "The left 3 needs 0 more, only the dotted tiles can give it". | "The left 3 is complete, so the dotted tiles are not this colour." | level 4: follow the hints, the eighth says it. Over levels 4-100 it is about one hint in ten |
+| 4 | **Zoom does not zoom back in on levels 4-9.** The second press does nothing. | It returns to where the player was on every level. | press Zoom twice on level 4 |
+| 5 | **A touch taken away by the system leaves a cross**, for example when a system gesture interrupts it. | Such a touch is not a tap. | cancel a touch: `adb shell "input motionevent DOWN x y; input motionevent CANCEL x y"` |
+| 6 | **Crosses can still be put after the last heart**, for 0.65 s until the lose screen opens. | The last heart ends the level at once. | lose the last heart and tap another cell right away, then revive |
+| 7 | **Hint marks get into the picture on the lose screen**: check marks and dotted frames over the faded board. | The picture is drawn from the board alone. | ask for a hint and lose without making the move |
 
 One more was not a bug but looked like one: after a restart and after reopening the app the camera flew to the first move, as if
 to a random place. Now it does that only on a new level. A level left in the middle opens on the same view, a restarted one stays
@@ -121,7 +123,8 @@ of the total.
 | Win and lose screens, sounds | 15 min |
 | Debug menu, screen sizes, frame rate, code review, this file | 60 min |
 | Fixes after I played it on a phone next to the prototype | 40 min |
-| **Total** | **5 h 40 min** |
+| Second check of both games on the phone, a smoother pinch | 30 min |
+| **Total** | **6 h 10 min** |
 
 Planning the work, my decisions and my own checks on the phone are not in the table.
 
