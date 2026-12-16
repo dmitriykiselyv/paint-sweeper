@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 
 namespace App.Core.Levels
@@ -52,7 +53,7 @@ namespace App.Core.Levels
         public Clue? ClueAt(int cell) => _clues[cell];
 
         /// <summary>Neighbours inside the shape, bottom row first. Hints depend on this order.</summary>
-        public IReadOnlyList<int> NeighboursOf(int cell) => _neighbours[cell];
+        public ReadOnlySpan<int> NeighboursOf(int cell) => _neighbours[cell];
 
         private int[][] BuildNeighbours()
         {
