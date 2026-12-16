@@ -1,0 +1,96 @@
+using System;
+using UnityEngine;
+
+namespace App.Gameplay.Config
+{
+    /// <summary>
+    /// How the game feels: gestures, camera, animation and vibration. Distances are in screen units of the UI canvas,
+    /// where one unit is one CSS pixel of the prototype; times are in seconds.
+    /// </summary>
+    [CreateAssetMenu(fileName = "FeelConfig", menuName = "Paint Sweeper/Feel Config")]
+    public class FeelConfigSO : ScriptableObject
+    {
+        public GestureFeel Gestures = new GestureFeel();
+        public CameraFeel Camera = new CameraFeel();
+        public TileFeel Tiles = new TileFeel();
+        public HapticFeel Haptics = new HapticFeel();
+
+        [Serializable]
+        public class GestureFeel
+        {
+            [Tooltip("How long a finger has to stay on a cell to paint it.")]
+            public float HoldTime = .48f;
+
+            [Tooltip("How far a holding finger may drift inside its cell. A thumb always does over half a second.")]
+            public float HoldSlop = 18f;
+
+            [Tooltip("How far a finger moves before it drags the board.")]
+            public float DragSlop = 8f;
+
+            [Tooltip("Share of the distance beyond the edge the board still follows during a pinch.")]
+            [Range(0f, 1f)] public float PinchRubber = .4f;
+
+            [Tooltip("Mouse wheel zoom, for the Editor.")]
+            public float WheelZoom = .15f;
+        }
+
+        [Serializable]
+        public class CameraFeel
+        {
+            [Tooltip("Cell size a finger hits reliably; the play zoom is chosen to reach it.")]
+            public float TargetCellSize = 56f;
+
+            [Tooltip("Screen width the target cell size is meant for.")]
+            public float DesignWidth = 390f;
+
+            public float MinPlayScale = 1.15f;
+            public float MaxPlayScale = 1.8f;
+            public float MaxScale = 2.4f;
+
+            [Tooltip("Free space around the whole shape, both sides together.")]
+            public float FitMargin = 24f;
+
+            [Tooltip("How far past its edge the board can be dragged.")]
+            public float EdgeMargin = 80f;
+
+            [Tooltip("Up to this ratio to the whole-shape scale the board still counts as zoomed out.")]
+            public float OverviewRatio = 1.15f;
+
+            [Tooltip("A shape that fits the screen at this scale or larger has no overview: its cells are playable as they are.")]
+            public float OverviewMaxFitScale = .7f;
+
+            public float FlightTime = .55f;
+
+            [Tooltip("How long the whole shape is shown before the camera flies to the first move.")]
+            public float IntroDelay = .55f;
+        }
+
+        [Serializable]
+        public class TileFeel
+        {
+            public float PlaceTime = .26f;
+            public float PlaceScale = .74f;
+            public float PlaceRingTime = .3f;
+
+            public float NumberInTime = .45f;
+            public float NumberOutTime = .5f;
+            public float NumberFadeTime = .3f;
+            [Range(0f, 1f)] public float UsedNumberAlpha = .32f;
+
+            public float MistakeTime = .42f;
+
+            [Tooltip("The contradicted numbers blink a moment after the cell itself, so the eye gets to follow.")]
+            public float BrokenClueDelay = .09f;
+        }
+
+        /// <summary>Milliseconds: off, on, off, on… The same pulses the prototype gives to navigator.vibrate.</summary>
+        [Serializable]
+        public class HapticFeel
+        {
+            public int[] Place = { 0, 14 };
+            public int[] Mistake = { 0, 26, 55, 26 };
+            public int[] Heart = { 0, 12, 45, 22 };
+            public int[] Win = { 0, 18, 60, 18, 60, 34 };
+        }
+    }
+}

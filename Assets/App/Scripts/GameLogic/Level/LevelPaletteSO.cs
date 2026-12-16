@@ -15,5 +15,15 @@ namespace App.Gameplay.Level
 
         public Color32 Accent => Colors[1];
         public Color32 Ink => Colors[3];
+
+        /// <summary>Digits and crosses on a tile: dark on a light one, white on the others.</summary>
+        public Color32 TextColorOn(int color)
+        {
+            const float lightTile = 150f;
+
+            Color32 tile = Colors[color];
+            float luminance = .299f * tile.r + .587f * tile.g + .114f * tile.b;
+            return luminance > lightTile ? Ink : new Color32(255, 255, 255, 255);
+        }
     }
 }
