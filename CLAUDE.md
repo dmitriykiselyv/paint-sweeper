@@ -13,6 +13,8 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 | `Assets/App/Core/` | rules, solver and level format, assembly `App.Core`, no `UnityEngine` |
 | `Assets/App/Content/` | levels, tutorial steps, pictures, sounds, fonts |
 | `Assets/App/Settings/LevelCatalog.asset` | level order; each entry holds its file, palette and picture |
+| `Assets/App/Settings/GameConfig.asset` | balance and monetization, read through `IGameConfigProvider` |
+| `Assets/App/Settings/FeelConfig.asset` | gesture, camera and animation numbers, vibration patterns |
 | `Assets/App/Scripts/` | runtime code, assembly `App`; bindings in `Installers/MainInstaller.cs` |
 | `Assets/App/Modules/UIScenarioSystem/` | window system, assembly `UISystem` |
 | `Assets/Editor/` | editor tooling, Android builds (`AndroidBuild.cs`) |
@@ -27,6 +29,10 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 - Game rules and the solver must not depend on `UnityEngine`, so they run in fast EditMode tests.
 - `PrototypeGoldenTests` compares rules, solver and hints with the prototype on all 100 levels. A failure there means
   the game answers differently from the prototype: change the code, not the golden, unless that is the intention.
+- One unit of the HUD canvas is one CSS pixel of the prototype on a phone, and one world unit is one at scale 1, so its
+  numbers go into the game as they are. Change the canvas reference resolution and every gesture changes with it.
+- The project is in gamma colour space on purpose: transparency blends as in a browser.
+- Tiles, digits and UI panels come from **Art → Bake Shape Sprites**; edit the script, not the PNG.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
   `OpenWindow` only logs an error.
 
