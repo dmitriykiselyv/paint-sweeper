@@ -1,3 +1,4 @@
+using Tayx.Graphy;
 using UnityEditor;
 using UnityEditor.Build;
 using UnityEditor.Build.Reporting;
@@ -38,6 +39,21 @@ namespace App.Editor
             GameObject overlay = Object.Instantiate(prefab);
             overlay.name = prefab.name;
             SceneManager.MoveGameObjectToScene(overlay, scene);
+            ShowOnlyFps(overlay);
         }
+
+        /// <summary>The other modules cover the palette and half of the header: the build could not be played as it is.</summary>
+        private static void ShowOnlyFps(GameObject overlay)
+        {
+            var settings = new SerializedObject(overlay.GetComponent<GraphyManager>());
+            SetState(settings, "m_fpsModuleState", GraphyManager.ModuleState.BASIC);
+            SetState(settings, "m_ramModuleState", GraphyManager.ModuleState.OFF);
+            SetState(settings, "m_audioModuleState", GraphyManager.ModuleState.OFF);
+            SetState(settings, "m_advancedModuleState", GraphyManager.ModuleState.OFF);
+            settings.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void SetState(SerializedObject settings, string property, GraphyManager.ModuleState state) =>
+            settings.FindProperty(property).enumValueIndex = (int)state;
     }
 }
