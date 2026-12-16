@@ -1,0 +1,162 @@
+{
+ "steps": [
+  {
+   "type": "info",
+   "subject": [
+    0,
+    2
+   ],
+   "highlight": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "A number counts tiles of its colour around it.\nThis <b>3</b> has 3 neighbours — all of them are red."
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 0,
+   "cell": [
+    0,
+    1
+   ],
+   "subject": [
+    0,
+    2
+   ],
+   "highlight": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "<style=\"Key\">Press and hold</style> a tile to paint it."
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 0,
+   "cell": [
+    1,
+    1
+   ],
+   "subject": [
+    0,
+    2
+   ],
+   "highlight": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "One more red — <style=\"Key\">hold</style>."
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 0,
+   "cell": [
+    1,
+    2
+   ],
+   "subject": [
+    0,
+    2
+   ],
+   "highlight": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "Hold the last red tile —\nthe <b>3</b> is complete.",
+   "expect": {
+    "at": [
+     0,
+     2
+    ],
+    "state": "gone"
+   }
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 0,
+   "cell": [
+    2,
+    1
+   ],
+   "subject": [
+    2,
+    2
+   ],
+   "highlight": [
+    [
+     2,
+     1
+    ]
+   ],
+   "text": "This blue <b>0</b> means no blue tiles around it.\nSo this one must be red!"
+  },
+  {
+   "type": "info",
+   "subject": [
+    1,
+    0
+   ],
+   "highlight": [
+    [
+     0,
+     0
+    ]
+   ],
+   "text": "This <b>3</b> already has its 3 red tiles —\nso the last tile must be blue."
+  },
+  {
+   "type": "info",
+   "palette": true,
+   "setColor": 1,
+   "text": "Use the palette to switch colours."
+  },
+  {
+   "type": "free",
+   "text": "Well done! Now paint the last tile.",
+   "reminder": "<sprite name=\"hold\"> Hold to paint"
+  }
+ ]
+}

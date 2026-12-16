@@ -1,0 +1,53 @@
+{
+  "id": "BIG_butterfly_L8_s11",
+  "name": "Butterfly",
+  "width": 8,
+  "height": 6,
+  "colors": 3,
+  "mask": [
+    "01100110",
+    "01111110",
+    "00100100",
+    "11111111",
+    "11111111",
+    "11100111"
+  ],
+  "solution": [
+    [-1,2,0,-1,-1,1,2,-1],
+    [-1,2,1,0,1,1,1,-1],
+    [-1,-1,1,-1,-1,1,-1,-1],
+    [1,2,1,1,0,1,0,1],
+    [1,2,1,0,0,1,1,2],
+    [2,1,0,-1,-1,1,1,2]
+  ],
+  "clues": [
+    {"x":1,"y":0,"color":2,"num":1},
+    {"x":2,"y":0,"color":0,"num":1},
+    {"x":5,"y":0,"color":1,"num":3,"latent":true},
+    {"x":6,"y":0,"color":2,"num":0},
+    {"x":1,"y":1,"color":2,"num":1,"latent":true},
+    {"x":2,"y":1,"color":1,"num":1},
+    {"x":4,"y":1,"color":1,"num":3,"latent":true},
+    {"x":5,"y":1,"color":1,"num":4,"latent":true},
+    {"x":2,"y":2,"color":1,"num":3,"latent":true},
+    {"x":5,"y":2,"color":1,"num":4,"latent":true},
+    {"x":0,"y":3,"color":1,"num":1},
+    {"x":3,"y":3,"color":1,"num":3,"latent":true},
+    {"x":4,"y":3,"color":0,"num":2,"latent":true},
+    {"x":5,"y":3,"color":1,"num":3,"latent":true},
+    {"x":6,"y":3,"color":0,"num":0},
+    {"x":7,"y":3,"color":1,"num":1,"latent":true},
+    {"x":0,"y":4,"color":1,"num":2},
+    {"x":1,"y":4,"color":2,"num":2,"latent":true},
+    {"x":2,"y":4,"color":1,"num":3},
+    {"x":3,"y":4,"color":0,"num":3,"latent":true},
+    {"x":4,"y":4,"color":0,"num":2},
+    {"x":5,"y":4,"color":1,"num":4,"latent":true},
+    {"x":6,"y":4,"color":1,"num":5,"latent":true},
+    {"x":7,"y":4,"color":2,"num":1,"latent":true},
+    {"x":1,"y":5,"color":1,"num":2},
+    {"x":2,"y":5,"color":0,"num":1,"latent":true},
+    {"x":5,"y":5,"color":1,"num":3},
+    {"x":6,"y":5,"color":1,"num":3,"latent":true}
+  ]
+}

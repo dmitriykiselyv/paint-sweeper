@@ -1,0 +1,26 @@
+{
+  "id": "TUT_first_steps",
+  "name": "First Steps",
+  "hideName": true,
+  "noCross": true,
+  "fieldDrop": 0.9,
+  "width": 3,
+  "height": 3,
+  "colors": 2,
+  "mask": [
+    "111",
+    "111",
+    "111"
+  ],
+  "solution": [
+    [1,0,1],
+    [0,0,0],
+    [0,0,1]
+  ],
+  "clues": [
+    {"x":0,"y":2,"color":0,"num":3},
+    {"x":2,"y":2,"color":1,"num":0},
+    {"x":1,"y":0,"color":0,"num":3},
+    {"x":2,"y":0,"color":1,"num":0}
+  ]
+}

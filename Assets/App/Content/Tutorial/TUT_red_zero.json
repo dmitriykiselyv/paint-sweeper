@@ -1,0 +1,172 @@
+{
+ "steps": [
+  {
+   "type": "info",
+   "setColor": 1,
+   "highlight": [
+    [
+     0,
+     1
+    ],
+    [
+     2,
+     1
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "text": "This level has only red numbers,\nbut you'll still need <color=#40B8CE><b>blue</b></color> tiles."
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 1,
+   "cell": [
+    1,
+    1
+   ],
+   "subject": [
+    0,
+    1
+   ],
+   "highlight": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "A red <b>0</b>: no red tiles around it.\n<style=\"Key\">Hold</style> to paint them <color=#40B8CE><b>blue</b></color>."
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 1,
+   "cell": [
+    0,
+    0
+   ],
+   "subject": [
+    0,
+    1
+   ],
+   "highlight": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "A red <b>0</b>: no red tiles around it.\n<style=\"Key\">Hold</style> to paint them <color=#40B8CE><b>blue</b></color>."
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 1,
+   "cell": [
+    1,
+    2
+   ],
+   "subject": [
+    0,
+    1
+   ],
+   "highlight": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "A red <b>0</b>: no red tiles around it.\n<style=\"Key\">Hold</style> to paint them <color=#40B8CE><b>blue</b></color>."
+  },
+  {
+   "type": "action",
+   "action": "hold",
+   "color": 1,
+   "cell": [
+    0,
+    2
+   ],
+   "subject": [
+    0,
+    1
+   ],
+   "highlight": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     0
+    ],
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     2
+    ],
+    [
+     1,
+     2
+    ]
+   ],
+   "text": "A red <b>0</b>: no red tiles around it.\n<style=\"Key\">Hold</style> to paint them <color=#40B8CE><b>blue</b></color>."
+  },
+  {
+   "type": "free",
+   "text": "Now finish it yourself.",
+   "reminder": "<sprite name=\"hold\"> Hold to paint"
+  }
+ ]
+}

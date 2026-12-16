@@ -1,0 +1,156 @@
+{
+ "steps": [
+  {
+   "type": "info",
+   "setColor": 1,
+   "subject": [
+    4,
+    4
+   ],
+   "highlight": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "text": "This blue <b>0</b> means no blue tiles around it."
+  },
+  {
+   "type": "action",
+   "action": "tap",
+   "color": 1,
+   "cell": [
+    3,
+    3
+   ],
+   "subject": [
+    4,
+    4
+   ],
+   "highlight": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "text": "These tiles can't be blue.\n<style=\"Key\">Tap</style> to mark them with a blue ✕."
+  },
+  {
+   "type": "action",
+   "action": "tap",
+   "color": 1,
+   "cell": [
+    4,
+    3
+   ],
+   "subject": [
+    4,
+    4
+   ],
+   "highlight": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "text": "These tiles can't be blue.\n<style=\"Key\">Tap</style> to mark them with a blue ✕."
+  },
+  {
+   "type": "info",
+   "text": "✕ marks are just notes.\nUse them when you get stuck."
+  },
+  {
+   "type": "goal",
+   "color": 2,
+   "subject": [
+    4,
+    2
+   ],
+   "highlight": [
+    [
+     4,
+     1
+    ],
+    [
+     3,
+     2
+    ],
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "until": {
+    "at": [
+     4,
+     2
+    ],
+    "state": "used"
+   },
+   "text": "This <b>1</b> already has its yellow tile —\nso the rest around it aren't yellow. Mark them ✕."
+  },
+  {
+   "type": "info",
+   "highlight": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "text": "These tiles are neither yellow nor blue —\nso they're red."
+  },
+  {
+   "type": "goal",
+   "color": 0,
+   "highlight": [
+    [
+     3,
+     3
+    ],
+    [
+     4,
+     3
+    ]
+   ],
+   "until": {
+    "do": "paint",
+    "cells": [
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      3
+     ]
+    ]
+   },
+   "text": "Paint them."
+  },
+  {
+   "type": "free",
+   "text": "Now finish it yourself.\nCorrect tiles can reveal new numbers.",
+   "reminder": "<sprite name=\"hold\"> Hold to paint  ·  <sprite name=\"tap\"> Tap to mark ✕"
+  }
+ ]
+}

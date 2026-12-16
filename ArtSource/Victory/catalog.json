@@ -1,0 +1,1069 @@
+{
+ "palettes": [
+  {
+   "name": "Tutorial",
+   "colors": [
+    "#E32D53",
+    "#40B8CE",
+    "#F5BE55",
+    "#18253B"
+   ]
+  },
+  {
+   "name": "Bright",
+   "colors": [
+    "#E0335A",
+    "#47C2DC",
+    "#F6A6C2",
+    "#1F2B45"
+   ]
+  },
+  {
+   "name": "Sunset",
+   "colors": [
+    "#F36F21",
+    "#1FA3A0",
+    "#FFD45C",
+    "#3B1F4A"
+   ]
+  },
+  {
+   "name": "Berry",
+   "colors": [
+    "#D63C8F",
+    "#2EC4A0",
+    "#C9B6F5",
+    "#22264B"
+   ]
+  },
+  {
+   "name": "Ocean",
+   "colors": [
+    "#2F6BE0",
+    "#FF6B5B",
+    "#F5B971",
+    "#142A4A"
+   ]
+  },
+  {
+   "name": "Garden",
+   "colors": [
+    "#2FA866",
+    "#E0335A",
+    "#FFAD80",
+    "#173B2E"
+   ]
+  },
+  {
+   "name": "Candy",
+   "colors": [
+    "#7A5AF8",
+    "#FF5C9A",
+    "#82E0E6",
+    "#241E4E"
+   ]
+  },
+  {
+   "name": "Retro",
+   "colors": [
+    "#F2A93B",
+    "#E8553E",
+    "#8FD3F4",
+    "#2A2E36"
+   ]
+  },
+  {
+   "name": "Lagoon",
+   "colors": [
+    "#0FA3B1",
+    "#F25F5C",
+    "#FFE08A",
+    "#1D3557"
+   ]
+  }
+ ],
+ "levels": [
+  {
+   "id": "TUT_first_steps",
+   "palette": "Tutorial"
+  },
+  {
+   "id": "TUT_red_zero",
+   "palette": "Tutorial"
+  },
+  {
+   "id": "TUT_cat",
+   "palette": "Tutorial"
+  },
+  {
+   "id": "BIG_heart_L4_s24",
+   "palette": "Bright",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_leaf_L5_s1",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_star_L6_s3",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_flower_L7_s2",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_butterfly_L8_s11",
+   "palette": "Garden",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_sun_L9_s1",
+   "palette": "Candy",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_moon_L10_s1e",
+   "palette": "Retro",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_drop_L11_s1e",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_bear_L12_s1e",
+   "palette": "Bright",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_mushroom_L13_s1e",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_tree_L14_s1e",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_house_L15_s1e",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_cat_L16_s3",
+   "palette": "Garden",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_apple_L17_s1",
+   "palette": "Candy",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_cloud_L18_s2",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_umbrella_L19_s6",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_bell_L20_s1",
+   "palette": "Bright",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_crown_L21_s1",
+   "palette": "Sunset",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_mug_L22_s2",
+   "palette": "Berry",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_rocket_L23_s1",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_ghost_L24_s2",
+   "palette": "Garden",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_bird_L25_s1",
+   "palette": "Candy",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_snowman_L26_s2",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_gem_L27_s4",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_egg_L28_s2",
+   "palette": "Bright",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_pear_L29_s1",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_turtle_L30_s3",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_whale_L31_s7",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_bunny_L32_s3",
+   "palette": "Garden",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_bear_L33_s3",
+   "palette": "Candy",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_bolt_L34_s1",
+   "palette": "Retro",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_shield_L35_s9",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_icecream_L36_s1",
+   "palette": "Bright",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_cactus_L37_s1",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_sailboat_L38_s6",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_balloon_L39_s4",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_cherry_L40_s1",
+   "palette": "Garden",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_key_L41_s4",
+   "palette": "Candy",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_lock_L42_s3",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_trophy_L43_s1",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_pencil_L44_s5",
+   "palette": "Bright",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_camera_L45_s1",
+   "palette": "Sunset",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_planet_L46_s6",
+   "palette": "Berry",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_owl_L47_s3",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_penguin_L48_s1",
+   "palette": "Garden",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_strawberry_L49_s4",
+   "palette": "Candy",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_car_L50_s7",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_butterfly_L51_s1",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_crab_L52_s1",
+   "palette": "Bright",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_duck_L53_s11",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_heart_L54_s13",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_fish_L55_s5",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_star_L56_s2",
+   "palette": "Garden",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_flower_L57_s4",
+   "palette": "Candy",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_pear_L58_s10",
+   "palette": "Retro",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_sun_L59_s4",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_moon_L60_s2",
+   "palette": "Bright",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_drop_L61_s5",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_leaf_L62_s13",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_mushroom_L63_s5",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_tree_L64_s3",
+   "palette": "Garden",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_house_L65_s4",
+   "palette": "Candy",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_cat_L66_s14",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_apple_L67_s5",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_cloud_L68_s1",
+   "palette": "Bright",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_umbrella_L69_s2",
+   "palette": "Sunset",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_bell_L70_s7",
+   "palette": "Berry",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_crown_L71_s4",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_mug_L72_s1",
+   "palette": "Garden",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_rocket_L73_s10",
+   "palette": "Candy",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_ghost_L74_s21",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_bird_L75_s6",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_snowman_L76_s1",
+   "palette": "Bright",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_gem_L77_s3",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_egg_L78_s5",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_pear_L79_s2",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_turtle_L80_s1",
+   "palette": "Garden",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_whale_L81_s4",
+   "palette": "Candy",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_bunny_L82_s1",
+   "palette": "Retro",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_bear_L83_s11",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_bolt_L84_s3",
+   "palette": "Bright",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_shield_L85_s8",
+   "palette": "Sunset",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_icecream_L86_s1",
+   "palette": "Berry",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_cactus_L87_s6",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_sailboat_L88_s3",
+   "palette": "Garden",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  },
+  {
+   "id": "BIG_balloon_L89_s1",
+   "palette": "Candy",
+   "artPalette": [
+    "#F1F4FB",
+    "#F0606E",
+    "#3F6FD8",
+    "#14245C"
+   ]
+  },
+  {
+   "id": "BIG_cherry_L90_s2",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBF1EB",
+    "#3FA6D8",
+    "#D0653F",
+    "#4A1D12"
+   ]
+  },
+  {
+   "id": "BIG_key_L91_s4",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F7F0F5",
+    "#F3A27A",
+    "#A2457F",
+    "#3A1230"
+   ]
+  },
+  {
+   "id": "BIG_lock_L92_s25",
+   "palette": "Bright",
+   "artPalette": [
+    "#ECF7F7",
+    "#DB4473",
+    "#1A9E9E",
+    "#0B393C"
+   ]
+  },
+  {
+   "id": "BIG_trophy_L93_s3",
+   "palette": "Sunset",
+   "artPalette": [
+    "#EEF3FB",
+    "#E8B94A",
+    "#2C6BC0",
+    "#0E2548"
+   ]
+  },
+  {
+   "id": "BIG_pencil_L94_s6",
+   "palette": "Berry",
+   "artPalette": [
+    "#EEF7F2",
+    "#F49A62",
+    "#1F9D76",
+    "#0D3B30"
+   ]
+  },
+  {
+   "id": "BIG_camera_L95_s3",
+   "palette": "Ocean",
+   "artPalette": [
+    "#F0F3F7",
+    "#F5822F",
+    "#3E5C82",
+    "#142337"
+   ]
+  },
+  {
+   "id": "BIG_planet_L96_s5",
+   "palette": "Garden",
+   "artPalette": [
+    "#FDF1E8",
+    "#E84E5F",
+    "#1E8A96",
+    "#34121F"
+   ]
+  },
+  {
+   "id": "BIG_owl_L97_s6",
+   "palette": "Candy",
+   "artPalette": [
+    "#F6F0FA",
+    "#3FC7A0",
+    "#8650CF",
+    "#2D1450"
+   ]
+  },
+  {
+   "id": "BIG_penguin_L98_s7",
+   "palette": "Retro",
+   "artPalette": [
+    "#FBEFF0",
+    "#46C4A6",
+    "#C23B4F",
+    "#43121D"
+   ]
+  },
+  {
+   "id": "BIG_strawberry_L99_s9",
+   "palette": "Lagoon",
+   "artPalette": [
+    "#F3F2FB",
+    "#E6AA34",
+    "#5B53D6",
+    "#1F1B50"
+   ]
+  },
+  {
+   "id": "BIG_car_L100_s2",
+   "palette": "Bright",
+   "artPalette": [
+    "#EEF5EF",
+    "#F06C5C",
+    "#3B8C5C",
+    "#133221"
+   ]
+  }
+ ]
+}

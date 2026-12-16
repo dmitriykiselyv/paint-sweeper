@@ -1,0 +1,10 @@
+{
+ "tips": [
+  {
+   "text": "Big shapes from here. <b>Drag</b> to move, <b>pinch</b> to zoom.",
+   "reminder": "<sprite name=\"zoom\"> whole shape  ·  <sprite name=\"hint\"> find a move  ·  a wrong colour costs <sprite name=\"heart\">",
+   "autoHide": 5000,
+   "hideOnMove": true
+  }
+ ]
+}
