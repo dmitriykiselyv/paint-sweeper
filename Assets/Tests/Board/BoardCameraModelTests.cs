@@ -131,6 +131,7 @@ namespace App.Tests.Board
 
         [TestCase(20, 12)]
         [TestCase(8, 14)]
+        [TestCase(8, 7, TestName = "The board of level 4 does not jump")]
         public void APinchNeverMakesTheBoardJump(int width, int height)
         {
             const float step = .002f;
@@ -144,9 +145,25 @@ namespace App.Tests.Board
                 _model.Pinch(point, fingers, scale, .4f);
 
                 // Nothing on the board moves faster than its far end would with one corner held still.
-                float fastest = step * 3f * Mathf.Max(BoardMetrics.LengthOf(width), BoardMetrics.LengthOf(height));
+                float fastest = step * 2f * Mathf.Max(BoardMetrics.LengthOf(width), BoardMetrics.LengthOf(height));
                 Assert.That((_model.Offset - previous).magnitude, Is.LessThan(fastest), $"At the scale {scale}.");
                 previous = _model.Offset;
+            }
+        }
+
+        /// <summary>Measured on a phone: here the prototype moves the board by 41 pixels within a frame.</summary>
+        [Test]
+        public void TheCellBetweenTheFingersStaysThereOnTheWayIn()
+        {
+            _model.SetBoard(Board(8, 7));
+            _model.CenterOn(new Vector2(4, 3), _model.PlayScale);
+            var fingers = new Vector2(115f, 190f);
+            Vector2 point = _model.ToBoard(fingers);
+
+            for (float scale = _model.Scale; scale < 2.4f; scale += .01f)
+            {
+                _model.Pinch(point, fingers, scale, 0f);
+                Assert.That(_model.ToBoard(fingers).y, Is.EqualTo(point.y).Within(1f), $"At the scale {scale}.");
             }
         }
 

@@ -185,19 +185,22 @@ namespace App.Gameplay.Board
         {
             Scale = scale;
             Offset = new Vector2(
-                ClampAxis(offset.x, _boardSize.x * scale, FieldSize.x),
-                ClampAxis(offset.y, _boardSize.y * scale, FieldSize.y));
+                ClampAxis(offset.x, _boardSize.x, scale, FieldSize.x),
+                ClampAxis(offset.y, _boardSize.y, scale, FieldSize.y));
         }
 
-        private float ClampAxis(float offset, float board, float field)
+        /// <summary>
+        /// The whole shape is held in the middle of the field. From there the freedom to move grows with every bit of zoom, up to
+        /// the full margin past the edge. In the prototype all of it comes at once, when the board outgrows the field, and the
+        /// board jumps in the middle of a pinch.
+        /// </summary>
+        private float ClampAxis(float offset, float boardSize, float scale, float field)
         {
-            if (board < field)
-                return (field - board) * .5f;
-
-            // The room past the edge grows along with the board. In the prototype all of it comes at once, and the board jumps
-            // in the middle of a pinch.
-            float margin = Mathf.Min(_feel.EdgeMargin, board - field);
-            return Mathf.Clamp(offset, field - board - margin, margin);
+            float board = boardSize * scale;
+            float zoomedIn = Mathf.InverseLerp(boardSize * FitScale, field + _feel.EdgeMargin, board);
+            float freedom = Mathf.Max(0f, board - field) * .5f + _feel.EdgeMargin * Mathf.SmoothStep(0f, 1f, zoomedIn);
+            float middle = (field - board) * .5f;
+            return Mathf.Clamp(offset, middle - freedom, middle + freedom);
         }
     }
 }
