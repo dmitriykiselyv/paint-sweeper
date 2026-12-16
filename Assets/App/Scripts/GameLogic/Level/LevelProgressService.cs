@@ -1,4 +1,5 @@
 using System;
+using App.Gameplay.Board;
 using App.Gameplay.Level.Signals;
 using App.Gateways.User;
 using UnityEngine;
@@ -17,20 +18,25 @@ namespace App.Gameplay.Level
         private readonly IUserGateway _gateway;
         private readonly ILevelSessionService _session;
         private readonly LevelCatalogSO _catalog;
+        private readonly BoardCameraModel _camera;
         private readonly SignalBus _signalBus;
 
         private float _saveIn;
         private bool _isSavePending;
 
-        public LevelProgressService(IUserGateway gateway, ILevelSessionService session, LevelCatalogSO catalog, SignalBus signalBus)
+        public LevelProgressService(IUserGateway gateway, ILevelSessionService session, LevelCatalogSO catalog,
+            BoardCameraModel camera, SignalBus signalBus)
         {
             _gateway = gateway;
             _session = session;
             _catalog = catalog;
+            _camera = camera;
             _signalBus = signalBus;
         }
 
         public int CurrentLevelIndex => Mathf.Clamp(_gateway.Profile.LevelIndex, 0, _catalog.Levels.Count - 1);
+
+        public CameraSnapshot SavedView => _gateway.Profile.Snapshot.Camera;
 
         public void Initialize()
         {
@@ -114,7 +120,10 @@ namespace App.Gameplay.Level
             if (_session.Entry.IsTutorial || _session.Board.IsSolved)
                 return;
 
-            _gateway.Profile.Snapshot = _session.CreateSnapshot();
+            LevelSnapshot snapshot = _session.CreateSnapshot();
+            Vector2 center = _camera.CenterCell();
+            snapshot.Camera = new CameraSnapshot { X = center.x, Y = center.y, Scale = _camera.Scale };
+            _gateway.Profile.Snapshot = snapshot;
             _gateway.Save();
         }
 
@@ -142,10 +151,11 @@ namespace App.Gameplay.Level
             _gateway.Profile.Snapshot = new LevelSnapshot();
         }
 
-        private void HandleFocusChanged(bool hasFocus)
+        /// <summary>Saves without a move too: the player may have looked at another part of the board since the last one.</summary>
+        internal void HandleFocusChanged(bool hasFocus)
         {
-            if (!hasFocus)
-                Flush();
+            if (!hasFocus && _session.Board != null)
+                SaveLevel();
         }
     }
 }

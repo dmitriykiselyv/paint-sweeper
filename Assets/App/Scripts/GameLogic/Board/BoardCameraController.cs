@@ -3,6 +3,7 @@ using System.Threading;
 using App.Core.Board;
 using App.Core.Hints;
 using App.Gameplay.Config;
+using App.Gateways.User;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
@@ -63,6 +64,16 @@ namespace App.Gameplay.Board
             FlyToStartAsync(_planned.Token).Forget();
         }
 
+        public void ShowView(CameraSnapshot view)
+        {
+            if (!view.IsSet)
+                return;
+
+            CancelPlanned();
+            _model.CenterOn(new Vector2(view.X, view.Y), view.Scale);
+            Show();
+        }
+
         public void ShowWhole(float delay = 0f)
         {
             CancelPlanned();
@@ -103,9 +114,9 @@ namespace App.Gameplay.Board
                 return;
 
             // Not IsOverview as in the prototype: there the button zooms out of a small level and never back in.
-            if (_model.IsZoomedOut && _lastPlaySpot is { } spot)
+            if (_model.IsZoomedOut)
             {
-                FlyToPlay(spot);
+                FlyToPlay(_lastPlaySpot ?? FindStartSpot());
                 return;
             }
 
@@ -150,10 +161,14 @@ namespace App.Gameplay.Board
         private async UniTask FlyToStartAsync(CancellationToken token)
         {
             await UniTask.Delay(TimeSpan.FromSeconds(_feel.Camera.IntroDelay), cancellationToken: token);
+            FlyToPlay(FindStartSpot());
+        }
 
+        private Vector2 FindStartSpot()
+        {
             (float x, float y) = StartSpotProcessor.FindStartSpot(_board)
                                  ?? (_board.Level.Width * .5f, _board.Level.Height * .5f);
-            FlyToPlay(new Vector2(x, y));
+            return new Vector2(x, y);
         }
 
         private async UniTask FlyToWholeAsync(float delay, CancellationToken token)

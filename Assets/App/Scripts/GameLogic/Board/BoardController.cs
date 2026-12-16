@@ -14,17 +14,21 @@ namespace App.Gameplay.Board
         private readonly IBoardView _view;
         private readonly IBoardCameraController _camera;
         private readonly ILevelSessionService _session;
+        private readonly ILevelProgressService _progress;
         private readonly IGameConfigProvider _config;
         private readonly IVibrationManager _vibration;
         private readonly FeelConfigSO _feel;
         private readonly SignalBus _signalBus;
 
+        private int _shownLevel = -1;
+
         public BoardController(IBoardView view, IBoardCameraController camera, ILevelSessionService session,
-            IGameConfigProvider config, IVibrationManager vibration, FeelConfigSO feel, SignalBus signalBus)
+            ILevelProgressService progress, IGameConfigProvider config, IVibrationManager vibration, FeelConfigSO feel, SignalBus signalBus)
         {
             _view = view;
             _camera = camera;
             _session = session;
+            _progress = progress;
             _config = config;
             _vibration = vibration;
             _feel = feel;
@@ -51,10 +55,18 @@ namespace App.Gameplay.Board
             _signalBus.TryUnsubscribe<LevelRevivedSignal>(HandleRevived);
         }
 
-        private void HandleLevelStarted()
+        /// <summary>
+        /// The camera flies to the first move only when the level is new to the player. On a level they know the flight
+        /// looks like a jump to a random place: coming back they see what they were looking at, after Restart the whole shape.
+        /// </summary>
+        private void HandleLevelStarted(LevelStartedSignal signal)
         {
+            bool isNew = !signal.IsResumed && signal.LevelIndex != _shownLevel;
+            _shownLevel = signal.LevelIndex;
             _view.Build(_session.Board, _session.Entry.Palette);
-            _camera.ShowLevel(_session.Board, flyToStart: !_session.Entry.IsTutorial);
+            _camera.ShowLevel(_session.Board, flyToStart: isNew && !_session.Entry.IsTutorial);
+            if (signal.IsResumed)
+                _camera.ShowView(_progress.SavedView);
         }
 
         private void HandlePainted(CellPaintedSignal signal)

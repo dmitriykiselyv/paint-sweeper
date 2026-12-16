@@ -10,6 +10,9 @@ namespace App.Gameplay.Level
         /// <summary>How many times the level was started from the beginning. Coming back to it does not count.</summary>
         int AttemptsOf(string levelId);
 
+        /// <summary>Where the player was looking when they left the level in the middle.</summary>
+        CameraSnapshot SavedView { get; }
+
         /// <returns>Null when this level was not left in the middle.</returns>
         LevelSnapshot FindSnapshot(string levelId);
 

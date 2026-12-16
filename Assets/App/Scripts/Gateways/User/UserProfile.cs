@@ -43,5 +43,19 @@ namespace App.Gateways.User
         public int Hearts;
 
         public BoardSnapshot Board = new BoardSnapshot();
+        public CameraSnapshot Camera = new CameraSnapshot();
+    }
+
+    /// <summary>The cell in the middle of the screen, may be between cells, and the zoom.</summary>
+    [Serializable]
+    public class CameraSnapshot
+    {
+        public float X;
+        public float Y;
+
+        /// <summary>0 in saves made before the view was kept.</summary>
+        public float Scale;
+
+        public bool IsSet => Scale > 0f;
     }
 }

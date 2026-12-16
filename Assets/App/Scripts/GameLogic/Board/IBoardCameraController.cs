@@ -1,5 +1,6 @@
 using System;
 using App.Core.Board;
+using App.Gateways.User;
 using UnityEngine;
 
 namespace App.Gameplay.Board
@@ -19,6 +20,9 @@ namespace App.Gameplay.Board
         /// <summary>Shows the whole shape and, when asked, flies to the first move shortly after.</summary>
         void ShowLevel(BoardState board, bool flyToStart);
 
+        /// <summary>Goes back at once to where the player was looking.</summary>
+        void ShowView(CameraSnapshot view);
+
         void ShowWhole(float delay = 0f);
 
         /// <summary>
@@ -36,7 +40,10 @@ namespace App.Gameplay.Board
         /// <returns>Where the area will be seen, in the units of the field.</returns>
         Rect FlyToArea(Rect area, float spaceAbove, float margin);
 
-        /// <summary>The Zoom button: out to the whole shape and back to where the player was.</summary>
+        /// <summary>
+        /// The Zoom button: out to the whole shape and back to where the player was, or to the first move if they have not
+        /// been anywhere yet.
+        /// </summary>
         void ToggleOverview();
 
         /// <summary>

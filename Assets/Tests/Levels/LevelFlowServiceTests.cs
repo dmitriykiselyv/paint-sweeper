@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using App.Gameplay.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
@@ -23,6 +24,7 @@ namespace App.Tests.Levels
         private FakeAdsService _ads;
         private FakeConfigProvider _config;
         private LevelCatalogSO _catalog;
+        private BoardCameraModel _camera;
         private LevelSessionService _session;
         private LevelProgressService _progress;
         private StreakService _streak;
@@ -42,6 +44,9 @@ namespace App.Tests.Levels
             _config = new FakeConfigProvider();
             _catalog = ScriptableObject.CreateInstance<LevelCatalogSO>();
             _created.Add(_catalog);
+            var feel = ScriptableObject.CreateInstance<FeelConfigSO>();
+            _created.Add(feel);
+            _camera = new BoardCameraModel(feel);
             AddLevel("tutorial", isTutorial: true);
             AddLevel("second");
             AddLevel("third");
@@ -70,6 +75,22 @@ namespace App.Tests.Levels
             Assert.That(_session.Hearts, Is.EqualTo(2));
             Assert.That(_session.Board.HasCross(EmptyCell, 1), Is.True);
             Assert.That(_progress.AttemptsOf("second"), Is.EqualTo(1), "Coming back is not a new attempt.");
+        }
+
+        [Test]
+        public void TheViewIsKeptEvenWithoutAMove()
+        {
+            OpenApp();
+            _camera.SetFieldSize(new Vector2(60f, 60f));
+            _camera.SetBoard(_session.Board.Level);
+            _camera.CenterOn(new Vector2(1f, 0f), 2f);
+            Vector2 center = _camera.CenterCell();
+
+            _progress.HandleFocusChanged(hasFocus: false);
+            OpenApp();
+
+            Assert.That(_progress.SavedView.Scale, Is.EqualTo(2f));
+            Assert.That(_progress.SavedView.X, Is.EqualTo(center.x).Within(.001f));
         }
 
         [Test]
@@ -288,7 +309,7 @@ namespace App.Tests.Levels
             CloseApp();
             _gateway.Reload();
             _session = new LevelSessionService(_catalog, _config, Bus);
-            _progress = new LevelProgressService(_gateway, _session, _catalog, Bus);
+            _progress = new LevelProgressService(_gateway, _session, _catalog, _camera, Bus);
             _streak = new StreakService(_gateway, _session, _config, Bus);
             _flow = new LevelFlowService(_session, _progress, _streak, _ads, _config, _catalog);
             _progress.Initialize();

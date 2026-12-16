@@ -63,19 +63,23 @@ namespace App.Gameplay.Board
             Fit();
         }
 
-        /// <summary>Keeps the whole shape in view if it was, otherwise only keeps the board within its bounds.</summary>
+        /// <summary>Keeps the whole shape in view if it was, otherwise the cell in the middle of the field.</summary>
         public void SetFieldSize(Vector2 size)
         {
-            bool wasFit = Scale <= FitScale;
-            FieldSize = size;
             if (_level == null)
+            {
+                FieldSize = size;
                 return;
+            }
 
+            bool wasFit = Scale <= FitScale;
+            Vector2 center = CenterCell();
+            FieldSize = size;
             UpdateFitScale();
             if (wasFit)
                 Fit();
             else
-                SetView(Offset, Mathf.Max(Scale, FitScale));
+                CenterOn(center, Mathf.Max(Scale, FitScale));
         }
 
         public void Fit()
@@ -94,6 +98,7 @@ namespace App.Gameplay.Board
         public void CenterOn(Vector2 cell, float scale)
         {
             var point = new Vector2(BoardMetrics.CenterOf(cell.x), BoardMetrics.CenterOf(cell.y));
+            scale = ClampScale(scale);
             SetView(FieldSize * .5f - point * scale, scale);
         }
 
@@ -189,8 +194,10 @@ namespace App.Gameplay.Board
             if (board < field)
                 return (field - board) * .5f;
 
-            float margin = _feel.EdgeMargin;
-            return Mathf.Min(margin, Mathf.Max(field - board - margin, offset));
+            // The room past the edge grows along with the board. In the prototype all of it comes at once, and the board jumps
+            // in the middle of a pinch.
+            float margin = Mathf.Min(_feel.EdgeMargin, board - field);
+            return Mathf.Clamp(offset, field - board - margin, margin);
         }
     }
 }
