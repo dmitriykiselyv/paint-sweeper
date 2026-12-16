@@ -22,11 +22,17 @@ A logic puzzle for Android: an HTML prototype ported to Unity, with a win streak
 
 ### For whoever checks it
 
-**Press and hold "Level N" for a second**: a debug menu opens any level, wins or loses the current one, leaves one cell to
-paint, sets the streak to 4 (the next win is the celebrated one) and can play all 100 levels by itself. It is compiled into
-both APKs with the `DEBUG_MENU` define and is not in the store build.
+**The DEBUG button in the corner** opens a menu:
 
-Without internet no ad is ready, as with a real network: that is how to see what the game does then.
+- **Level** opens any level, wins or loses the current one, leaves one cell or one heart, sets the win streak. After "Set 4"
+  the next win is the celebrated one.
+- **Hints** sets how many are left and shows a hint of several cells.
+- **Ads** makes ads ready or not and resets the pause between interstitials.
+- **Game** restarts the app from its save, erases the progress, slows the time down, shows the frame rate and can play all
+  100 levels by itself.
+
+The menu is compiled into both APKs with the `DEBUG_MENU` define and is not in the store build. The button can be hidden: a
+long press on "Level N" opens the menu too.
 
 ## Architecture
 
@@ -96,7 +102,8 @@ of the total.
 | Tutorial | 25 min |
 | Win and lose screens, sounds | 15 min |
 | Debug menu, screen sizes, frame rate, code review, this file | 60 min |
-| **Total** | **5 h** |
+| Fixes after I played it on a phone next to the prototype | 40 min |
+| **Total** | **5 h 40 min** |
 
 Planning the work, my decisions and my own checks on the phone are not in the table.
 
@@ -113,6 +120,11 @@ Planning the work, my decisions and my own checks on the phone are not in the ta
   Seen on their version 1.0.1: run out of hearts with an ad network started but no rewarded video loaded, press Revive. Here
   the lose screen stays until the life is really given.
 - **Zoom** returns to where the player was. In the prototype it does not zoom back in on small levels.
+- **The camera moves by itself only on a new level.** In the prototype it flies to the first move after a restart and after the
+  app is opened again too, which looks like a jump to a random place. Here a level left in the middle opens on the same view,
+  and a restarted one stays whole.
+- **The board does not jump in the middle of a pinch.** The prototype lets it 80 px past the edge as soon as it gets larger than
+  the screen; here that room grows along with the board.
 - **After level 100** the prototype opens the map; here the game goes on from level 4.
 - `attempt_number` in analytics counts a level that is continued after a restart of the app as the same attempt.
 - A livelier paint splash that the prototype has in the code but never turns on is here too, behind a switch in
