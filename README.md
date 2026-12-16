@@ -1,6 +1,7 @@
 # Paint Sweeper
 
-A logic puzzle for Android: an HTML prototype ported to Unity, with a win streak added on top.
+A logic puzzle for Android: an HTML prototype ported to Unity, with a win streak added on top and
+[six bugs of the prototype fixed](#bugs-of-the-prototype-that-are-fixed-here).
 
 - Unity **6000.3.30f1** (6.3 LTS), URP 2D, C# 9, IL2CPP, ARMv7 + ARM64
 - Scene: `Assets/App/Scenes/Main.unity`
@@ -20,7 +21,24 @@ A logic puzzle for Android: an HTML prototype ported to Unity, with a win streak
 | **Win streak** | grows on the win screen, celebrates every fifth win, warns on the lose screen; a revive keeps it, a restart burns it, levels 1–3 do not count |
 | Feel | win wave, the board flying into the picture, confetti, paint running off the lose screen, vibration patterns, sounds |
 
-### For whoever checks it
+## Bugs of the prototype that are fixed here
+
+Found while porting it and playing the two side by side. Each has a test, except for the order of the windows in the first one.
+
+| # | In the prototype | Here | Confirmed by |
+|---|---|---|---|
+| 1 | **Revive without a ready ad leaves the player stuck.** The lose screen hides first, the ad does not come, and the board takes no more paint. Getting the internet back does not help. | The lose screen stays until the life is really given and says that the ad is not ready. | their APK 1.0.1 on a Pixel 6a: run out of hearts on level 6 with the ad SDK started but no rewarded video loaded |
+| 2 | **The board jumps in the middle of a pinch.** Once it outgrows the screen, it is allowed 80 px past the edge all at once. | That room grows along with the board, so the zoom is smooth. | playing level 4; `clampT` |
+| 3 | **A hint says "needs 0 more".** When the first of two numbers is complete, the text still asks for tiles: "The left 3 needs 0 more, only the dotted tiles can give it". | "The left 3 is complete, so the dotted tiles are not this colour." | running their code over levels 4-100: about one hint in ten |
+| 4 | **Zoom does not zoom back in on levels 4-9.** The second press does nothing. | It returns to where the player was on every level. | their code, `btnOverview` |
+| 5 | **A touch taken away by the system leaves a cross**, for example when a system gesture interrupts it. | Such a touch is not a tap. | their code, `pointercancel` |
+| 6 | **Crosses can still be put after the last heart**, for 0.65 s until the lose screen opens. | The last heart ends the level at once. | their code, `cross` |
+
+One more was not a bug but looked like one: after a restart and after reopening the app the camera flew to the first move, as if
+to a random place. Now it does that only on a new level. A level left in the middle opens on the same view, a restarted one stays
+whole.
+
+## For whoever checks it
 
 **The DEBUG button in the corner** opens a menu:
 
@@ -116,15 +134,8 @@ Planning the work, my decisions and my own checks on the phone are not in the ta
 
 ### Different from the prototype on purpose
 
-- **Revive when no ad is ready.** The APK hides the lose screen first, so the player is left on a board that takes no moves.
-  Seen on their version 1.0.1: run out of hearts with an ad network started but no rewarded video loaded, press Revive. Here
-  the lose screen stays until the life is really given.
-- **Zoom** returns to where the player was. In the prototype it does not zoom back in on small levels.
-- **The camera moves by itself only on a new level.** In the prototype it flies to the first move after a restart and after the
-  app is opened again too, which looks like a jump to a random place. Here a level left in the middle opens on the same view,
-  and a restarted one stays whole.
-- **The board does not jump in the middle of a pinch.** The prototype lets it 80 px past the edge as soon as it gets larger than
-  the screen; here that room grows along with the board.
+Besides the [bugs fixed here](#bugs-of-the-prototype-that-are-fixed-here):
+
 - **After level 100** the prototype opens the map; here the game goes on from level 4.
 - `attempt_number` in analytics counts a level that is continued after a restart of the app as the same attempt.
 - A livelier paint splash that the prototype has in the code but never turns on is here too, behind a switch in
