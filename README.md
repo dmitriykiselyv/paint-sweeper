@@ -107,27 +107,15 @@ Art, sounds, levels and texts come from the prototype. Tiles, panels, rings and 
 
 ## Time
 
-Time of the AI from the log I kept, rounded. It includes waiting for Unity: imports, builds and test runs, more than a third
-of the total.
+About **5 hours** of work, about **7** with waiting for Unity (imports, builds, test runs). The numbers are approximate.
 
-| Stage | Time |
+| What | Time |
 |---|---|
-| Project from a template, first builds | 45 min |
-| Data and reference answers out of the prototype | 15 min |
-| Rules, solver, hints in plain C# | 10 min |
-| Board, gestures, camera, HUD | 50 min |
-| Win, lose, ads, config, saves, analytics | 35 min |
-| Hint on the board | 35 min |
-| Win streak | 10 min |
-| Tutorial | 25 min |
-| Win and lose screens, sounds | 15 min |
-| Debug menu, screen sizes, frame rate, code review, this file | 60 min |
-| Fixes after I played it on a phone next to the prototype | 40 min |
-| Second check of both games on the phone, a smoother pinch | 30 min |
-| Last check against the task, nine screen sizes, small fixes | 45 min |
-| **Total** | **6 h 55 min** |
+| The main part: the port, all 100 levels, hints, tutorial, ads, saves, win streak | ~3.5 h |
+| Finishing: checking against the prototype and the task, bugs, screen sizes, debug menu, this file | ~1.5 h |
 
-Planning the work, my decisions and my own checks on the phone are not in the table.
+It is more than the 4 hours suggested: I chose to port the whole game and to fix the bugs of the prototype. The plan made
+before the start is not included.
 
 ## Not done and known issues
 
