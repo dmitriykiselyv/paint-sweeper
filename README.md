@@ -94,7 +94,7 @@ agreed on stage by stage.
 | Tool | Used for |
 |---|---|
 | Claude Code, plan mode | reading the prototype, the plan of nine stages, then one stage at a time |
-| Rules and skills of my studio | architecture, naming and performance rules that are loaded into every session; a read-only code audit (`/check-code`) before the hand-in |
+| My rules and skills for Claude Code | keeping to one code style and architecture, a code review before the hand-in |
 | UnityMCP | compiling, running tests, editing the scene and prefabs, playing the game and taking screenshots in the Editor |
 | adb | installing builds, playing and taking screenshots on a Pixel 6a |
 | Node scripts | data and reference answers out of the prototype |
