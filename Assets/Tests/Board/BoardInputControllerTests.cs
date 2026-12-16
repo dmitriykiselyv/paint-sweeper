@@ -116,6 +116,20 @@ namespace App.Tests.Board
             Assert.That(_session.Crossed, Is.Empty);
         }
 
+        [TestCase(20, TestName = "Zoom goes out and back on a big level")]
+        [TestCase(10, TestName = "Zoom goes out and back on a small level")]
+        public void ZoomGoesOutAndBack(int size)
+        {
+            StartPlaying(size);
+            float before = _camera.Scale;
+
+            _camera.ToggleOverview();
+            Assert.That(_camera.Scale, Is.LessThan(before));
+
+            _camera.ToggleOverview();
+            Assert.That(_camera.Scale, Is.EqualTo(before));
+        }
+
         [Test]
         public void ASecondFingerBreaksTheHoldAndZooms()
         {

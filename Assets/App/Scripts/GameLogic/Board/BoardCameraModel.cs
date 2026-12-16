@@ -27,8 +27,10 @@ namespace App.Gameplay.Board
         /// <summary>The scale that shows the whole shape.</summary>
         public float FitScale { get; private set; } = 1f;
 
+        public bool IsZoomedOut => Scale < FitScale * _feel.OverviewRatio;
+
         /// <summary>Zoomed out on a big level: a tap there flies in instead of making a move.</summary>
-        public bool IsOverview => FitScale < _feel.OverviewMaxFitScale && Scale < FitScale * _feel.OverviewRatio;
+        public bool IsOverview => FitScale < _feel.OverviewMaxFitScale && IsZoomedOut;
 
         /// <summary>Comes from the size of a cell under the finger, not from a fixed zoom, so a narrow screen zooms in more.</summary>
         public float PlayScale

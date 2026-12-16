@@ -76,7 +76,8 @@ namespace App.Gameplay.Board
             if (_board == null)
                 return;
 
-            if (_model.IsOverview && _lastPlaySpot is { } spot)
+            // Not IsOverview as in the prototype: there the button zooms out of a small level and never back in.
+            if (_model.IsZoomedOut && _lastPlaySpot is { } spot)
             {
                 FlyToPlay(spot);
                 return;
