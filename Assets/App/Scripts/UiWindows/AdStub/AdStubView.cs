@@ -16,7 +16,7 @@ namespace App.UI.AdStub
         [SerializeField] private TMP_Text _format;
         [SerializeField] private TMP_Text _placement;
         [SerializeField] private TMP_Text _message;
-        [SerializeField] private Image _progress;
+        [SerializeField] private RectTransform _progress;
         [SerializeField] private Button _closeButton;
         [SerializeField] private TMP_Text _closeLabel;
         [SerializeField] private GameObject _banner;
@@ -41,7 +41,7 @@ namespace App.UI.AdStub
                 while (!isClosed)
                 {
                     int left = Mathf.CeilToInt(seconds - watched);
-                    _progress.fillAmount = watched / seconds;
+                    _progress.anchorMax = new Vector2(watched / seconds, 1f);
                     _closeLabel.text = left <= 0 ? "Close" : canSkip ? $"Skip, no reward · {left}" : $"Close · {left}";
                     _closeButton.interactable = canSkip || left <= 0;
 
