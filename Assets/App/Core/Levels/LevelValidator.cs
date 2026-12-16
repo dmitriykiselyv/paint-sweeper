@@ -1,8 +1,12 @@
 using System.Collections.Generic;
+using App.Core.Solving;
 
 namespace App.Core.Levels
 {
-    /// <summary>Checks that the numbers of a level agree with its picture. A level edited by hand goes wrong here first.</summary>
+    /// <summary>
+    /// Checks that the numbers of a level agree with its picture and that it can be solved without guessing.
+    /// A level edited by hand goes wrong here first.
+    /// </summary>
     public static class LevelValidator
     {
         public static List<string> Validate(LevelDefinition level)
@@ -18,6 +22,10 @@ namespace App.Core.Levels
 
             if (startClues == 0)
                 problems.Add("no number is visible at the start");
+
+            // The solver takes the numbers at their word, so on a level with wrong ones its answer means nothing.
+            if (problems.Count == 0 && !LogicSolver.CanSolve(level))
+                problems.Add("cannot be solved by logic");
 
             return problems;
         }
