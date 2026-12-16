@@ -141,6 +141,8 @@ Besides the [bugs fixed here](#bugs-of-the-prototype-that-are-fixed-here):
 
 - **After level 100** the prototype opens the map; here the game goes on from level 4.
 - `attempt_number` in analytics counts a level that is continued after a restart of the app as the same attempt.
+- **The rays on the win screen** start from the middle of the picture. In the prototype they have a fixed height on the screen
+  and come out from under its edge.
 - A livelier paint splash that the prototype has in the code but never turns on is here too, behind a switch in
   `FeelConfig` and in the debug menu.
 
