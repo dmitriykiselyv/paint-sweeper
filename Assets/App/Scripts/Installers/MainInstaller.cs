@@ -141,6 +141,7 @@ namespace App.Installers
         {
 #if UNITY_EDITOR || DEVELOPMENT_BUILD || DEBUG_MENU
             container.BindInterfacesAndSelfTo<LevelAutoPlayer>().AsSingle();
+            container.BindInterfacesAndSelfTo<DebugActions>().AsSingle();
             container.Bind<DebugMenuView>().FromNewComponentOnNewGameObject().WithGameObjectName("[DebugMenu]").AsSingle().NonLazy();
 #endif
         }

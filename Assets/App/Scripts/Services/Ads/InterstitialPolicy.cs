@@ -1,5 +1,6 @@
 using App.Gameplay.Config;
 using App.Services.Clock;
+using UnityEngine;
 
 namespace App.Services.Ads
 {
@@ -21,19 +22,27 @@ namespace App.Services.Ads
             _time = time;
         }
 
-        public bool CanShow(int levelNumber)
-        {
-            GameConfig.AdsConfig ads = _config.Config.Ads;
-            return levelNumber >= ads.InterstitialFromLevel
-                   && HasPassed(_lastInterstitial, ads.InterstitialCooldown)
-                   && HasPassed(_lastRewarded, ads.InterstitialDelayAfterRewarded);
-        }
+        /// <summary>Until the pauses after the last ads are over. 0 when they are.</summary>
+        public float SecondsLeft => Mathf.Max(
+            Remaining(_lastInterstitial, _config.Config.Ads.InterstitialCooldown),
+            Remaining(_lastRewarded, _config.Config.Ads.InterstitialDelayAfterRewarded));
+
+        public bool CanShow(int levelNumber) =>
+            levelNumber >= _config.Config.Ads.InterstitialFromLevel && SecondsLeft <= 0f;
 
         /// <summary>Call it when the ad is closed: the cooldown counts play time, not the ad itself.</summary>
         public void RegisterInterstitial() => _lastInterstitial = _time.Now;
 
         public void RegisterRewarded() => _lastRewarded = _time.Now;
 
-        private bool HasPassed(double? since, float seconds) => !since.HasValue || _time.Now - since.Value >= seconds;
+        /// <summary>As if no ad had been shown yet.</summary>
+        public void Reset()
+        {
+            _lastInterstitial = null;
+            _lastRewarded = null;
+        }
+
+        private float Remaining(double? since, float seconds) =>
+            since.HasValue ? Mathf.Max(0f, (float)(since.Value + seconds - _time.Now)) : 0f;
     }
 }

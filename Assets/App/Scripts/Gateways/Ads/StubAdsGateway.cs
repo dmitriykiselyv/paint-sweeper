@@ -21,8 +21,11 @@ namespace App.Gateways.Ads
             _view = view;
         }
 
-        public bool IsInterstitialReady => IsOnline;
-        public bool IsRewardedReady => IsOnline;
+        /// <summary>Set by the debug menu: ads are there, or are not, whatever the internet connection is.</summary>
+        public bool? ForcedReady { get; set; }
+
+        public bool IsInterstitialReady => ForcedReady ?? IsOnline;
+        public bool IsRewardedReady => ForcedReady ?? IsOnline;
 
         private static bool IsOnline => Application.internetReachability != NetworkReachability.NotReachable;
 
