@@ -25,6 +25,8 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 - The prototype is the reference for behaviour. Its "why" comments are carried over with the code they explain.
 - Level data, balance and monetization are data, never constants in code.
 - Game rules and the solver must not depend on `UnityEngine`, so they run in fast EditMode tests.
+- `PrototypeGoldenTests` compares rules, solver and hints with the prototype on all 100 levels. A failure there means
+  the game answers differently from the prototype: change the code, not the golden, unless that is the intention.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
   `OpenWindow` only logs an error.
 
