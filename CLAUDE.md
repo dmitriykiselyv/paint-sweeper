@@ -51,6 +51,11 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
   `OpenWindow` only logs an error.
 
+- The debug menu (`Scripts/DevTools/`, a long press on the level name) is compiled under
+  `UNITY_EDITOR || DEVELOPMENT_BUILD || DEBUG_MENU`. `AndroidBuild` adds the last one to both APKs and not to the AAB.
+- Stop the game before installing a build over it. Android 17 restarts an app that is updated while open, and a second start
+  in the same second crashes Unity inside `UnityInitApplication`.
+
 ## Levels
 
 One JSON per level, row 0 at the bottom. After editing one run **Levels → Validate**; after changing a palette run
