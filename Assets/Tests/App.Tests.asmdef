@@ -3,6 +3,7 @@
     "rootNamespace": "",
     "references": [
         "App",
+        "App.Core",
         "Zenject",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

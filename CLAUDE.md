@@ -10,10 +10,15 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 
 | Path | Holds |
 |---|---|
+| `Assets/App/Core/` | rules, solver and level format, assembly `App.Core`, no `UnityEngine` |
+| `Assets/App/Content/` | levels, tutorial steps, pictures, sounds, fonts |
+| `Assets/App/Settings/LevelCatalog.asset` | level order; each entry holds its file, palette and picture |
 | `Assets/App/Scripts/` | runtime code, assembly `App`; bindings in `Installers/MainInstaller.cs` |
 | `Assets/App/Modules/UIScenarioSystem/` | window system, assembly `UISystem` |
 | `Assets/Editor/` | editor tooling, Android builds (`AndroidBuild.cs`) |
-| `Assets/Tests/` | EditMode tests, assembly `App.Tests` |
+| `Assets/Tests/` | EditMode tests, assembly `App.Tests`; `Golden/` holds reference answers of the prototype |
+| `ArtSource/` | victory pictures in their original palettes, outside Unity's import |
+| `Tools/prototype-export/` | Node script that takes data and goldens out of the prototype |
 
 ## Rules of this repository
 
@@ -22,6 +27,11 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 - Game rules and the solver must not depend on `UnityEngine`, so they run in fast EditMode tests.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
   `OpenWindow` only logs an error.
+
+## Levels
+
+One JSON per level, row 0 at the bottom. After editing one run **Levels → Validate**; after changing a palette run
+**Levels → Repaint Victory Art**.
 
 ## Build
 

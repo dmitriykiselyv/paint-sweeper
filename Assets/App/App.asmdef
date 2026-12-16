@@ -2,6 +2,7 @@
     "name": "App",
     "rootNamespace": "",
     "references": [
+        "App.Core",
         "Zenject",
         "UISystem",
         "DOTweenModule",

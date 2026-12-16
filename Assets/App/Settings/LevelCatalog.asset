@@ -1,0 +1,415 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc69fee801388424ba523f90fdfd3149, type: 3}
+  m_Name: LevelCatalog
+  m_EditorClassIdentifier: App::App.Gameplay.Level.LevelCatalogSO
+  Levels:
+  - Level: {fileID: 4900000, guid: 593febfc721d15546b73c896ed0251b9, type: 3}
+    Palette: {fileID: 11400000, guid: 709e64dd7dbb32649ae2ba61462c4ad8, type: 2}
+    VictoryArt: {fileID: 0}
+    Tutorial: {fileID: 4900000, guid: b94924d4d330ae147a77e17d1fa1e248, type: 3}
+  - Level: {fileID: 4900000, guid: 80046400265fe234e9ce3d8984cde046, type: 3}
+    Palette: {fileID: 11400000, guid: 709e64dd7dbb32649ae2ba61462c4ad8, type: 2}
+    VictoryArt: {fileID: 0}
+    Tutorial: {fileID: 4900000, guid: 95bca330dc7401740b5816d88e9886e4, type: 3}
+  - Level: {fileID: 4900000, guid: c645a1a4b867f08448f2f4fa004e8e20, type: 3}
+    Palette: {fileID: 11400000, guid: 709e64dd7dbb32649ae2ba61462c4ad8, type: 2}
+    VictoryArt: {fileID: 0}
+    Tutorial: {fileID: 4900000, guid: c7cf857873a8da441a3f70a2eb8017ac, type: 3}
+  - Level: {fileID: 4900000, guid: df55c73277a0d9545b44892d75c2ba47, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 4e611208d260cf640a6962cc019c7504, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 0f0f50b4e3ec0a047b866815abc3ea04, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 0233591b0dbdf6a4f95b46371a911802, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: c80daa0eed3a9ac43a2cc8c9d6d2f159, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 065bc569ea1a56f4da81577fe12e33ef, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 97b23aa2ade65ac419ea4fbeed02b1e3, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 02f0a175a7a0a5245820c9c88e957b5f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 4e1a6b9ef9b9b3f4c89bfaeda12f4154, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: ae8d2b1db9defdd45afdfe1eef599daa, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 3a2a0db0a01064440b3859347766571b, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 418d183764e734044a8bc3d85a890a66, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 930c550720d00f343ab84ecabe8fcad2, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: c267751670586264baba186d714f541a, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 3bde04efe3e3742469fd4ccd31d8c887, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: f2857e1091683604e9683bd79f7e1fef, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 81ff9a3ff49385a47a978b64f7ec01af, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 4d76752371d20b4418ce57aa79517fab, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 610d794e680a4a548b6e8d1d84ca4fd8, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9f18102096dbb4d4aa12613bf7dd5b22, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 1c668c5ef4d97cd4d9b4adf828707445, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 0ac6e81087c5e2743969030f6376c27d, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 4454c7086bb4dbf4594c092c48532ab5, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: df26a9326e098ab428a6311668330956, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 234a062e016ea4f43b868d6d7bbd19ac, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 1ce39cc76270b6d47bed303c13729733, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: c608ccf7325d68f4b922d57849cbd579, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9adeadb5de227aa40bbe71a0ebe7932f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 42326923cc22c524e9cdb741762bd137, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 3a0180fc458856449b231ed24b05a205, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: b97766da2f129404d9c64f38f3a3f4df, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9035a5985c39ea24ea3158e84ba95b3e, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: b87b16f4fa0382548be6d47d45c53d5b, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: b1934741ebdb9354a970f9b5b569e0bc, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: d8c08efdae87da34db03f2e2dd703569, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 0c5ed73785df8e8419233f88d4d9c825, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 1b1bd4ec161cfaa46a3192b5fa629966, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9677ea514639d04499b89af7b7eb4633, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e7a73ddfdb1e47f4f84831f4014cff7a, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: e4ff1c2262ef9804eb5ee42798a12140, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: a6cb17471d3e00044ad6e2650c2509da, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 20f33182712a9b84c9b69d7498cbfa6d, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: fa885a47a8e941c4e9b8e83c4babf85e, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9e9779ac4800b0d4f840cf284ed8084f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 6f7bb1c26b539e94f8963c8e34e0fca2, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 87c1ec0bc98f3e746a905a87c14afbf5, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: c95f601dfb8fb004e8f898ecc3712913, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 568998596085ea8409518ce1b97d4103, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 3a1421d6c5b14784da758ef047e43a6a, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: caad37bc9597b38498619580edc7aaf4, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: dcd79944326404447a17a108f0761570, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 46bd3413f0fe920419e0691bd85bf6f6, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 08fe1a7a2f90d8849ace7ae886a684bf, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: f25f1595a85ac104ca4ad046639c3d8a, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: b1d3dbe4df89dab40a8b1dd125cf8c92, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: d4c356b49bc8dba44b9b4b38d7e7813b, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 9ad9751dbd51b72438305d092346f66c, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 5b196d3f3f39ce74a8bd13d8137322c8, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: fc48550b090ac814bad5b9ab05e2d1cc, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9100f3f61b796cf4ea3e3eedaf34e4c2, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 5b9680e2c9e083e46b1cdf97ff046b2e, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: a2b5a3ddfcaba264490e3b8d182af98f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: c97c9c6111f3d73478161b4f614ea5ae, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 1e89aed4ad9d27a499d4c2dfeed73e1f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 439c8149684c8c74ab37a3ef5d1ce718, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 83ccc32e8e059bf49b41e297d867ee84, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 1ec57d6995f7773408afcc81a2dbec15, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 362d60d77418f164784d1c3074834116, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 1622d406b42a79744935a7e47863ba1d, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: a06f9350f54a3804199dacfa6ed3b343, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 3de5261494f3b4749809c883016e2345, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 17e681c607ea6d44187b196f931371e3, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: efdaa9ad3f4d2e84f99e7be5e93c41bc, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 5bdd10da65375fb4a874e60b8d027085, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e4ecdfa01eb45464aa37662abca121bf, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: e717ed08254da134880fcb048f97ff4f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 172502c4caf86b747a01a85d22401d85, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 2e055f562546e5b46abae28015f138c5, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 5cfb2174c7cd13c4ea5d57f70a3be747, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: b9d210d87cf1f154193c578487b57335, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: bf9d411ea50cbbc459572158f6fb6878, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: f967bf596168964418275ce3f3d33a15, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e12bea8638c110a449fafd4e51648123, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 43cf23dfb8b7d9e439dede3c2086b382, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: f69ca3dd7eebe874fadfade40250c932, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 0394beffc7334f94686206ba9272bd96, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 5b1c16e97e48a424795858947f5349a6, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 77fa84facb586384b982de6afd7a8a68, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 07da4ad984bb02742b0fb66b0d2dfa2e, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 3be9da09b6ef0d24ca2d9a92c87c3bff, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 4d93db96fde7b9a4f972a5a4e3f0635f, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 914702361147ae94a85f254e4ebdfafb, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e9f3c1a1554fbd645b854dfa4e62a6dd, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: b9dc0a16db7ea244abece91e4efd704e, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: acfc97e06211f374cba15374b1bff81c, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9f7bc04a69f0eec4a9f7d281d70caa72, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: a62a22be3ac7b0c429462f33b3532d5e, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 131dd858127eac047bf12dcb3fb2e450, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: b26ce642e80cd044b8f5f97324e047cc, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 25cb3d4bd4ca89543907ca4c012cbfef, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: c9d75eab3ead82740ae7ce7efe70c7f0, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: a1f1f6308e8731d4c8fd9d3f705a6d89, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e732f0b2db47dbb4085ffbe953eed906, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 27e01113c8ba085499c08568824cdd22, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 497f6575de95ec242826b9d1386bcebe, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 7934be7c21cf813489cfc8b2c8ded898, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 8feb3d735ac159e4ca122c12b2954042, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 06f625512817c61448077b977fb43779, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e0d6d5d88d3cf4344b6ddbad40ff3aca, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 6c55075290d266c4b8d53bba9e8c8a94, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 1df3b6be62cc92245a1aa318edbb2e2b, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 4ae699abf09bbdf4aa3acdc856635ad3, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 031a7fbc80a93dd47a3d097ff11167e2, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: e5df9ee257a1c964596fb58328bd51fd, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: efc6c89020eb1024c88d490e4c82759d, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 8e66f8334dd37fd4496750e957418624, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: bda677bfe7a3d2a408b442f8adc8e334, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 431126d74d42f1744baa249c3b3d448f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 70e74e3144ad73046807e8da16690b4d, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 450f718c130d3c0419d3fdf2bfe3b640, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: d8a4318dc872f5348b4dffe67f685eda, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 3c38224323bd2994eb10db01032ab28c, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e33b33b6dffe32c45a8daf88d4e58b03, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 281027843a14eb74288d8317fe1188a3, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 7c992dceaff52d9408da6e1aa2a0ba42, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: fa1a89ab61a0ae64893b65fde275231c, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 20569d6b2be46f44b8424c00fc40b788, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: d5627dc684665b649b2a4d6ff3e79d4f, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 9412395d7f0e6b842b98c8191f09335b, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 1b9681834f6ec1f4697d0e61c1ae7975, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: fd3a869e802b40648a79897c169b2958, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 14f17fec18a346843b85e6428c7b0773, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: a09731f5155f54249b2368983c1b3398, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 7c045c3c6cf0c3547b709dae5311d7e7, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 0126f55ba907bd6488d804fdef72ef5a, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 7ecd1058c4eaa964981ed1c2c851a593, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: bee28561754b60f4facb4e074e574ae5, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 411ef3af32da7d94a849ecda10d1d44e, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: bddfc2f0ec2b26244b4c60ff9b8c5c69, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 289a67c4d073cab46a49e64e09439a4c, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: b5f35cdc7739d6b4ea9d7d75a4051b54, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 273cef4d2317bf341a7b3f1557911497, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: eaf79175b3488984aa214ba0db7ccd33, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: a7d53d8e7e216004d84f4d9baf7ab963, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: a698990ff7ca4314eada2adb67a85cec, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: a55e7e88e407f1546bd87b98649d0f8a, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 9b71b73b149846b4ca76e5a313a16830, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: e30bb8976ab06b84e9ad676ffa162255, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 835519c1b790f724f980115d066f25db, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: b2c7231d97cb3974cadf7a5c062efa5b, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: a5b96c854e5c08c4c9e4283360c65bc9, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 438e042ab2d4b774895255286d6fb734, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 267f7d489168abb4fbc331ac93256eb4, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: bc8808a6b9154094c92e8570f2ac4e06, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 907c6784a4b84a54aa2733c030d21c87, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: e58d583696a8fb64e8596e901473b41d, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: c2325a9f146a92845808de8aa1279178, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 394f5f7426c185242915ee9808891ce1, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 981bb620a7422664ea54ee1e17acd691, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 35e1768593c448847bfe112bd2ba4828, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 7ed15c62c6c552b49b6c21176c0cd148, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: cd11f23299f1f0945ba8d7d88ca22ab9, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 83edc560ca8579c4fad74aba25268da2, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: c2dfce707ff08f243a53c25dac452eaa, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: bac9f6722fd4b5b4fb7d360b6cf91748, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: b86cd359bdf45a94291deb5bcbd181fc, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 5cd4753cb63d4e7498febb9fbc170bc3, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: f42b0e500a6ce1c448fa4ecd23237f63, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 221146714c110cb42b3285197aee2635, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 547f373bd62acf248b4de29a34a01b45, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 775e3e208129afb4585e38b882428f08, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 0e95e34fedd18c04490df97b72592cce, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 2ea99ea9284f58f408ed8895171e4254, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 405f27ae0bea8b24c94637c30d7e4af7, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 50f4602513acf304d8716e95c395158f, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 46d4ce39d3ed54640aed19e79e069ed7, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: dbba4d1266818364d9b54a60e94edd26, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9fa2a8d0e399bc4488a68f8843e56077, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: a4e8ccab997167340a0ab8b8e689f74f, type: 3}
+    Palette: {fileID: 11400000, guid: f4243d4fc8af9e142b2322e7f717e042, type: 2}
+    VictoryArt: {fileID: 21300000, guid: b1d53fa8c6dc5cb4ba55e48186d43243, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 82f42b0cca079fa448e183b51741f9ed, type: 3}
+    Palette: {fileID: 11400000, guid: 558770825bf6c4949b6fe2422cf7545b, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 3db2761ff6176cb4a82370a6fbc6b658, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 932cbed2c08bfe244807b3b1714bd8ea, type: 3}
+    Palette: {fileID: 11400000, guid: 45944dbf085dd704a8e983e258fb12da, type: 2}
+    VictoryArt: {fileID: 21300000, guid: b08e56b594b37db4fbd419395359b940, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 62226cb6cd322724cafc6a8f85925ea2, type: 3}
+    Palette: {fileID: 11400000, guid: 9ac99ae241f76524584288c7dd0634d9, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 682997d196c9fcb46a525fe9d4fb5a9b, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: e54ea08e0bf2d304d8581ddd0a37e9aa, type: 3}
+    Palette: {fileID: 11400000, guid: 930ae564b48c5ad4cae2ce3cdbbea3a3, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 34f44d4719e127e4cbbdfd945f7cc006, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 7048c51bca1cde44584bd55380aed037, type: 3}
+    Palette: {fileID: 11400000, guid: a331dfe5d9ab5fc4b8b2235366623c15, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 9eba1e6e78ca1524dbfa277a609e9984, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: 0a02b1ac770daff44bea3861740fa259, type: 3}
+    Palette: {fileID: 11400000, guid: 7e6f3f9a666506444bf44dc3f6d384c2, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 187fd5ea48629274097051b207025e39, type: 3}
+    Tutorial: {fileID: 0}
+  - Level: {fileID: 4900000, guid: f922fab03e9ba1041a8aba58a8466999, type: 3}
+    Palette: {fileID: 11400000, guid: 1329b28f1bcc7144eba94319bd3ed87a, type: 2}
+    VictoryArt: {fileID: 21300000, guid: 57833465c8cc8f345ba5f3fa5cb2ed25, type: 3}
+    Tutorial: {fileID: 0}
