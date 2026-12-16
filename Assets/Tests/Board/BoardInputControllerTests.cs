@@ -6,6 +6,7 @@ using App.Core.Levels;
 using App.Gameplay.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
+using App.Gateways.User;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
@@ -305,7 +306,13 @@ namespace App.Tests.Board
             public void Paint(int cell) => Painted.Add(cell);
             public void ToggleCross(int cell) => Crossed.Add(cell);
 
-            public void StartLevel(int index)
+            public LevelSnapshot CreateSnapshot() => null;
+
+            public void StartLevel(int index, LevelSnapshot snapshot = null)
+            {
+            }
+
+            public void Revive(bool isFree)
             {
             }
 

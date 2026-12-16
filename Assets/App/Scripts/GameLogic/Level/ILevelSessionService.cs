@@ -1,4 +1,5 @@
 using App.Core.Board;
+using App.Gateways.User;
 
 namespace App.Gameplay.Level
 {
@@ -17,9 +18,15 @@ namespace App.Gameplay.Level
         /// <summary>False before the first level, after a win and after the last heart: the board takes no moves.</summary>
         bool IsPlaying { get; }
 
-        void StartLevel(int index);
+        /// <param name="snapshot">Where the player left this level. Null starts it from the beginning.</param>
+        void StartLevel(int index, LevelSnapshot snapshot = null);
+
+        LevelSnapshot CreateSnapshot();
         void SelectColor(int color);
         void Paint(int cell);
         void ToggleCross(int cell);
+
+        /// <summary>Goes on with a lost level. Does nothing with a level that is not lost.</summary>
+        void Revive(bool isFree);
     }
 }

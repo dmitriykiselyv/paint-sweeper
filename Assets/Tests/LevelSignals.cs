@@ -16,6 +16,7 @@ namespace App.Tests
             container.DeclareSignal<ColorSelectedSignal>().OptionalSubscriber();
             container.DeclareSignal<LevelCompletedSignal>().OptionalSubscriber();
             container.DeclareSignal<LevelFailedSignal>().OptionalSubscriber();
+            container.DeclareSignal<LevelRevivedSignal>().OptionalSubscriber();
         }
     }
 }

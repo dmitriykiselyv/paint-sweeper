@@ -2,11 +2,20 @@ using App.Gameplay.Board;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
+using App.Gateways.Ads;
+using App.Gateways.User;
+using App.Services.Ads;
+using App.Services.Ads.Signals;
+using App.Services.Analytics;
 using App.Services.Audio;
 using App.Services.Audio.Signals;
+using App.Services.Clock;
 using App.Services.Vibration;
 using App.Starter;
+using App.UI;
+using App.UI.AdStub;
 using App.UI.Hud;
+using App.UI.Toast;
 using UnityEngine;
 using Zenject;
 
@@ -25,6 +34,8 @@ namespace App.Installers
         [SerializeField] private BoardCameraView _boardCameraView;
         [SerializeField] private BoardInputView _boardInputView;
         [SerializeField] private HudView _hudView;
+        [SerializeField] private ToastView _toastView;
+        [SerializeField] private AdStubView _adStubView;
 
         [SerializeField] private ScriptableObject[] _scriptableObjects;
 
@@ -48,6 +59,10 @@ namespace App.Installers
         {
             container.BindInterfacesAndSelfTo<AudioManager>().AsSingle();
             container.BindInterfacesAndSelfTo<VibrationManager>().AsSingle();
+            container.BindInterfacesAndSelfTo<UnityTimeProvider>().AsSingle();
+            container.BindInterfacesAndSelfTo<LogAnalyticsService>().AsSingle();
+            container.Bind<InterstitialPolicy>().AsSingle();
+            container.BindInterfacesAndSelfTo<AdsService>().AsSingle();
         }
 
         private void InstallScriptableObjects()
@@ -60,15 +75,23 @@ namespace App.Installers
 
         private void InstallGateways(DiContainer container)
         {
+            container.BindInterfacesAndSelfTo<FileUserGateway>().FromMethod(static _ => new FileUserGateway()).AsSingle();
+            container.BindInterfacesAndSelfTo<StubAdsGateway>().AsSingle().WithArguments(_adStubView);
         }
 
         private void InstallGameplay(DiContainer container)
         {
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            container.BindInterfacesAndSelfTo<LocalOverrideGameConfigProvider>().AsSingle();
+#else
             container.BindInterfacesAndSelfTo<AssetGameConfigProvider>().AsSingle();
+#endif
 
             container.BindInterfacesAndSelfTo<LevelSessionService>().AsSingle();
+            container.BindInterfacesAndSelfTo<LevelProgressService>().AsSingle();
             container.BindInterfacesAndSelfTo<LevelFlowService>().AsSingle();
             container.BindInitializableExecutionOrder<LevelFlowService>(LevelFlowOrder);
+            container.BindInterfacesAndSelfTo<LevelAnalyticsHandler>().AsSingle();
 
             container.BindInterfacesAndSelfTo<BoardView>().FromInstance(_boardView).AsSingle();
             container.BindInterfacesAndSelfTo<BoardCameraView>().FromInstance(_boardCameraView).AsSingle();
@@ -80,6 +103,8 @@ namespace App.Installers
 
             container.Bind<HudView>().FromInstance(_hudView).AsSingle();
             container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
+            container.BindInterfacesAndSelfTo<ToastView>().FromInstance(_toastView).AsSingle();
+            container.BindInterfacesAndSelfTo<LevelResultPresenter>().AsSingle();
         }
 
         private void SignalsBinding()
@@ -97,6 +122,9 @@ namespace App.Installers
             Container.DeclareSignal<ColorSelectedSignal>().OptionalSubscriber();
             Container.DeclareSignal<LevelCompletedSignal>().OptionalSubscriber();
             Container.DeclareSignal<LevelFailedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelRevivedSignal>().OptionalSubscriber();
+
+            Container.DeclareSignal<AdShownSignal>().OptionalSubscriber();
         }
     }
 }

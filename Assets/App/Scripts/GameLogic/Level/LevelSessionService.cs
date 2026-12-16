@@ -3,6 +3,7 @@ using App.Core.Board;
 using App.Core.Levels;
 using App.Gameplay.Config;
 using App.Gameplay.Level.Signals;
+using App.Gateways.User;
 using Zenject;
 
 namespace App.Gameplay.Level
@@ -28,7 +29,7 @@ namespace App.Gameplay.Level
         public int SelectedColor { get; private set; }
         public bool IsPlaying { get; private set; }
 
-        public void StartLevel(int index)
+        public void StartLevel(int index, LevelSnapshot snapshot = null)
         {
             if (index < 0 || index >= _catalog.Levels.Count)
                 throw new ArgumentOutOfRangeException(nameof(index), index, $"The catalog has {_catalog.Levels.Count} levels.");
@@ -38,12 +39,21 @@ namespace App.Gameplay.Level
 
             LevelIndex = index;
             Entry = entry;
-            Board = new BoardState(level);
-            Hearts = _config.Config.MaxHearts;
+            Board = snapshot == null ? new BoardState(level) : new BoardState(level, snapshot.Board);
+            Hearts = snapshot?.Hearts ?? _config.Config.MaxHearts;
             SelectedColor = FindFirstColor(level);
-            IsPlaying = true;
-            _signalBus.Fire(new LevelStartedSignal { LevelIndex = index });
+            IsPlaying = Hearts > 0;
+            _signalBus.Fire(new LevelStartedSignal { LevelIndex = index, IsResumed = snapshot != null });
+            if (!IsPlaying)
+                _signalBus.Fire(new LevelFailedSignal { LevelIndex = index, IsResumed = true });
         }
+
+        public LevelSnapshot CreateSnapshot() => new LevelSnapshot
+        {
+            LevelId = Board.Level.Id,
+            Hearts = Hearts,
+            Board = Board.CreateSnapshot(),
+        };
 
         public void SelectColor(int color)
         {
@@ -85,6 +95,18 @@ namespace App.Gameplay.Level
         {
             if (IsPlaying && Board.ToggleCross(cell, SelectedColor))
                 _signalBus.Fire(new CellCrossedSignal { Cell = cell });
+        }
+
+        public void Revive(bool isFree)
+        {
+            if (Board == null || IsPlaying || Board.IsSolved)
+                return;
+
+            int previous = Hearts;
+            Hearts = _config.Config.Revive.Hearts;
+            IsPlaying = true;
+            _signalBus.Fire(new HeartsChangedSignal { Previous = previous, Current = Hearts });
+            _signalBus.Fire(new LevelRevivedSignal { IsFree = isFree });
         }
 
         private void HandleMistake(int cell)

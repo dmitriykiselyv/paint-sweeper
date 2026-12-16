@@ -38,6 +38,7 @@ namespace App.Gameplay.Board
             _signalBus.Subscribe<CellCrossedSignal>(HandleCrossed);
             _signalBus.Subscribe<MistakeMadeSignal>(HandleMistake);
             _signalBus.Subscribe<LevelCompletedSignal>(HandleCompleted);
+            _signalBus.Subscribe<LevelRevivedSignal>(HandleRevived);
         }
 
         public void Dispose()
@@ -47,6 +48,7 @@ namespace App.Gameplay.Board
             _signalBus.TryUnsubscribe<CellCrossedSignal>(HandleCrossed);
             _signalBus.TryUnsubscribe<MistakeMadeSignal>(HandleMistake);
             _signalBus.TryUnsubscribe<LevelCompletedSignal>(HandleCompleted);
+            _signalBus.TryUnsubscribe<LevelRevivedSignal>(HandleRevived);
         }
 
         private void HandleLevelStarted()
@@ -81,5 +83,7 @@ namespace App.Gameplay.Board
             _camera.ShowWhole();
             _vibration.Vibrate(_feel.Haptics.Win);
         }
+
+        private void HandleRevived() => _vibration.Vibrate(_feel.Haptics.Heart);
     }
 }

@@ -4,6 +4,7 @@
     "references": [
         "App",
         "App.Core",
+        "UniTask",
         "Zenject",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

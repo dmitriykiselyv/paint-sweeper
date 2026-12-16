@@ -1,14 +1,21 @@
 using System;
 using App.UI.Common;
 using Core.EventAggregator.Interface;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace App.UI.Lose
 {
-    public class LoseView : PopupScaleView<LoseWindow>, IPublisher<LoseWindow.BtnClick>
+    public class LoseView : ScreenFadeView<LoseWindow>, IPublisher<LoseWindow.BtnClick>
     {
+        [Header("Content")]
+        [SerializeField] private TMP_Text _progress;
+        [SerializeField] private TMP_Text _reviveLabel;
+        [SerializeField] private GameObject _adTag;
+
         [Header("Buttons")]
+        [SerializeField] private Button _reviveButton;
         [SerializeField] private Button _restartButton;
 
         public Func<LoseWindow.BtnClick> Event1 { get; set; }
@@ -17,7 +24,15 @@ namespace App.UI.Lose
         {
             Binder.Bind(this);
 
+            _reviveButton.onClick.AddListener(() => Event1().Publish(LoseWindow.Buttons.Revive));
             _restartButton.onClick.AddListener(() => Event1().Publish(LoseWindow.Buttons.Restart));
+        }
+
+        public void Show(bool isReviveFree, int progressPercent)
+        {
+            _progress.SetText("{0}%", progressPercent);
+            _reviveLabel.text = isReviveFree ? "Revive for free" : "Revive +1 life";
+            _adTag.SetActive(!isReviveFree);
         }
     }
 }

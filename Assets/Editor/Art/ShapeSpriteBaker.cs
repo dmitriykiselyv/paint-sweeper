@@ -66,6 +66,7 @@ namespace App.Editor.Art
             SaveBoardSprite("cross_mark", ChipSize, static p => new Color(1f, 1f, 1f, Cross(p, 2.1f, .75f)));
             BakeDigits();
             BakePanel();
+            BakeBackgrounds();
 
             AssetDatabase.Refresh();
             Debug.Log("[Art] Shape sprites are baked.");
@@ -147,6 +148,41 @@ namespace App.Editor.Art
 
             Save($"{SharedFolder}/ui_rounded.png", size, size, colors, PanelPixelsPerUnit, Vector4.one * PanelRadius, mipMaps: false);
         }
+
+        /// <summary>Small on purpose: a gradient loses nothing when it is stretched over the screen.</summary>
+        private static void BakeBackgrounds()
+        {
+            SaveBackground("bg_win", static point =>
+            {
+                var fromCenter = new Vector2((point.x - .5f) / 1.1f, (point.y - .7f) / .7f);
+                return ThreeStops(fromCenter.magnitude, .5f, "#FFF7E8", "#FFE9F1", "#E9F7F2");
+            });
+            SaveBackground("bg_lose", static point => ThreeStops(1f - point.y, .48f, "#3B3760", "#3A2747", "#2E1426"));
+        }
+
+        /// <param name="shade">Takes a point from the bottom left corner, 0 to 1.</param>
+        private static void SaveBackground(string name, Func<Vector2, Color> shade)
+        {
+            const int width = 64;
+            const int height = 128;
+
+            var colors = new Color[width * height];
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                    colors[y * width + x] = shade(new Vector2((x + .5f) / width, (y + .5f) / height));
+            }
+
+            Save($"{SharedFolder}/{name}.png", width, height, colors, 100, Vector4.zero, mipMaps: false);
+        }
+
+        private static Color ThreeStops(float position, float middle, string from, string through, string to) =>
+            position < middle
+                ? Color.Lerp(Parse(from), Parse(through), position / middle)
+                : Color.Lerp(Parse(through), Parse(to), (position - middle) / (1f - middle));
+
+        private static Color Parse(string html) =>
+            ColorUtility.TryParseHtmlString(html, out Color color) ? color : throw new FormatException(html);
 
         private static float RoundedBox(Vector2 point, float size, float radius) =>
             Coverage(BoxDistance(point, size, radius) * PixelsPerUnit);

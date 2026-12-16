@@ -1,73 +1,117 @@
 using System;
 using System.Threading;
-using App.Gameplay.Level.Signals;
+using App.Core.Levels;
+using App.Gameplay.Config;
+using App.Gateways.User;
+using App.Services.Ads;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
 namespace App.Gameplay.Level
 {
-    /// <summary>
-    /// Runs the levels one after another. For now a win goes straight to the next level and a loss restarts it;
-    /// the windows, ads and saved progress come between them later.
-    /// </summary>
     public class LevelFlowService : ILevelFlowService, IInitializable, IDisposable
     {
-        private const float NextLevelDelay = 1.8f;
-        private const float RestartDelay = 1.2f;
-
         private readonly ILevelSessionService _session;
+        private readonly ILevelProgressService _progress;
+        private readonly IAdsService _ads;
+        private readonly IGameConfigProvider _config;
         private readonly LevelCatalogSO _catalog;
-        private readonly SignalBus _signalBus;
+        private readonly CancellationTokenSource _lifetime = new CancellationTokenSource();
 
-        private CancellationTokenSource _pending = new CancellationTokenSource();
+        // One gate for Next, Restart and Revive: two of them tapped together must not both run over the same ad.
+        private bool _isBusy;
 
-        public LevelFlowService(ILevelSessionService session, LevelCatalogSO catalog, SignalBus signalBus)
+        public LevelFlowService(ILevelSessionService session, ILevelProgressService progress, IAdsService ads,
+            IGameConfigProvider config, LevelCatalogSO catalog)
         {
             _session = session;
+            _progress = progress;
+            _ads = ads;
+            _config = config;
             _catalog = catalog;
-            _signalBus = signalBus;
         }
 
-        public int LevelCount => _catalog.Levels.Count;
+        public bool IsReviveFree => _session.LevelNumber <= _config.Config.Revive.FreeUpToLevel;
 
-        public void Initialize()
-        {
-            _signalBus.Subscribe<LevelCompletedSignal>(HandleCompleted);
-            _signalBus.Subscribe<LevelFailedSignal>(HandleFailed);
-            GoToLevel(0);
-        }
+        public void Initialize() => OpenLevel(_progress.CurrentLevelIndex);
 
         public void Dispose()
         {
-            _signalBus.TryUnsubscribe<LevelCompletedSignal>(HandleCompleted);
-            _signalBus.TryUnsubscribe<LevelFailedSignal>(HandleFailed);
-            CancelPending();
+            _lifetime.Cancel();
+            _lifetime.Dispose();
         }
 
-        public void GoToLevel(int index)
+        public void OpenLevel(int index) => Open(index, isFresh: false);
+
+        public async UniTask<bool> GoToNextLevelAsync()
         {
-            CancelPending();
-            _pending = new CancellationTokenSource();
-            _session.StartLevel(Mathf.Clamp(index, 0, LevelCount - 1));
+            if (_isBusy || !_session.Board.IsSolved)
+                return false;
+
+            _isBusy = true;
+            try
+            {
+                await _ads.ShowInterstitialAsync(AdPlacement.LevelComplete, _session.LevelNumber, _lifetime.Token);
+                Open(_progress.CurrentLevelIndex, isFresh: true);
+                return true;
+            }
+            finally
+            {
+                _isBusy = false;
+            }
         }
 
-        private void HandleCompleted(LevelCompletedSignal signal) =>
-            GoToLevelAfterAsync(signal.LevelIndex + 1, NextLevelDelay, _pending.Token).Forget();
-
-        private void HandleFailed(LevelFailedSignal signal) =>
-            GoToLevelAfterAsync(signal.LevelIndex, RestartDelay, _pending.Token).Forget();
-
-        private async UniTask GoToLevelAfterAsync(int index, float delay, CancellationToken token)
+        public async UniTask<bool> RestartAsync()
         {
-            await UniTask.Delay(TimeSpan.FromSeconds(delay), cancellationToken: token);
-            GoToLevel(index);
+            if (_isBusy)
+                return false;
+
+            _isBusy = true;
+            try
+            {
+                await _ads.ShowInterstitialAsync(AdPlacement.Restart, _session.LevelNumber, _lifetime.Token);
+                Open(_session.LevelIndex, isFresh: true);
+                return true;
+            }
+            finally
+            {
+                _isBusy = false;
+            }
         }
 
-        private void CancelPending()
+        public async UniTask<RewardedResult?> ReviveAsync()
         {
-            _pending.Cancel();
-            _pending.Dispose();
+            if (_isBusy)
+                return null;
+
+            _isBusy = true;
+            try
+            {
+                bool isFree = IsReviveFree;
+                RewardedResult result = isFree
+                    ? RewardedResult.Granted
+                    : await _ads.ShowRewardedAsync(AdPlacement.Revive, _lifetime.Token);
+                if (result == RewardedResult.Granted)
+                    _session.Revive(isFree);
+                return result;
+            }
+            finally
+            {
+                _isBusy = false;
+            }
+        }
+
+        private void Open(int index, bool isFresh)
+        {
+            index = Mathf.Clamp(index, 0, _catalog.Levels.Count - 1);
+            string id = LevelParser.Parse(_catalog.Levels[index].Level.text).Id;
+            LevelSnapshot snapshot = isFresh ? null : _progress.FindSnapshot(id);
+            if (snapshot == null)
+                _progress.BeginAttempt(index, id);
+
+            _session.StartLevel(index, snapshot);
+            _ads.UpdateBanner(_session.LevelNumber);
         }
     }
 }

@@ -1,7 +1,12 @@
 using System;
+using App.Gameplay.Level;
+using App.Services.Ads;
+using App.UI.Toast;
 using Core.EventAggregator;
 using Core.UiScenario;
 using Core.UiScenario.Interface;
+using Cysharp.Threading.Tasks;
+using UnityEngine;
 
 namespace App.UI.Lose
 {
@@ -19,47 +24,65 @@ namespace App.UI.Lose
 
         public enum Buttons
         {
+            Revive,
             Restart,
         }
 
         private class Controller : Controller<LoseView>, BtnClick.ISubscribed
         {
-            public Controller(LoseView view, IWindowHandler windowHandler)
+            private readonly ILevelFlowService _flow;
+            private readonly IToastView _toast;
+
+            public Controller(LoseView view, IWindowHandler windowHandler, ILevelFlowService flow, IToastView toast)
                 : base(view, windowHandler)
             {
+                _flow = flow;
+                _toast = toast;
             }
 
             public override void Open(object openData, bool animate = true)
             {
                 base.Open(openData, animate);
-                (ConcreteView as IWindowTransition)?.PlayOpenTransition();
+                var data = (LoseOpenData)openData;
+                ConcreteView.Show(data.IsReviveFree, Mathf.FloorToInt(data.Progress * 100f));
+                ConcreteView.PlayOpenTransition();
             }
 
             public void OnEvent(Buttons value)
             {
+                if (ConcreteView.IsClosing)
+                    return;
+
                 switch (value)
                 {
+                    case Buttons.Revive:
+                        ReviveAsync().Forget();
+                        break;
                     case Buttons.Restart:
-                        HandleRestart();
+                        RestartAsync().Forget();
                         break;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(value), value, null);
                 }
             }
 
-            private void HandleRestart()
+            /// <summary>
+            /// The window stays until the life is really there. The prototype hides it first, and when the ad is not ready
+            /// the player is left on a board that takes no moves.
+            /// </summary>
+            private async UniTask ReviveAsync()
             {
-                // TODO: restart the level - inject a SignalBus and fire, or call a gameplay
-                // controller. Keep CloseWithAnim() last: the close is guarded, and a guard that
-                // returns early after the restart already ran leaves this popup over a fresh level.
-                CloseWithAnim();
+                RewardedResult? result = await _flow.ReviveAsync();
+                if (result == RewardedResult.Granted)
+                    ConcreteView.PlayCloseTransition(Close);
+                else if (result == RewardedResult.NotReady)
+                    _toast.Show("Ad is not ready — try again later");
             }
 
-            private void CloseWithAnim()
+            private async UniTask RestartAsync()
             {
-                var transition = ConcreteView as IWindowTransition;
-                if (transition.IsClosing) return;
-                transition?.PlayCloseTransition(Close);
+                if (await _flow.RestartAsync())
+                    ConcreteView.PlayCloseTransition(Close);
             }
         }
     }
