@@ -137,6 +137,12 @@ Besides the [bugs fixed here](#bugs-of-the-prototype-that-are-fixed-here):
 
 ### What I would do next
 
-A real ad network behind `IAdsGateway`, a remote config provider, a settings screen with sound and vibration switches, and
-a device farm run: so far the game has been seen on one phone and in the Editor at nine screen sizes, from 480×800 to a
-tablet and an unfolded foldable.
+In the order of priority:
+
+1. **A real ad network.** Its place is ready: `IAdsGateway`.
+2. **A remote config**, to change the balance without a new build.
+3. **A run on many real devices.** So far it is one phone and nine screen sizes in the Editor, from 480×800 to a tablet and
+   an unfolded foldable.
+4. **A settings screen** with sound and vibration switches.
+5. **Skins for tiles and the background**, for example as a reward for a win streak. The colours of a level stay as they are,
+   they are a part of the puzzle.
