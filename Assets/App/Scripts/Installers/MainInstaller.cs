@@ -1,8 +1,12 @@
+using App.Gameplay.Board;
+using App.Gameplay.Config;
+using App.Gameplay.Level;
+using App.Gameplay.Level.Signals;
 using App.Services.Audio;
 using App.Services.Audio.Signals;
 using App.Services.Vibration;
-using App.Services.Vibration.Signals;
 using App.Starter;
+using App.UI.Hud;
 using UnityEngine;
 using Zenject;
 
@@ -10,8 +14,17 @@ namespace App.Installers
 {
     public class MainInstaller : MonoInstaller
     {
+        // Starts the first level, so everything that listens to it has to be subscribed by then.
+        private const int LevelFlowOrder = 100;
+
         [SerializeField] private AudioSource _sfxSource;
         [SerializeField] private AudioSource _musicSource;
+
+        [Header("Scene")]
+        [SerializeField] private BoardView _boardView;
+        [SerializeField] private BoardCameraView _boardCameraView;
+        [SerializeField] private BoardInputView _boardInputView;
+        [SerializeField] private HudView _hudView;
 
         [SerializeField] private ScriptableObject[] _scriptableObjects;
 
@@ -25,6 +38,7 @@ namespace App.Installers
             InstallServices(Container);
             InstallScriptableObjects();
             InstallGateways(Container);
+            InstallGameplay(Container);
             SignalsBinding();
 
             Container.BindInterfacesAndSelfTo<AppStarter>().AsSingle().NonLazy();
@@ -48,6 +62,26 @@ namespace App.Installers
         {
         }
 
+        private void InstallGameplay(DiContainer container)
+        {
+            container.BindInterfacesAndSelfTo<AssetGameConfigProvider>().AsSingle();
+
+            container.BindInterfacesAndSelfTo<LevelSessionService>().AsSingle();
+            container.BindInterfacesAndSelfTo<LevelFlowService>().AsSingle();
+            container.BindInitializableExecutionOrder<LevelFlowService>(LevelFlowOrder);
+
+            container.BindInterfacesAndSelfTo<BoardView>().FromInstance(_boardView).AsSingle();
+            container.BindInterfacesAndSelfTo<BoardCameraView>().FromInstance(_boardCameraView).AsSingle();
+            container.BindInterfacesAndSelfTo<BoardInputView>().FromInstance(_boardInputView).AsSingle();
+            container.Bind<BoardCameraModel>().AsSingle();
+            container.BindInterfacesAndSelfTo<BoardCameraController>().AsSingle();
+            container.BindInterfacesAndSelfTo<BoardController>().AsSingle();
+            container.BindInterfacesAndSelfTo<BoardInputController>().AsSingle();
+
+            container.Bind<HudView>().FromInstance(_hudView).AsSingle();
+            container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
+        }
+
         private void SignalsBinding()
         {
             SignalBusInstaller.Install(Container);
@@ -55,9 +89,14 @@ namespace App.Installers
             Container.DeclareSignal<SoundSignal>().OptionalSubscriber();
             Container.DeclareSignal<MusicSignal>().OptionalSubscriber();
 
-            Container.DeclareSignal<LightFeedbackSignal>().OptionalSubscriber();
-            Container.DeclareSignal<MediumFeedbackSignal>().OptionalSubscriber();
-            Container.DeclareSignal<HeavyFeedbackSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelStartedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<CellPaintedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<CellCrossedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<MistakeMadeSignal>().OptionalSubscriber();
+            Container.DeclareSignal<HeartsChangedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<ColorSelectedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelCompletedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<LevelFailedSignal>().OptionalSubscriber();
         }
     }
 }
