@@ -18,8 +18,11 @@ namespace App.Gameplay.Board
         /// <summary>The Zoom button: out to the whole shape and back to where the player was.</summary>
         void ToggleOverview();
 
-        /// <summary>A finger has touched the board: whatever the camera was doing on its own is over.</summary>
-        void TakeControl();
+        /// <summary>
+        /// A finger has touched the board: a flight in progress jumps to its end, so the finger hits what it sees. The
+        /// flight to the first move still happens, only moving the board by hand calls it off.
+        /// </summary>
+        void EndFlight();
 
         void Pan(Vector2 offset);
         void Pinch(Vector2 boardPoint, Vector2 fieldPoint, float scale);

@@ -87,20 +87,18 @@ namespace App.Gameplay.Board
             ShowWhole();
         }
 
-        public void TakeControl()
-        {
-            CancelIntro();
-            Show();
-        }
+        public void EndFlight() => Show();
 
         public void Pan(Vector2 offset)
         {
+            CancelIntro();
             _model.Pan(offset);
             Show();
         }
 
         public void Pinch(Vector2 boardPoint, Vector2 fieldPoint, float scale)
         {
+            CancelIntro();
             _model.Pinch(boardPoint, fieldPoint, scale, _feel.Gestures.PinchRubber);
             Show();
         }

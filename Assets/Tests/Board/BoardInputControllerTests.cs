@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using App.Core.Board;
 using App.Core.Levels;
@@ -7,6 +8,7 @@ using App.Gameplay.Config;
 using App.Gameplay.Level;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
 namespace App.Tests.Board
@@ -163,6 +165,21 @@ namespace App.Tests.Board
             Assert.That(_camera.Offset, Is.EqualTo(settled));
             Assert.That(_session.Painted, Is.Empty);
             Assert.That(_session.Crossed, Is.Empty);
+        }
+
+        [UnityTest]
+        public IEnumerator ATouchDoesNotCallOffTheFlightToTheFirstMove()
+        {
+            _feel.Camera.IntroDelay = 0f;
+            StartPlaying(size: 20);
+            _camera.ShowLevel(_session.Board, flyToStart: true);
+            Assert.That(_camera.IsOverview, Is.True);
+
+            _input.Press(0, OnCell(10, 10));
+            for (int frame = 0; frame < 30 && _camera.IsOverview; frame++)
+                yield return null;
+
+            Assert.That(_camera.IsOverview, Is.False);
         }
 
         [Test]

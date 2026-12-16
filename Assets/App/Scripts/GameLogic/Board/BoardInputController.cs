@@ -94,7 +94,7 @@ namespace App.Gameplay.Board
                 return;
 
             _pointers[id] = point;
-            _camera.TakeControl();
+            _camera.EndFlight();
             if (_pointers.Count == MaxPointers)
                 StartPinch();
             else
