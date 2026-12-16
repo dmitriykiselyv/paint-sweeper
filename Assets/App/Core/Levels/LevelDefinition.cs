@@ -45,7 +45,7 @@ namespace App.Core.Levels
 
         public bool IsNameHidden { get; }
 
-        /// <summary>How far below the tutorial card the board sits, as a share of the free space. Null is the default.</summary>
+        /// <summary>Share of the free height that goes above the board when it stands over the tutorial card. Null is the default.</summary>
         public float? FieldDrop { get; }
 
         public bool IsInside(int cell) => _inside[cell];

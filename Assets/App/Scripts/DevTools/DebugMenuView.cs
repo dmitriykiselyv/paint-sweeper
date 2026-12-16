@@ -37,6 +37,7 @@ namespace App.DevTools
         private GUIStyle _button;
         private GUIStyle _label;
         private int _level;
+        private bool _hadSplash;
 
         [Inject]
         private void Construct(ILevelSessionService session, ILevelFlowService flow, IHintService hints, IUserGateway user,
@@ -58,9 +59,13 @@ namespace App.DevTools
         private void Awake()
         {
             _touchBlocker = CreateTouchBlocker();
+            _hadSplash = _feel.Tiles.HasSplash;
             _hud.LevelName.raycastTarget = true;
             _hud.LevelName.gameObject.AddComponent<LongPressArea>().Pressed += Open;
         }
+
+        // In the Editor the config is the asset itself, and a change would outlive Play Mode.
+        private void OnDestroy() => _feel.Tiles.HasSplash = _hadSplash;
 
         private void OnGUI()
         {

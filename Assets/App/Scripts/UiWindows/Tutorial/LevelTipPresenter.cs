@@ -12,8 +12,8 @@ using Zenject;
 namespace App.UI.Tutorial
 {
     /// <summary>
-    /// The card about gestures on the first usual level. It goes away after a while or as soon as the player does anything:
-    /// whoever moves the board already knows how.
+    /// The card about gestures on the first usual level. It goes away after a while or as soon as the player moves the board
+    /// or makes a move: whoever does that already knows how.
     /// </summary>
     public class LevelTipPresenter : IInitializable, ITickable, IDisposable
     {

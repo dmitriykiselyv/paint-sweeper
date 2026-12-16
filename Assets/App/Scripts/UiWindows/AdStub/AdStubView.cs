@@ -38,12 +38,17 @@ namespace App.UI.AdStub
             try
             {
                 float watched = 0f;
+                int shownLeft = -1;
                 while (!isClosed)
                 {
                     int left = Mathf.CeilToInt(seconds - watched);
                     _progress.anchorMax = new Vector2(watched / seconds, 1f);
-                    _closeLabel.text = left <= 0 ? "Close" : canSkip ? $"Skip, no reward · {left}" : $"Close · {left}";
-                    _closeButton.interactable = canSkip || left <= 0;
+                    if (left != shownLeft)
+                    {
+                        shownLeft = left;
+                        _closeLabel.text = left <= 0 ? "Close" : canSkip ? $"Skip, no reward · {left}" : $"Close · {left}";
+                        _closeButton.interactable = canSkip || left <= 0;
+                    }
 
                     await UniTask.NextFrame(token);
                     watched = Mathf.Min(watched + Time.unscaledDeltaTime, seconds);

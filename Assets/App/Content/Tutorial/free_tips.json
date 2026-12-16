@@ -3,8 +3,7 @@
   {
    "text": "Big shapes from here.\n<b>Drag</b> to move, <b>pinch</b> to zoom.",
    "reminder": "<sprite name=\"zoom\"> whole shape  ·  <sprite name=\"hint\"> find a move\na wrong colour costs <sprite name=\"heart\">",
-   "autoHide": 5000,
-   "hideOnMove": true
+   "autoHide": 5000
   }
  ]
 }

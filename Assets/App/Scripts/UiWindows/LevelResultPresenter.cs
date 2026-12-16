@@ -22,6 +22,7 @@ namespace App.UI
         private readonly ILevelSessionService _session;
         private readonly ILevelFlowService _flow;
         private readonly IStreakService _streak;
+        private readonly IGameConfigProvider _config;
         private readonly IAudioManager _audio;
         private readonly FeelConfigSO _feel;
         private readonly SignalBus _signalBus;
@@ -29,12 +30,13 @@ namespace App.UI
         private CancellationTokenSource _pending;
 
         public LevelResultPresenter(IWindowHandler windows, ILevelSessionService session, ILevelFlowService flow,
-            IStreakService streak, IAudioManager audio, FeelConfigSO feel, SignalBus signalBus)
+            IStreakService streak, IGameConfigProvider config, IAudioManager audio, FeelConfigSO feel, SignalBus signalBus)
         {
             _windows = windows;
             _session = session;
             _flow = flow;
             _streak = streak;
+            _config = config;
             _audio = audio;
             _feel = feel;
             _signalBus = signalBus;
@@ -66,7 +68,7 @@ namespace App.UI
             : new WinOpenData(_session.Board, _session.Entry, _streak.Current, _streak.IsMilestone);
 
         private object CreateLoseData() =>
-            new LoseOpenData(_session.Board, _session.Entry.Palette, _flow.IsReviveFree, _streak.Current);
+            new LoseOpenData(_session.Board, _session.Entry.Palette, _flow.IsReviveFree, _config.Config.Revive.Hearts, _streak.Current);
 
         /// <param name="createData">
         /// Called when the window opens: by then everyone has reacted to the end of the level, the streak included.

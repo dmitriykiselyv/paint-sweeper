@@ -21,7 +21,7 @@ namespace App.Core.Tutorial
                 {
                     steps.Add(ReadStep((JObject)items[i], level));
                 }
-                catch (Exception e) when (e is ArgumentException || e is InvalidCastException || e is FormatException)
+                catch (Exception e) when (e is ArgumentException || e is InvalidCastException || e is InvalidOperationException || e is FormatException)
                 {
                     throw new FormatException($"Tutorial of {level.Id}, step {i + 1}: {e.Message}", e);
                 }
@@ -59,7 +59,7 @@ namespace App.Core.Tutorial
 
             if (kind == TutorialStepKind.Action)
             {
-                step.Move = (string)source["action"] == "tap" ? TutorialMove.Cross : TutorialMove.Paint;
+                step.Move = ReadMove(source["action"], paint: "hold", cross: "tap");
                 if (step.Cell == TutorialStep.None)
                     throw new ArgumentException("an action needs a cell.");
             }
@@ -79,7 +79,7 @@ namespace App.Core.Tutorial
             step.GoalCells = ReadCells(until["cells"], level);
             if (step.GoalCells.Count > 0)
             {
-                step.Move = (string)until["do"] == "cross" ? TutorialMove.Cross : TutorialMove.Paint;
+                step.Move = ReadMove(until["do"], paint: "paint", cross: "cross");
                 return;
             }
 
@@ -89,6 +89,15 @@ namespace App.Core.Tutorial
             step.GoalState = ReadEnum<ClueState>(until["state"], "state");
             if (step.GoalClue == TutorialStep.None || step.Subject == TutorialStep.None)
                 throw new ArgumentException("a goal needs cells or a number.");
+        }
+
+        private static TutorialMove ReadMove(JToken token, string paint, string cross)
+        {
+            var name = (string)token;
+            if (name == paint)
+                return TutorialMove.Paint;
+
+            return name == cross ? TutorialMove.Cross : throw new ArgumentException($"unknown move \"{name}\".");
         }
 
         private static JArray ReadArray(string json, string key)

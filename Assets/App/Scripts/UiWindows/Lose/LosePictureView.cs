@@ -28,7 +28,8 @@ namespace App.UI.Lose
 
         private Sequence _motion;
 
-        private void OnDestroy() => _motion?.Kill();
+        // A closed window goes back to its pool, so it is disabled and not destroyed.
+        private void OnDisable() => _motion?.Kill();
 
         public void Play(BoardState board, LevelPaletteSO palette, float progress)
         {

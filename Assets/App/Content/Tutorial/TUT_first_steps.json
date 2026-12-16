@@ -104,14 +104,7 @@
      2
     ]
    ],
-   "text": "Hold the last red tile —\nthe <b>3</b> is complete.",
-   "expect": {
-    "at": [
-     0,
-     2
-    ],
-    "state": "gone"
-   }
+   "text": "Hold the last red tile —\nthe <b>3</b> is complete."
   },
   {
    "type": "action",

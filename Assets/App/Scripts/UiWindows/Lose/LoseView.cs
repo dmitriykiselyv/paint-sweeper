@@ -44,7 +44,7 @@ namespace App.UI.Lose
             _message.text = hasStreak
                 ? "Out of lives. A revive keeps your streak and progress, a restart burns the streak."
                 : "Out of lives. Revive and finish the picture — your progress stays.";
-            _reviveLabel.text = data.IsReviveFree ? "Revive for free" : "Revive +1 life";
+            _reviveLabel.text = data.IsReviveFree ? "Revive for free" : $"Revive {LivesText.Gain(data.ReviveHearts)}";
             _adTag.SetActive(!data.IsReviveFree);
         }
     }

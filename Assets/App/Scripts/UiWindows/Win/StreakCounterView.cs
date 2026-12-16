@@ -36,7 +36,8 @@ namespace App.UI.Win
 
         private Sequence _motion;
 
-        private void OnDestroy() => _motion?.Kill();
+        // A closed window goes back to its pool, so it is disabled and not destroyed.
+        private void OnDisable() => _motion?.Kill();
 
         public void Hide()
         {

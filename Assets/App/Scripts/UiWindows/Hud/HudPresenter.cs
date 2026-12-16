@@ -6,6 +6,7 @@ using App.Gameplay.Hints.Signals;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
 using App.Gameplay.Tutorial;
+using App.UI.Common;
 using App.UI.Toast;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
@@ -89,7 +90,7 @@ namespace App.UI.Hud
         }
 
         private void HandleRevived(LevelRevivedSignal signal) =>
-            _toast.Show(signal.IsFree ? "Free life — keep going!" : "+1 life — keep going!");
+            _toast.Show(signal.IsFree ? "Free life — keep going!" : $"{LivesText.Gain(_config.Config.Revive.Hearts)} — keep going!");
 
         private void HandleHeartsChanged(HeartsChangedSignal signal) =>
             _view.PlayHeartsChange(signal.Previous, signal.Current);

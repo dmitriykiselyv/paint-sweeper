@@ -85,7 +85,9 @@ namespace App.UI.Tutorial
 
             IsShown = false;
             _fade?.Kill();
-            _fade = DOTween.Sequence().Append(_group.DOFade(0f, FadeTime));
+            _fade = DOTween.Sequence()
+                .Append(_group.DOFade(0f, FadeTime))
+                .OnComplete(() => _press?.Kill());
         }
 
         private bool IsShown { get; set; }
@@ -98,10 +100,13 @@ namespace App.UI.Tutorial
             _group.alpha = 0f;
             Lift();
             Follow();
+            _press = (_isHold ? CreateHold() : CreateTap()).SetLoops(-1).Pause();
+
+            // SetDelay on a looped sequence would wait before every loop.
             _fade = DOTween.Sequence()
                 .AppendInterval(delay)
+                .AppendCallback(() => _press.Play())
                 .Append(_group.DOFade(1f, FadeTime));
-            _press = (_isHold ? CreateHold() : CreateTap()).SetDelay(delay).SetLoops(-1);
         }
 
         private Sequence CreateTap()

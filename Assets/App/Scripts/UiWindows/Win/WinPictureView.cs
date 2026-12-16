@@ -27,10 +27,17 @@ namespace App.UI.Win
         [SerializeField] private CanvasGroup _card;
 
         private Vector2 _namePlace;
+        private Vector3 _mosaicPlace;
         private Sequence _motion;
 
-        private void Awake() => _namePlace = _name.rectTransform.anchoredPosition;
-        private void OnDestroy() => _motion?.Kill();
+        private void Awake()
+        {
+            _namePlace = _name.rectTransform.anchoredPosition;
+            _mosaicPlace = _mosaic.Image.rectTransform.localPosition;
+        }
+
+        // A closed window goes back to its pool, so it is disabled and not destroyed.
+        private void OnDisable() => _motion?.Kill();
 
         public void Show(BoardState board, LevelPaletteSO palette, Sprite art, string pictureName)
         {
@@ -55,17 +62,15 @@ namespace App.UI.Win
         public void PlayFlight(Rect boardOnScreen, FeelConfigSO.WinFeel feel)
         {
             RectTransform mosaic = _mosaic.Image.rectTransform;
-            Vector3 place = mosaic.localPosition;
             mosaic.position = boardOnScreen.center;
             Vector3 start = mosaic.localPosition;
-            mosaic.localPosition = place;
             float scale = boardOnScreen.width / (mosaic.rect.width * mosaic.parent.lossyScale.x);
 
             RectTransform label = _name.rectTransform;
             label.anchoredPosition = _namePlace - new Vector2(0f, NameRise);
 
             _motion = DOTween.Sequence()
-                .Append(mosaic.DOLocalMove(place, feel.BoardFlightTime).From(start).SetEase(FlightEase.AsEase))
+                .Append(mosaic.DOLocalMove(_mosaicPlace, feel.BoardFlightTime).From(start).SetEase(FlightEase.AsEase))
                 .Join(mosaic.DOScale(1f, feel.BoardFlightTime).From(scale).SetEase(FlightEase.AsEase))
                 .Append(_card.DOFade(1f, CardTime));
 

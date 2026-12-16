@@ -185,6 +185,18 @@ namespace App.Tests.Tutorial
             Assert.That(_tutorial.AllowsColor(1), Is.True);
         }
 
+        [TestCase("{\"steps\":[{\"type\":\"action\",\"action\":\"poke\",\"cell\":[0,0]}]}")]
+        [TestCase("{\"steps\":[{\"type\":\"action\",\"action\":\"hold\",\"cell\":[{},0]}]}")]
+        [TestCase("{\"steps\":[{\"type\":\"action\",\"action\":\"hold\",\"cell\":[99,0]}]}")]
+        [TestCase("{\"steps\":[{\"type\":\"goal\"}]}")]
+        [TestCase("{}")]
+        public void ABrokenStepIsReportedAndNotGuessed(string json)
+        {
+            _session.StartLevel(FirstSteps);
+
+            Assert.That(() => TutorialParser.ParseSteps(json, _session.Board.Level), Throws.InstanceOf<System.FormatException>());
+        }
+
         private void Start(int level)
         {
             _session.StartLevel(level);

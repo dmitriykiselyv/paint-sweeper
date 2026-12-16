@@ -44,6 +44,8 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
   through the steps. Every way to make a move or choose a colour asks `ITutorialService.Allows` / `AllowsColor` first.
 - `BoardHighlight` and `IBoardHighlightView` are shared by the hint and the tutorial; tutorial levels have no hint button, so
   the two never draw at the same time.
+- Analytics events and their parameters are the ones of the prototype. It reports that an ad was shown and has no event for a
+  granted reward, so there is none here either.
 - The win streak grows on `LevelCompletedSignal` and burns only in `LevelFlowService.RestartAsync`. The lose screen is
   "at risk": the save reopens on it, so closing the game does not get around a restart.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it

@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace App.Gameplay.Board
 {
-    /// <summary>Drops of paint that fly up from a cell. One set is enough: a hold takes as long as they live.</summary>
+    /// <summary>Drops of paint that fly up from a cell. One set is enough: by the next hold they have all but faded.</summary>
     public class PaintSplashView : MonoBehaviour
     {
         private static readonly CubicBezier FlyEase = new CubicBezier(.2f, .8f, .4f, 1f);

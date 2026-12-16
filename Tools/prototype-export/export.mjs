@@ -76,7 +76,7 @@ function levelJson(id, level) {
 
 /** The same step with its HTML turned into TextMeshPro tags. */
 function tutorialStep(step) {
-  const out = { ...step };
+  const { expect, hideOnMove, ...out } = step; // read only by the checks of the prototype
   for (const k of ['text', 'reminder']) if (step[k]) out[k] = richText(step[k]);
   return out;
 }

@@ -14,7 +14,8 @@ namespace App.DevTools
 {
     /// <summary>
     /// Plays all the levels in a row the way a player does: moves found by the solver, the win screen, its button, ads. It
-    /// takes the first error in the log for a failure and stops.
+    /// takes the first error in the log for a failure and stops. Tutorial levels are painted past their steps: that the
+    /// steps lead to the end is checked by <c>TutorialServiceTests</c>.
     /// </summary>
     public class LevelAutoPlayer : IDisposable
     {
