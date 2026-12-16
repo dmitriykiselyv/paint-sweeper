@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using App.Core.Board;
+using App.Core.Hints;
 using App.Core.Levels;
 using App.Gameplay.Board;
 using App.Gameplay.Config;
@@ -272,6 +273,14 @@ namespace App.Tests.Board
             }
 
             public void RefreshAround(int cell)
+            {
+            }
+
+            public void ShowHighlight(HintHighlight highlight)
+            {
+            }
+
+            public void ClearHighlight()
             {
             }
 

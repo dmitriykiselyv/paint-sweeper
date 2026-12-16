@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using App.Core.Board;
+using App.Core.Hints;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using UnityEngine;
@@ -76,10 +77,33 @@ namespace App.Gameplay.Board
                 _tileByCell[brokenClues[i]].PlayMistake(_feel.Tiles.BrokenClueDelay);
         }
 
-        public void ShowHold(int cell, int color) =>
-            _holdRing.Show(PositionOf(cell), _palette.Colors[color], _feel.Gestures.HoldTime);
+        public void ShowHighlight(HintHighlight highlight)
+        {
+            ClearHighlight();
+            SetLayer(highlight.ToPaint, TileLayer.Lit);
+            SetLayer(highlight.Shared, TileLayer.Lit);
+            SetLayer(highlight.Counted, TileLayer.Lit);
+
+            // Last: a number can be one of the counted cells too.
+            SetLayer(highlight.Numbers, TileLayer.Subject);
+        }
+
+        public void ClearHighlight()
+        {
+            foreach (TileView tile in _tiles)
+                tile.SetLayer(TileLayer.Board);
+        }
+
+        public void ShowHold(int cell, int color) => _holdRing.Show(PositionOf(cell), _palette.Colors[color],
+            _feel.Gestures.HoldTime, _tileByCell[cell].Layer);
 
         public void HideHold() => _holdRing.Hide();
+
+        private void SetLayer(IReadOnlyList<int> cells, TileLayer layer)
+        {
+            for (int i = 0; i < cells.Count; i++)
+                _tileByCell[cells[i]].SetLayer(layer);
+        }
 
         private void Refresh(int cell)
         {
@@ -116,10 +140,6 @@ namespace App.Gameplay.Board
             tile.HideCrossesFrom(count);
         }
 
-        private Vector2 PositionOf(int cell)
-        {
-            int width = _board.Level.Width;
-            return new Vector2(BoardMetrics.CenterOf(cell % width), BoardMetrics.CenterOf(cell / width));
-        }
+        private Vector2 PositionOf(int cell) => BoardMetrics.CenterOfCell(cell, _board.Level.Width);
     }
 }

@@ -15,6 +15,12 @@ namespace App.Gameplay.Board
         void ShowWhole();
         void FlyToCell(int cell);
 
+        /// <summary>Flies to a part of the board and leaves free space above it.</summary>
+        /// <param name="area">In board units.</param>
+        /// <param name="spaceAbove">In the units of the field, like <paramref name="margin"/>.</param>
+        /// <returns>Where the area will be seen, in the units of the field.</returns>
+        Rect FlyToArea(Rect area, float spaceAbove, float margin);
+
         /// <summary>The Zoom button: out to the whole shape and back to where the player was.</summary>
         void ToggleOverview();
 

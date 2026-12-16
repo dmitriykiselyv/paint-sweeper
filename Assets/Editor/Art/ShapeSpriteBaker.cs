@@ -38,6 +38,17 @@ namespace App.Editor.Art
 
         private const float ChipOutlineBrightness = .55f;
 
+        private const float HintStroke = 3f;
+
+        /// <summary>The corner of the hint frame with a piece of its straight sides. The rest of a side is tiled.</summary>
+        private const float FrameBorder = 17f;
+
+        private const float FrameRadius = 14f;
+        private const float FrameDash = 6f;
+
+        /// <summary>One dash with its gap: the tiled part of a side.</summary>
+        private const float FramePeriod = 9f;
+
         private const float DigitFontSize = 19f;
         private const int MaxDigit = 8;
 
@@ -65,6 +76,8 @@ namespace App.Editor.Art
             });
             SaveBoardSprite("cross_mark", ChipSize, static p => new Color(1f, 1f, 1f, Cross(p, 2.1f, .75f)));
             BakeDigits();
+            BakeHintMarks();
+            BakeHintTextGlyphs();
             BakePanel();
             BakeBackgrounds();
 
@@ -130,6 +143,102 @@ namespace App.Editor.Art
             Save($"{BoardFolder}/digit_{digit}.png", width, height, colors, PixelsPerUnit, Vector4.zero, mipMaps: true);
         }
 
+        private static void BakeHintMarks()
+        {
+            SaveBoardSprite("hint_shared", TileSize, static p =>
+            {
+                const float size = TileSize - 8f;
+                const float radius = 10f;
+                const float middle = size * .5f - HintStroke * .5f;
+                const int dotsPerQuarter = 5;
+
+                // A dotted line along the middle of the border, over a faint fill.
+                Vector2 corner = Mirror(p);
+                float length = QuarterLength(middle, radius - HintStroke * .5f);
+                float step = length / dotsPerQuarter;
+                float distance = float.MaxValue;
+                for (int i = 0; i <= dotsPerQuarter; i++)
+                {
+                    Vector2 dot = PointOnQuarter(i * step, middle, radius - HintStroke * .5f);
+                    distance = Mathf.Min(distance, (corner - dot).magnitude - HintStroke * .5f);
+                }
+
+                return new Color(1f, 1f, 1f, Mathf.Max(Coverage(distance * PixelsPerUnit), RoundedBox(p, size, radius) * .16f));
+            });
+
+            BakeHintFrame();
+
+            SaveBoardSprite("hint_badge", 32f, static p =>
+            {
+                float face = RoundedBox(p, 24f, 12f);
+                float shadow = Mathf.Clamp01(1f - ((p + new Vector2(0f, 1f)).magnitude - 11f) / 4f) * .3f;
+                return Color.Lerp(new Color(.12f, .17f, .27f, shadow), Color.white, face);
+            });
+            SaveBoardSprite("hint_check", 24f, static p => new Color(1f, 1f, 1f, CheckMark(p, 1f, PixelsPerUnit)));
+
+            // Not in the atlas: stretched over the whole screen, its edges would blend with the neighbours there.
+            var white = new Color[16];
+            Array.Fill(white, Color.white);
+            Save($"{SharedFolder}/solid.png", 4, 4, white, 4, Vector4.zero, mipMaps: false);
+        }
+
+        private static void BakeHintFrame()
+        {
+            const float size = FrameBorder * 2f + FramePeriod;
+            const float middle = size * .5f - HintStroke * .5f;
+            const float radius = FrameRadius - HintStroke * .5f;
+            const int cornerDashes = 3;
+
+            // The corner gets whole dashes between the tiled parts, with the gaps stretched to fit.
+            float quarter = QuarterLength(middle, radius);
+            float cornerStart = FramePeriod * .5f;
+            float cornerStep = (quarter - cornerStart * 2f) / cornerDashes;
+
+            int pixels = Mathf.RoundToInt(size * PixelsPerUnit);
+            var colors = new Color[pixels * pixels];
+            for (int y = 0; y < pixels; y++)
+            {
+                for (int x = 0; x < pixels; x++)
+                {
+                    Vector2 point = (new Vector2(x + .5f, y + .5f) - Vector2.one * (pixels * .5f)) / PixelsPerUnit;
+                    float along = PositionOnQuarter(Mirror(point), middle, radius);
+                    float fromDash = Mathf.Min(along, quarter - along);
+                    for (int dash = 0; dash < cornerDashes; dash++)
+                        fromDash = Mathf.Min(fromDash, Mathf.Abs(along - cornerStart - (dash + .5f) * cornerStep));
+
+                    float across = Mathf.Abs(BoxDistance(point, size - HintStroke, radius)) - HintStroke * .5f;
+                    float distance = Mathf.Max(across, fromDash - FrameDash * .5f);
+                    colors[y * pixels + x] = new Color(1f, 1f, 1f, Coverage(distance * PixelsPerUnit));
+                }
+            }
+
+            Save($"{BoardFolder}/hint_frame.png", pixels, pixels, colors, PixelsPerUnit,
+                Vector4.one * (FrameBorder * PixelsPerUnit), mipMaps: true);
+        }
+
+        /// <summary>A colour and a check mark inside the text of a hint, side by side: the sheet of its sprite asset.</summary>
+        private static void BakeHintTextGlyphs()
+        {
+            const int glyphPixels = 128;
+            const float pixelsPerUnit = 8f;
+
+            var colors = new Color[glyphPixels * glyphPixels * 2];
+            for (int y = 0; y < glyphPixels; y++)
+            {
+                for (int x = 0; x < glyphPixels; x++)
+                {
+                    Vector2 point = (new Vector2(x + .5f, y + .5f) - Vector2.one * (glyphPixels * .5f)) / pixelsPerUnit;
+                    float shape = Coverage(BoxDistance(point, 13f, 3f) * pixelsPerUnit);
+                    float face = Coverage(BoxDistance(point, 10f, 1.5f) * pixelsPerUnit);
+                    float brightness = Mathf.Lerp(.84f, 1f, face);
+                    colors[y * glyphPixels * 2 + x] = new Color(brightness, brightness, brightness, shape);
+                    colors[y * glyphPixels * 2 + glyphPixels + x] = new Color(1f, 1f, 1f, CheckMark(point, .9f, pixelsPerUnit));
+                }
+            }
+
+            Save($"{SharedFolder}/hint_text_glyphs.png", glyphPixels * 2, glyphPixels, colors, 100, Vector4.zero, mipMaps: false);
+        }
+
         /// <summary>One rounded panel for the whole UI, stretched by its middle. The radius is set by the image's multiplier.</summary>
         private static void BakePanel()
         {
@@ -193,6 +302,55 @@ namespace App.Editor.Art
             var corner = new Vector2(Mathf.Abs(point.x), Mathf.Abs(point.y));
             float along = Mathf.Min((corner.x + corner.y) * .5f, arm);
             return Coverage(((corner - new Vector2(along, along)).magnitude - halfWidth) * PixelsPerUnit);
+        }
+
+        private static float CheckMark(Vector2 point, float scale, float pixelsPerUnit)
+        {
+            const float halfWidth = 1.15f;
+
+            point /= scale;
+            var low = new Vector2(-1.2f, -3.2f);
+            float distance = Mathf.Min(SegmentDistance(point, new Vector2(-4.2f, -.2f), low), SegmentDistance(point, low, new Vector2(4.4f, 3.6f)));
+            return Coverage((distance - halfWidth) * scale * pixelsPerUnit);
+        }
+
+        private static float SegmentDistance(Vector2 point, Vector2 from, Vector2 to)
+        {
+            Vector2 line = to - from;
+            float position = Mathf.Clamp01(Vector2.Dot(point - from, line) / line.sqrMagnitude);
+            return (point - from - line * position).magnitude;
+        }
+
+        // A rounded box is the same in all four quarters, so a line along it is measured in one: from the middle of the
+        // upper side, round the corner, to the middle of the right side.
+
+        private static Vector2 Mirror(Vector2 point) => new Vector2(Mathf.Abs(point.x), Mathf.Abs(point.y));
+
+        private static float QuarterLength(float halfSize, float radius) =>
+            (halfSize - radius) * 2f + Mathf.PI * .5f * radius;
+
+        private static Vector2 PointOnQuarter(float along, float halfSize, float radius)
+        {
+            float straight = halfSize - radius;
+            if (along <= straight)
+                return new Vector2(along, halfSize);
+
+            float angle = (along - straight) / radius;
+            if (angle >= Mathf.PI * .5f)
+                return new Vector2(halfSize, straight - (along - straight - Mathf.PI * .5f * radius));
+
+            return new Vector2(straight + Mathf.Sin(angle) * radius, straight + Mathf.Cos(angle) * radius);
+        }
+
+        private static float PositionOnQuarter(Vector2 corner, float halfSize, float radius)
+        {
+            float straight = halfSize - radius;
+            if (corner.x <= straight && corner.y >= corner.x)
+                return corner.x;
+            if (corner.y <= straight)
+                return QuarterLength(halfSize, radius) - corner.y;
+
+            return straight + Mathf.Atan2(corner.x - straight, corner.y - straight) * radius;
         }
 
         private static float BoxDistance(Vector2 point, float size, float radius)

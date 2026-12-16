@@ -20,6 +20,9 @@ namespace App.UI.Hud
         [SerializeField] private GameObject _tools;
         [SerializeField] private Button _zoomButton;
         [SerializeField] private Graphic[] _zoomIcon;
+        [SerializeField] private Button _hintButton;
+        [SerializeField] private Graphic[] _hintIcon;
+        [SerializeField] private HintBadgeView _hintBadge;
         [SerializeField] private Transform _palette;
         [SerializeField] private PaletteSwatchView _swatchPrefab;
 
@@ -36,6 +39,7 @@ namespace App.UI.Hud
         private float _fullBottomHeight;
 
         public event Action ZoomClicked;
+        public event Action HintClicked;
         public event Action<int> ColorClicked;
         public event Action PreviousLevelClicked;
         public event Action NextLevelClicked;
@@ -44,6 +48,7 @@ namespace App.UI.Hud
         {
             _fullBottomHeight = _bottomPanel.sizeDelta.y;
             _zoomButton.onClick.AddListener(() => ZoomClicked?.Invoke());
+            _hintButton.onClick.AddListener(() => HintClicked?.Invoke());
             _previousLevelButton.onClick.AddListener(() => PreviousLevelClicked?.Invoke());
             _nextLevelButton.onClick.AddListener(() => NextLevelClicked?.Invoke());
         }
@@ -54,13 +59,17 @@ namespace App.UI.Hud
             _nextLevelButton.gameObject.SetActive(isVisible);
         }
 
-        public void ShowLevelName(int number, Color ink)
+        public void ShowLevelName(int number) => _levelName.SetText("Level {0}", number);
+
+        public void ShowColors(Color ink, Color accent)
         {
-            _levelName.SetText("Level {0}", number);
             _levelName.color = ink;
-            foreach (Graphic part in _zoomIcon)
-                part.color = new Color(ink.r, ink.g, ink.b, part.color.a);
+            PaintIcon(_zoomIcon, ink);
+            PaintIcon(_hintIcon, accent);
+            _hintBadge.SetAccent(accent);
         }
+
+        public void ShowHints(int count) => _hintBadge.Show(count);
 
         /// <summary>Tutorial levels have neither hearts nor tools: they are not explained yet.</summary>
         public void SetHeartsAndToolsVisible(bool isVisible)
@@ -115,6 +124,13 @@ namespace App.UI.Hud
         {
             for (int i = 0; i < _swatches.Count; i++)
                 _swatches[i].SetSelected(i == color);
+        }
+
+        /// <summary>Every part keeps its transparency.</summary>
+        private static void PaintIcon(Graphic[] parts, Color color)
+        {
+            foreach (Graphic part in parts)
+                part.color = new Color(color.r, color.g, color.b, part.color.a);
         }
 
         private void HandleSwatchClicked(PaletteSwatchView swatch) => ColorClicked?.Invoke(_swatches.IndexOf(swatch));

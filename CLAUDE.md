@@ -36,6 +36,10 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
   board and would take a camera canvas along. Order: HUD 0, windows 10, toast 100, ads 200.
 - Whoever changes the save adds a field with an initial value; `FileUserGateway` reads older files as they are.
 - Tiles, digits and UI panels come from **Art → Bake Shape Sprites**; edit the script, not the PNG.
+- Sorting orders of the board live in `TileLayer`: a hint draws its veil, frame and marks between the layers of tiles. A new
+  part of a tile needs an order from 0 to 7 and has to move with `TileView.SetLayer`.
+- A hint finds the move in `HintProcessor`, lights it up through `HintHighlight` and is put into words by `HintTextBuilder`.
+  Colours inside the text are sprites of `Content/Fonts/Hint Glyphs.asset`.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
   `OpenWindow` only logs an error.
 

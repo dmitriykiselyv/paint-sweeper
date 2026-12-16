@@ -71,6 +71,14 @@ namespace App.Gameplay.Board
             FlyToPlay(new Vector2(cell % width, cell / width));
         }
 
+        public Rect FlyToArea(Rect area, float spaceAbove, float margin)
+        {
+            CancelIntro();
+            Rect seenAt = _model.ShowArea(area, spaceAbove, margin);
+            Fly();
+            return seenAt;
+        }
+
         public void ToggleOverview()
         {
             if (_board == null)

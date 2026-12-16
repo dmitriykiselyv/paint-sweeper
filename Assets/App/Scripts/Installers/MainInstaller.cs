@@ -1,5 +1,7 @@
 using App.Gameplay.Board;
 using App.Gameplay.Config;
+using App.Gameplay.Hints;
+using App.Gameplay.Hints.Signals;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
 using App.Gateways.Ads;
@@ -14,6 +16,7 @@ using App.Services.Vibration;
 using App.Starter;
 using App.UI;
 using App.UI.AdStub;
+using App.UI.HintCard;
 using App.UI.Hud;
 using App.UI.Toast;
 using UnityEngine;
@@ -31,9 +34,11 @@ namespace App.Installers
 
         [Header("Scene")]
         [SerializeField] private BoardView _boardView;
+        [SerializeField] private BoardHintView _boardHintView;
         [SerializeField] private BoardCameraView _boardCameraView;
         [SerializeField] private BoardInputView _boardInputView;
         [SerializeField] private HudView _hudView;
+        [SerializeField] private HintCardView _hintCardView;
         [SerializeField] private ToastView _toastView;
         [SerializeField] private AdStubView _adStubView;
 
@@ -92,8 +97,10 @@ namespace App.Installers
             container.BindInterfacesAndSelfTo<LevelFlowService>().AsSingle();
             container.BindInitializableExecutionOrder<LevelFlowService>(LevelFlowOrder);
             container.BindInterfacesAndSelfTo<LevelAnalyticsHandler>().AsSingle();
+            container.BindInterfacesAndSelfTo<HintService>().AsSingle();
 
             container.BindInterfacesAndSelfTo<BoardView>().FromInstance(_boardView).AsSingle();
+            container.BindInterfacesAndSelfTo<BoardHintView>().FromInstance(_boardHintView).AsSingle();
             container.BindInterfacesAndSelfTo<BoardCameraView>().FromInstance(_boardCameraView).AsSingle();
             container.BindInterfacesAndSelfTo<BoardInputView>().FromInstance(_boardInputView).AsSingle();
             container.Bind<BoardCameraModel>().AsSingle();
@@ -103,6 +110,8 @@ namespace App.Installers
 
             container.Bind<HudView>().FromInstance(_hudView).AsSingle();
             container.BindInterfacesAndSelfTo<HudPresenter>().AsSingle();
+            container.BindInterfacesAndSelfTo<HintCardView>().FromInstance(_hintCardView).AsSingle();
+            container.BindInterfacesAndSelfTo<HintPresenter>().AsSingle();
             container.BindInterfacesAndSelfTo<ToastView>().FromInstance(_toastView).AsSingle();
             container.BindInterfacesAndSelfTo<LevelResultPresenter>().AsSingle();
         }
@@ -123,6 +132,11 @@ namespace App.Installers
             Container.DeclareSignal<LevelCompletedSignal>().OptionalSubscriber();
             Container.DeclareSignal<LevelFailedSignal>().OptionalSubscriber();
             Container.DeclareSignal<LevelRevivedSignal>().OptionalSubscriber();
+
+            Container.DeclareSignal<HintShownSignal>().OptionalSubscriber();
+            Container.DeclareSignal<HintProgressedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<HintClosedSignal>().OptionalSubscriber();
+            Container.DeclareSignal<HintCountChangedSignal>().OptionalSubscriber();
 
             Container.DeclareSignal<AdShownSignal>().OptionalSubscriber();
         }

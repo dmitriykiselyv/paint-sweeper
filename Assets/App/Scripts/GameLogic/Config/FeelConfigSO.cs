@@ -13,6 +13,7 @@ namespace App.Gameplay.Config
         public GestureFeel Gestures = new GestureFeel();
         public CameraFeel Camera = new CameraFeel();
         public TileFeel Tiles = new TileFeel();
+        public HintFeel Hints = new HintFeel();
         public ScreenFeel Screens = new ScreenFeel();
         public HapticFeel Haptics = new HapticFeel();
 
@@ -82,6 +83,33 @@ namespace App.Gameplay.Config
 
             [Tooltip("The contradicted numbers blink a moment after the cell itself, so the eye gets to follow.")]
             public float BrokenClueDelay = .09f;
+        }
+
+        [Serializable]
+        public class HintFeel
+        {
+            [Tooltip("How much of the board around the hint is washed out.")]
+            [Range(0f, 1f)] public float VeilAlpha = .74f;
+            public float VeilTime = .45f;
+
+            public float FrameTime = .35f;
+
+            [Tooltip("From the outermost cells to the frame, in board units.")]
+            public float FrameMargin = 5f;
+
+            [Tooltip("One beat of the colour on a cell to paint.")]
+            public float PulseTime = 1.1f;
+
+            [Tooltip("One beat of the outline around a number.")]
+            public float OutlineTime = 1.6f;
+
+            public float CardTime = .5f;
+
+            [Tooltip("Between the card and the frame.")]
+            public float CardGap = 10f;
+
+            [Tooltip("The card and the frame keep this far from the edges of the field.")]
+            public float ScreenMargin = 8f;
         }
 
         [Serializable]

@@ -61,6 +61,24 @@ namespace App.Tests.Board
             Assert.That(_model.CellAt(seenAt), Is.EqualTo(y * 30 + x));
         }
 
+        [TestCase(0, 0, 3, 3, TestName = "A hint in the corner of the board is in view with its card")]
+        [TestCase(10, 8, 5, 4, TestName = "A hint in the middle of the board is in view with its card")]
+        [TestCase(2, 2, 14, 12, TestName = "A hint too big for the play scale is shown smaller")]
+        public void AHintIsInView(int x, int y, int width, int height)
+        {
+            const float card = 110f;
+            _model.SetBoard(Board(30, 20));
+            Rect area = BoardMetrics.AreaOf(new[] { y * 30 + x, (y + height - 1) * 30 + x + width - 1 }, 30, 5f);
+
+            Rect seenAt = _model.ShowArea(area, card, 8f);
+
+            Assert.That(seenAt.xMin, Is.GreaterThanOrEqualTo(0f));
+            Assert.That(seenAt.xMax, Is.LessThanOrEqualTo(Field.x));
+            Assert.That(seenAt.yMin, Is.GreaterThanOrEqualTo(0f));
+            Assert.That(seenAt.yMax, Is.LessThanOrEqualTo(Field.y));
+            Assert.That(Mathf.Max(Field.y - seenAt.yMax, seenAt.yMin), Is.GreaterThanOrEqualTo(card), "No room for the card.");
+        }
+
         [Test]
         public void TheBoardCannotBeDraggedAway()
         {

@@ -10,7 +10,6 @@ namespace App.Gameplay.Board
     /// <summary>One cell: its tile, number and crosses.</summary>
     public class TileView : MonoBehaviour
     {
-        private const int RaisedOrder = 20;
         private const float CrossStep = 14f;
 
         private static readonly Color PlaceRingColor = new Color32(42, 26, 34, 91);
@@ -40,9 +39,15 @@ namespace App.Gameplay.Board
         private int _tileOrder;
         private int _numberOrder;
         private int _ringOrder;
+        private bool _isRaised;
         private Sequence _bodyMotion;
         private Sequence _ringMotion;
         private Sequence _numberMotion;
+
+        /// <summary>Where the tile lies at rest. While it moves, it is over the others.</summary>
+        public TileLayer Layer { get; private set; }
+
+        private TileLayer ShownLayer => _isRaised ? TileLayer.Raised : Layer;
 
         private void Awake()
         {
@@ -63,9 +68,19 @@ namespace App.Gameplay.Board
             _body.localScale = Vector3.one;
             HideNumber();
             HideRing();
+            Layer = TileLayer.Board;
             Lower();
             HideCrossesFrom(0);
             gameObject.SetActive(true);
+        }
+
+        public void SetLayer(TileLayer layer)
+        {
+            if (Layer == layer)
+                return;
+
+            Layer = layer;
+            ApplyLayer();
         }
 
         public void ShowEmpty(Color color)
@@ -115,7 +130,10 @@ namespace App.Gameplay.Board
         public void ShowCross(int index, int count, Color chipColor, Color markColor)
         {
             if (index == _crosses.Count)
+            {
                 _crosses.Add(Instantiate(_crossPrefab, _body));
+                _crosses[index].SetLayer(ShownLayer);
+            }
 
             _crosses[index].Show(CrossPosition(index, count), chipColor, markColor);
         }
@@ -214,16 +232,26 @@ namespace App.Gameplay.Board
         private void HideRing() => _ring.enabled = false;
         private void HideNumber() => _number.enabled = false;
 
-        /// <summary>An animated tile goes over its neighbours, otherwise they cut its ring off.</summary>
-        private void Raise() => SetOrder(RaisedOrder);
-
-        private void Lower() => SetOrder(0);
-
-        private void SetOrder(int raise)
+        private void Raise()
         {
-            _tile.sortingOrder = _tileOrder + raise;
-            _number.sortingOrder = _numberOrder + raise;
-            _ring.sortingOrder = _ringOrder + raise;
+            _isRaised = true;
+            ApplyLayer();
+        }
+
+        private void Lower()
+        {
+            _isRaised = false;
+            ApplyLayer();
+        }
+
+        private void ApplyLayer()
+        {
+            int order = (int)ShownLayer;
+            _tile.sortingOrder = _tileOrder + order;
+            _number.sortingOrder = _numberOrder + order;
+            _ring.sortingOrder = _ringOrder + order;
+            foreach (CrossView cross in _crosses)
+                cross.SetLayer(ShownLayer);
         }
 
         private void KillMotion()

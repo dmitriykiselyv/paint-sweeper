@@ -40,6 +40,16 @@ MonoBehaviour:
     UsedNumberAlpha: 0.32
     MistakeTime: 0.42
     BrokenClueDelay: 0.09
+  Hints:
+    VeilAlpha: 0.74
+    VeilTime: 0.45
+    FrameTime: 0.35
+    FrameMargin: 5
+    PulseTime: 1.1
+    OutlineTime: 1.6
+    CardTime: 0.5
+    CardGap: 10
+    ScreenMargin: 8
   Screens:
     WinDelay: 1.15
     LoseDelay: 0.65

@@ -1,9 +1,12 @@
 using System;
 using App.Gameplay.Board;
 using App.Gameplay.Config;
+using App.Gameplay.Hints;
+using App.Gameplay.Hints.Signals;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
 using App.UI.Toast;
+using Cysharp.Threading.Tasks;
 using UnityEngine;
 using Zenject;
 
@@ -14,6 +17,7 @@ namespace App.UI.Hud
         private readonly HudView _view;
         private readonly ILevelSessionService _session;
         private readonly ILevelFlowService _flow;
+        private readonly IHintService _hints;
         private readonly IBoardCameraController _camera;
         private readonly IToastView _toast;
         private readonly IGameConfigProvider _config;
@@ -21,11 +25,13 @@ namespace App.UI.Hud
         private readonly SignalBus _signalBus;
 
         public HudPresenter(HudView view, ILevelSessionService session, ILevelFlowService flow,
-            IBoardCameraController camera, IToastView toast, IGameConfigProvider config, FeelConfigSO feel, SignalBus signalBus)
+            IHintService hints, IBoardCameraController camera, IToastView toast, IGameConfigProvider config, FeelConfigSO feel,
+            SignalBus signalBus)
         {
             _view = view;
             _session = session;
             _flow = flow;
+            _hints = hints;
             _camera = camera;
             _toast = toast;
             _config = config;
@@ -39,8 +45,10 @@ namespace App.UI.Hud
             _signalBus.Subscribe<HeartsChangedSignal>(HandleHeartsChanged);
             _signalBus.Subscribe<ColorSelectedSignal>(HandleColorSelected);
             _signalBus.Subscribe<LevelRevivedSignal>(HandleRevived);
+            _signalBus.Subscribe<HintCountChangedSignal>(HandleHintCountChanged);
 
             _view.ZoomClicked += HandleZoomClicked;
+            _view.HintClicked += HandleHintClicked;
             _view.ColorClicked += _session.SelectColor;
             _view.PreviousLevelClicked += HandlePreviousLevelClicked;
             _view.NextLevelClicked += HandleNextLevelClicked;
@@ -53,8 +61,10 @@ namespace App.UI.Hud
             _signalBus.TryUnsubscribe<HeartsChangedSignal>(HandleHeartsChanged);
             _signalBus.TryUnsubscribe<ColorSelectedSignal>(HandleColorSelected);
             _signalBus.TryUnsubscribe<LevelRevivedSignal>(HandleRevived);
+            _signalBus.TryUnsubscribe<HintCountChangedSignal>(HandleHintCountChanged);
 
             _view.ZoomClicked -= HandleZoomClicked;
+            _view.HintClicked -= HandleHintClicked;
             _view.ColorClicked -= _session.SelectColor;
             _view.PreviousLevelClicked -= HandlePreviousLevelClicked;
             _view.NextLevelClicked -= HandleNextLevelClicked;
@@ -64,7 +74,9 @@ namespace App.UI.Hud
         {
             LevelPaletteSO palette = _session.Entry.Palette;
             _view.SetHeartsAndToolsVisible(!_session.Entry.IsTutorial);
-            _view.ShowLevelName(_session.LevelNumber, palette.Ink);
+            _view.ShowLevelName(_session.LevelNumber);
+            _view.ShowColors(palette.Ink, palette.Accent);
+            _view.ShowHints(_hints.HintsLeft);
             _view.ShowHearts(_session.Hearts, Math.Max(_session.Hearts, _config.Config.MaxHearts));
             _view.ShowPalette(palette.Colors, _session.Board.Level.ColorCount, palette.Ink);
             _view.SelectColor(_session.SelectedColor);
@@ -80,6 +92,19 @@ namespace App.UI.Hud
             _view.PlayHeartsChange(signal.Previous, signal.Current);
 
         private void HandleColorSelected(ColorSelectedSignal signal) => _view.SelectColor(signal.Color);
+
+        private void HandleHintCountChanged(HintCountChangedSignal signal) => _view.ShowHints(signal.Count);
+
+        private void HandleHintClicked() => RequestHintAsync().Forget();
+
+        private async UniTask RequestHintAsync()
+        {
+            HintRequestResult result = await _hints.RequestAsync();
+            if (result == HintRequestResult.AdNotReady)
+                _toast.Show("Ad is not ready — try again later");
+            else if (result == HintRequestResult.NoMove)
+                _toast.Show("No logical move found");
+        }
 
         private void HandleZoomClicked()
         {

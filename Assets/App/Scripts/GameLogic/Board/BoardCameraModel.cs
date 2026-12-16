@@ -76,6 +76,22 @@ namespace App.Gameplay.Board
             SetView(FieldSize * .5f - point * scale, scale);
         }
 
+        /// <summary>
+        /// Puts the area and the free space above it in the middle of the field as one group, at the play scale or closer.
+        /// A group too big for that is shown smaller, so that it fits.
+        /// </summary>
+        /// <returns>Where the area is seen: at the edge of the board it cannot be in the middle.</returns>
+        public Rect ShowArea(Rect area, float spaceAbove, float margin)
+        {
+            float widest = (FieldSize.x - margin * 2f) / area.width;
+            float tallest = (FieldSize.y - margin * 2f - spaceAbove) / area.height;
+            float scale = ClampScale(Mathf.Min(Mathf.Max(Scale, PlayScale), Mathf.Min(widest, tallest)));
+
+            Vector2 middle = FieldSize * .5f - new Vector2(0f, spaceAbove * .5f);
+            SetView(middle - area.center * scale, scale);
+            return new Rect(Offset + area.position * scale, area.size * scale);
+        }
+
         public void Pan(Vector2 offset) => SetView(offset, Scale);
 
         /// <summary>
