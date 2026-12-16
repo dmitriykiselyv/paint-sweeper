@@ -2,10 +2,12 @@ using System.Collections.Generic;
 using App.Gameplay.Config;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
+using App.Gameplay.Streak;
 using App.Services.Ads;
 using Cysharp.Threading.Tasks;
 using NUnit.Framework;
 using UnityEngine;
+using Zenject;
 
 namespace App.Tests.Levels
 {
@@ -23,11 +25,13 @@ namespace App.Tests.Levels
         private LevelCatalogSO _catalog;
         private LevelSessionService _session;
         private LevelProgressService _progress;
+        private StreakService _streak;
         private LevelFlowService _flow;
 
         protected override void DeclareSignals()
         {
             LevelSignals.Declare(Container);
+            Container.DeclareSignal<StreakChangedSignal>().OptionalSubscriber();
         }
 
         [SetUp]
@@ -176,6 +180,97 @@ namespace App.Tests.Levels
         }
 
         [Test]
+        public void TheStreakGrowsWithEveryWinAndOutlivesTheApp()
+        {
+            OpenApp();
+            Win();
+            _flow.GoToNextLevelAsync().Forget();
+            Win();
+
+            OpenApp();
+
+            Assert.That(_streak.Current, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void TheTutorialIsNotInTheStreak()
+        {
+            _gateway.Profile.LevelIndex = 0;
+            OpenApp();
+            Win();
+
+            Assert.That(_session.Board.IsSolved, Is.True);
+            Assert.That(_streak.Current, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void LeavingInTheMiddleOfALevelKeepsTheStreak()
+        {
+            _gateway.Profile.WinStreak = 4;
+            OpenApp();
+            MakeMistakes(1);
+
+            OpenApp();
+
+            Assert.That(_streak.Current, Is.EqualTo(4));
+        }
+
+        [Test]
+        public void ARestartBurnsTheStreakForGood()
+        {
+            _gateway.Profile.WinStreak = 4;
+            OpenApp();
+            MakeMistakes(3);
+            Assert.That(_streak.Current, Is.EqualTo(4), "On the lose screen it is only at risk.");
+
+            _flow.RestartAsync().Forget();
+            OpenApp();
+
+            Assert.That(_streak.Current, Is.EqualTo(0));
+        }
+
+        [Test]
+        public void AReviveKeepsTheStreak()
+        {
+            _gateway.Profile.WinStreak = 4;
+            OpenApp();
+            MakeMistakes(3);
+
+            _flow.ReviveAsync().Forget();
+            Win();
+
+            Assert.That(_streak.Current, Is.EqualTo(5));
+            Assert.That(_streak.IsMilestone, Is.True);
+        }
+
+        [Test]
+        public void ClosingTheGameOnTheLoseScreenDoesNotSaveTheStreakFromARestart()
+        {
+            _gateway.Profile.WinStreak = 4;
+            OpenApp();
+            MakeMistakes(3);
+
+            OpenApp();
+            Assert.That(_session.IsPlaying, Is.False);
+            _flow.RestartAsync().Forget();
+
+            Assert.That(_streak.Current, Is.EqualTo(0));
+        }
+
+        [TestCase(0, false)]
+        [TestCase(4, false)]
+        [TestCase(5, true)]
+        [TestCase(6, false)]
+        [TestCase(10, true)]
+        public void RoundNumbersAreMilestones(int streak, bool isMilestone)
+        {
+            _gateway.Profile.WinStreak = streak;
+            OpenApp();
+
+            Assert.That(_streak.IsMilestone, Is.EqualTo(isMilestone));
+        }
+
+        [Test]
         public void ATutorialLevelAlwaysStartsFromTheBeginning()
         {
             _gateway.Profile.LevelIndex = 0;
@@ -194,8 +289,10 @@ namespace App.Tests.Levels
             _gateway.Reload();
             _session = new LevelSessionService(_catalog, _config, Bus);
             _progress = new LevelProgressService(_gateway, _session, _catalog, Bus);
-            _flow = new LevelFlowService(_session, _progress, _ads, _config, _catalog);
+            _streak = new StreakService(_gateway, _session, _config, Bus);
+            _flow = new LevelFlowService(_session, _progress, _streak, _ads, _config, _catalog);
             _progress.Initialize();
+            _streak.Initialize();
             beforeStart?.Invoke();
             _flow.Initialize();
         }
@@ -203,8 +300,10 @@ namespace App.Tests.Levels
         private void CloseApp()
         {
             _progress?.Dispose();
+            _streak?.Dispose();
             _flow?.Dispose();
             _progress = null;
+            _streak = null;
             _flow = null;
         }
 

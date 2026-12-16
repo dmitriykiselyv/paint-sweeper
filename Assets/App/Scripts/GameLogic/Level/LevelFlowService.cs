@@ -2,6 +2,7 @@ using System;
 using System.Threading;
 using App.Core.Levels;
 using App.Gameplay.Config;
+using App.Gameplay.Streak;
 using App.Gateways.User;
 using App.Services.Ads;
 using Cysharp.Threading.Tasks;
@@ -14,6 +15,7 @@ namespace App.Gameplay.Level
     {
         private readonly ILevelSessionService _session;
         private readonly ILevelProgressService _progress;
+        private readonly IStreakService _streak;
         private readonly IAdsService _ads;
         private readonly IGameConfigProvider _config;
         private readonly LevelCatalogSO _catalog;
@@ -22,11 +24,12 @@ namespace App.Gameplay.Level
         // One gate for Next, Restart and Revive: two of them tapped together must not both run over the same ad.
         private bool _isBusy;
 
-        public LevelFlowService(ILevelSessionService session, ILevelProgressService progress, IAdsService ads,
-            IGameConfigProvider config, LevelCatalogSO catalog)
+        public LevelFlowService(ILevelSessionService session, ILevelProgressService progress, IStreakService streak,
+            IAdsService ads, IGameConfigProvider config, LevelCatalogSO catalog)
         {
             _session = session;
             _progress = progress;
+            _streak = streak;
             _ads = ads;
             _config = config;
             _catalog = catalog;
@@ -71,6 +74,7 @@ namespace App.Gameplay.Level
             try
             {
                 await _ads.ShowInterstitialAsync(AdPlacement.Restart, _session.LevelNumber, _lifetime.Token);
+                _streak.Burn();
                 Open(_session.LevelIndex, isFresh: true);
                 return true;
             }

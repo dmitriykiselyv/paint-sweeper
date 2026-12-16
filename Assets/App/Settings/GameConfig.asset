@@ -21,6 +21,8 @@ MonoBehaviour:
     Revive:
       Hearts: 1
       FreeUpToLevel: 5
+    Streak:
+      MilestoneEvery: 5
     Ads:
       InterstitialFromLevel: 10
       InterstitialCooldown: 90

@@ -15,6 +15,7 @@ namespace App.Gameplay.Config
         public TileFeel Tiles = new TileFeel();
         public HintFeel Hints = new HintFeel();
         public ScreenFeel Screens = new ScreenFeel();
+        public StreakFeel Streak = new StreakFeel();
         public HapticFeel Haptics = new HapticFeel();
 
         [Serializable]
@@ -127,6 +128,16 @@ namespace App.Gameplay.Config
             public float WelcomeBackDelay = .7f;
         }
 
+        [Serializable]
+        public class StreakFeel
+        {
+            [Tooltip("The old number stays this long, so the player sees it grow.")]
+            public float CountDelay = .65f;
+
+            public float CountTime = .45f;
+            public float MilestoneTime = .9f;
+        }
+
         /// <summary>Milliseconds: off, on, off, on… The same pulses the prototype gives to navigator.vibrate.</summary>
         [Serializable]
         public class HapticFeel
@@ -135,6 +146,8 @@ namespace App.Gameplay.Config
             public int[] Mistake = { 0, 26, 55, 26 };
             public int[] Heart = { 0, 12, 45, 22 };
             public int[] Win = { 0, 18, 60, 18, 60, 34 };
+            public int[] Streak = { 0, 14 };
+            public int[] StreakMilestone = { 0, 20, 50, 20, 50, 20, 50, 45 };
         }
     }
 }

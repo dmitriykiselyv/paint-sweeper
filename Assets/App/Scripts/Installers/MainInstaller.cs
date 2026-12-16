@@ -4,6 +4,7 @@ using App.Gameplay.Hints;
 using App.Gameplay.Hints.Signals;
 using App.Gameplay.Level;
 using App.Gameplay.Level.Signals;
+using App.Gameplay.Streak;
 using App.Gateways.Ads;
 using App.Gateways.User;
 using App.Services.Ads;
@@ -94,6 +95,7 @@ namespace App.Installers
 
             container.BindInterfacesAndSelfTo<LevelSessionService>().AsSingle();
             container.BindInterfacesAndSelfTo<LevelProgressService>().AsSingle();
+            container.BindInterfacesAndSelfTo<StreakService>().AsSingle();
             container.BindInterfacesAndSelfTo<LevelFlowService>().AsSingle();
             container.BindInitializableExecutionOrder<LevelFlowService>(LevelFlowOrder);
             container.BindInterfacesAndSelfTo<LevelAnalyticsHandler>().AsSingle();
@@ -137,6 +139,8 @@ namespace App.Installers
             Container.DeclareSignal<HintProgressedSignal>().OptionalSubscriber();
             Container.DeclareSignal<HintClosedSignal>().OptionalSubscriber();
             Container.DeclareSignal<HintCountChangedSignal>().OptionalSubscriber();
+
+            Container.DeclareSignal<StreakChangedSignal>().OptionalSubscriber();
 
             Container.DeclareSignal<AdShownSignal>().OptionalSubscriber();
         }

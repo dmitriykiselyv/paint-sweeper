@@ -40,6 +40,8 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
   part of a tile needs an order from 0 to 7 and has to move with `TileView.SetLayer`.
 - A hint finds the move in `HintProcessor`, lights it up through `HintHighlight` and is put into words by `HintTextBuilder`.
   Colours inside the text are sprites of `Content/Fonts/Hint Glyphs.asset`.
+- The win streak grows on `LevelCompletedSignal` and burns only in `LevelFlowService.RestartAsync`. The lose screen is
+  "at risk": the save reopens on it, so closing the game does not get around a restart.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
   `OpenWindow` only logs an error.
 

@@ -1,5 +1,7 @@
 using System;
+using App.Gameplay.Config;
 using App.Gameplay.Level;
+using App.Services.Vibration;
 using Core.EventAggregator;
 using Core.UiScenario;
 using Core.UiScenario.Interface;
@@ -27,17 +29,23 @@ namespace App.UI.Win
         private class Controller : Controller<WinView>, BtnClick.ISubscribed
         {
             private readonly ILevelFlowService _flow;
+            private readonly IVibrationManager _vibration;
+            private readonly FeelConfigSO _feel;
 
-            public Controller(WinView view, IWindowHandler windowHandler, ILevelFlowService flow)
-                : base(view, windowHandler)
+            public Controller(WinView view, IWindowHandler windowHandler, ILevelFlowService flow, IVibrationManager vibration,
+                FeelConfigSO feel) : base(view, windowHandler)
             {
                 _flow = flow;
+                _vibration = vibration;
+                _feel = feel;
             }
 
             public override void Open(object openData, bool animate = true)
             {
                 base.Open(openData, animate);
-                ConcreteView.ShowArt(((WinOpenData)openData).Art);
+                var data = (WinOpenData)openData;
+                ConcreteView.ShowArt(data.Art);
+                ShowStreak(data);
                 ConcreteView.PlayOpenTransition();
             }
 
@@ -51,6 +59,18 @@ namespace App.UI.Win
                     default:
                         throw new ArgumentOutOfRangeException(nameof(value), value, null);
                 }
+            }
+
+            private void ShowStreak(WinOpenData data)
+            {
+                if (data.Streak <= 0)
+                {
+                    ConcreteView.HideStreak();
+                    return;
+                }
+
+                int[] pattern = data.IsStreakMilestone ? _feel.Haptics.StreakMilestone : _feel.Haptics.Streak;
+                ConcreteView.PlayStreak(data.Streak, data.IsStreakMilestone, _feel.Streak, () => _vibration.Vibrate(pattern));
             }
 
             private async UniTask GoToNextLevelAsync()

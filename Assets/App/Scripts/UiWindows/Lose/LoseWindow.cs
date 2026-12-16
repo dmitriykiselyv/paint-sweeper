@@ -44,7 +44,7 @@ namespace App.UI.Lose
             {
                 base.Open(openData, animate);
                 var data = (LoseOpenData)openData;
-                ConcreteView.Show(data.IsReviveFree, Mathf.FloorToInt(data.Progress * 100f));
+                ConcreteView.Show(data.IsReviveFree, Mathf.FloorToInt(data.Progress * 100f), data.Streak);
                 ConcreteView.PlayOpenTransition();
             }
 

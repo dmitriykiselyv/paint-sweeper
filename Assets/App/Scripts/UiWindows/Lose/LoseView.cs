@@ -11,6 +11,9 @@ namespace App.UI.Lose
     {
         [Header("Content")]
         [SerializeField] private TMP_Text _progress;
+        [SerializeField] private TMP_Text _message;
+        [SerializeField] private GameObject _streak;
+        [SerializeField] private TMP_Text _streakLabel;
         [SerializeField] private TMP_Text _reviveLabel;
         [SerializeField] private GameObject _adTag;
 
@@ -28,8 +31,15 @@ namespace App.UI.Lose
             _restartButton.onClick.AddListener(() => Event1().Publish(LoseWindow.Buttons.Restart));
         }
 
-        public void Show(bool isReviveFree, int progressPercent)
+        public void Show(bool isReviveFree, int progressPercent, int streak)
         {
+            bool hasStreak = streak > 0;
+            _streak.SetActive(hasStreak);
+            if (hasStreak)
+                _streakLabel.SetText("Your win streak of {0} will burn!", streak);
+            _message.text = hasStreak
+                ? "Out of lives. A revive keeps your streak and progress, a restart burns the streak."
+                : "Out of lives. Revive and finish the picture — your progress stays.";
             _progress.SetText("{0}%", progressPercent);
             _reviveLabel.text = isReviveFree ? "Revive for free" : "Revive +1 life";
             _adTag.SetActive(!isReviveFree);

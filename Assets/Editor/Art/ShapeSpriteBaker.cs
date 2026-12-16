@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.IO;
 using TMPro;
 using UnityEditor;
@@ -80,6 +81,7 @@ namespace App.Editor.Art
             BakeHintTextGlyphs();
             BakePanel();
             BakeBackgrounds();
+            BakeStreak();
 
             AssetDatabase.Refresh();
             Debug.Log("[Art] Shape sprites are baked.");
@@ -267,6 +269,93 @@ namespace App.Editor.Art
                 return ThreeStops(fromCenter.magnitude, .5f, "#FFF7E8", "#FFE9F1", "#E9F7F2");
             });
             SaveBackground("bg_lose", static point => ThreeStops(1f - point.y, .48f, "#3B3760", "#3A2747", "#2E1426"));
+        }
+
+        private static void BakeStreak()
+        {
+            const int size = 192;
+            const int samples = 4;
+
+            // Cubic curves on a 24 by 24 grid with y down, like the icons of the prototype: a start and three points each.
+            Vector2[] flame = Outline("12 2 13 6 18 8.5 18 14.5 18 18.6 15.3 21.5 12 21.5 8.7 21.5 6 18.6 6 14.8 " +
+                                      "6 12.2 7.3 10.6 8.4 9.2 8.7 10.8 9.5 11.6 10.3 11.8 9.9 8.5 10.5 4.6 12 2");
+            Vector2[] core = Outline("12 12.5 12.6 14.4 14.8 15.2 14.8 17.6 14.8 19.4 13.6 20.6 12 20.6 " +
+                                     "10.4 20.6 9.2 19.4 9.2 17.8 9.2 15.8 11.2 14.6 12 12.5");
+            Color outside = Parse("#F2702B");
+            Color inside = Parse("#FFC83D");
+
+            var colors = new Color[size * size];
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float flameHits = 0f;
+                    float coreHits = 0f;
+                    for (int i = 0; i < samples * samples; i++)
+                    {
+                        var offset = new Vector2(i % samples + .5f, i / samples + .5f) / samples;
+                        Vector2 point = new Vector2(x + offset.x, size - y - offset.y) * (24f / size);
+                        flameHits += IsInside(point, flame) ? 1f : 0f;
+                        coreHits += IsInside(point, core) ? 1f : 0f;
+                    }
+
+                    Color color = Color.Lerp(outside, inside, coreHits / (samples * samples));
+                    color.a = flameHits / (samples * samples);
+                    colors[y * size + x] = color;
+                }
+            }
+
+            Save($"{SharedFolder}/streak_flame.png", size, size, colors, 100, Vector4.zero, mipMaps: true);
+
+            const int glowSize = 128;
+            var glow = new Color[glowSize * glowSize];
+            for (int y = 0; y < glowSize; y++)
+            {
+                for (int x = 0; x < glowSize; x++)
+                {
+                    float distance = (new Vector2(x + .5f, y + .5f) / glowSize - Vector2.one * .5f).magnitude * 2f;
+                    float alpha = Mathf.Clamp01(1f - distance);
+                    glow[y * glowSize + x] = new Color(1f, 1f, 1f, alpha * alpha);
+                }
+            }
+
+            Save($"{SharedFolder}/ui_glow.png", glowSize, glowSize, glow, 100, Vector4.zero, mipMaps: false);
+        }
+
+        private static Vector2[] Outline(string curves)
+        {
+            const int steps = 24;
+
+            float[] numbers = Array.ConvertAll(curves.Split(' '), static n => float.Parse(n, CultureInfo.InvariantCulture));
+            var points = new Vector2[numbers.Length / 2];
+            for (int i = 0; i < points.Length; i++)
+                points[i] = new Vector2(numbers[i * 2], numbers[i * 2 + 1]);
+
+            var outline = new Vector2[(points.Length - 1) / 3 * steps];
+            for (int i = 0; i < outline.Length; i++)
+            {
+                int start = i / steps * 3;
+                float t = i % steps / (float)steps;
+                float rest = 1f - t;
+                outline[i] = rest * rest * rest * points[start] + 3f * rest * rest * t * points[start + 1] +
+                             3f * rest * t * t * points[start + 2] + t * t * t * points[start + 3];
+            }
+
+            return outline;
+        }
+
+        private static bool IsInside(Vector2 point, Vector2[] outline)
+        {
+            bool isInside = false;
+            for (int i = 0, j = outline.Length - 1; i < outline.Length; j = i++)
+            {
+                Vector2 a = outline[i];
+                Vector2 b = outline[j];
+                if (a.y > point.y != b.y > point.y && point.x < (b.x - a.x) * (point.y - a.y) / (b.y - a.y) + a.x)
+                    isInside = !isInside;
+            }
+
+            return isInside;
         }
 
         /// <param name="shade">Takes a point from the bottom left corner, 0 to 1.</param>

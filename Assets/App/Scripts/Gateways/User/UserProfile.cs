@@ -19,6 +19,8 @@ namespace App.Gateways.User
         /// </summary>
         public int HintsLeft = HintsUntouched;
 
+        public int WinStreak;
+
         public List<LevelAttempts> Attempts = new List<LevelAttempts>();
         public LevelSnapshot Snapshot = new LevelSnapshot();
     }

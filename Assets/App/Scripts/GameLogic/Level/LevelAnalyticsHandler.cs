@@ -1,5 +1,6 @@
 using System;
 using App.Gameplay.Level.Signals;
+using App.Gameplay.Streak;
 using App.Services.Ads;
 using App.Services.Ads.Signals;
 using App.Services.Analytics;
@@ -9,7 +10,8 @@ using Zenject;
 
 namespace App.Gameplay.Level
 {
-    /// <summary>Reports the level events under the names and parameters of the prototype, so the dashboards stay the same.</summary>
+    /// <summary>Reports the level events under the names and parameters of the prototype, so the dashboards stay the same.
+    /// The streak is new in this game, and so is its event.</summary>
     public class LevelAnalyticsHandler : IInitializable, IDisposable
     {
         private readonly IAnalyticsService _analytics;
@@ -41,6 +43,7 @@ namespace App.Gameplay.Level
             _signalBus.Subscribe<LevelCompletedSignal>(HandleCompleted);
             _signalBus.Subscribe<LevelFailedSignal>(HandleFailed);
             _signalBus.Subscribe<AdShownSignal>(HandleAdShown);
+            _signalBus.Subscribe<StreakChangedSignal>(HandleStreakChanged);
         }
 
         public void Dispose()
@@ -49,6 +52,7 @@ namespace App.Gameplay.Level
             _signalBus.TryUnsubscribe<LevelCompletedSignal>(HandleCompleted);
             _signalBus.TryUnsubscribe<LevelFailedSignal>(HandleFailed);
             _signalBus.TryUnsubscribe<AdShownSignal>(HandleAdShown);
+            _signalBus.TryUnsubscribe<StreakChangedSignal>(HandleStreakChanged);
         }
 
         private void HandleStarted(LevelStartedSignal signal)
@@ -66,6 +70,9 @@ namespace App.Gameplay.Level
             if (!signal.IsResumed)
                 _analytics.Track("game_fail_level", LevelNumber, AttemptNumber, ("free_revive", _flow.IsReviveFree ? 1 : 0));
         }
+
+        private void HandleStreakChanged(StreakChangedSignal signal) => _analytics.Track("win_streak_change", LevelNumber,
+            ("streak", signal.Current), ("previous_streak", signal.Previous));
 
         private void HandleAdShown(AdShownSignal signal)
         {

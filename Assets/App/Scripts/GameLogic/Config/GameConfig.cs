@@ -16,6 +16,7 @@ namespace App.Gameplay.Config
 
         public HintConfig Hints = new HintConfig();
         public ReviveConfig Revive = new ReviveConfig();
+        public StreakConfig Streak = new StreakConfig();
         public AdsConfig Ads = new AdsConfig();
 
         /// <summary>A copy with some values replaced. What the JSON does not mention stays as it is.</summary>
@@ -43,6 +44,13 @@ namespace App.Gameplay.Config
 
             [Tooltip("Up to this level a revive costs nothing: the first levels cannot be lost.")]
             [Min(0)] public int FreeUpToLevel = 5;
+        }
+
+        [Serializable]
+        public class StreakConfig
+        {
+            [Tooltip("Every so many wins in a row the win screen celebrates more.")]
+            [Min(1)] public int MilestoneEvery = 5;
         }
 
         [Serializable]

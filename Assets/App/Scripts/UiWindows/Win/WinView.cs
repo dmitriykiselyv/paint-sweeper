@@ -1,4 +1,5 @@
 using System;
+using App.Gameplay.Config;
 using App.UI.Common;
 using Core.EventAggregator.Interface;
 using UnityEngine;
@@ -10,6 +11,7 @@ namespace App.UI.Win
     {
         [Header("Content")]
         [SerializeField] private Image _art;
+        [SerializeField] private StreakCounterView _streak;
 
         [Header("Buttons")]
         [SerializeField] private Button _nextButton;
@@ -28,5 +30,10 @@ namespace App.UI.Win
             _art.sprite = art;
             _art.gameObject.SetActive(art != null);
         }
+
+        public void HideStreak() => _streak.Hide();
+
+        public void PlayStreak(int streak, bool isMilestone, FeelConfigSO.StreakFeel feel, Action onCount) =>
+            _streak.Play(streak, isMilestone, feel.CountDelay, feel.CountTime, feel.MilestoneTime, onCount);
     }
 }
