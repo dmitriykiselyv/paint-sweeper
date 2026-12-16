@@ -32,6 +32,9 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 - One unit of the HUD canvas is one CSS pixel of the prototype on a phone, and one world unit is one at scale 1, so its
   numbers go into the game as they are. Change the canvas reference resolution and every gesture changes with it.
 - The project is in gamma colour space on purpose: transparency blends as in a browser.
+- A window canvas is a screen space overlay with the same reference resolution as the HUD: the main camera moves with the
+  board and would take a camera canvas along. Order: HUD 0, windows 10, toast 100, ads 200.
+- Whoever changes the save adds a field with an initial value; `FileUserGateway` reads older files as they are.
 - Tiles, digits and UI panels come from **Art → Bake Shape Sprites**; edit the script, not the PNG.
 - A new window prefab has to be added to `UiScenarioInstaller.windowPrefabs` on `SceneContext`; without it
   `OpenWindow` only logs an error.
@@ -40,6 +43,15 @@ Zenject (Extenject) for DI and `SignalBus`, UniTask for async, DOTween for tween
 
 One JSON per level, row 0 at the bottom. After editing one run **Levels → Validate**; after changing a palette run
 **Levels → Repaint Victory Art**.
+
+## Tuning on a phone
+
+A development build lays `config.json` over `GameConfig`, only the values it mentions:
+
+```powershell
+Set-Content config.json '{ "Ads": { "InterstitialFromLevel": 1 } }'
+adb push config.json /sdcard/Android/data/com.kiselyv.paintsweeper/files/
+```
 
 ## Build
 
